@@ -1,0 +1,145 @@
+/* Freyja's portfolio — front page layout around the room (the room itself is styled in room.css). */
+/* white → night sky: the first screen stays white around the room; scrolling down to the work turns the page into the night sky from the window, stars and all */
+body[data-page="home"] { --sky: #0d2644; --cream: #f7ead3; --star: #fbe6c4; --dusk: #ef7a52; --paper: #fff;
+  --page-bg: #fff; background: var(--page-bg); transition: background-color .9s ease; }
+body[data-page="home"].night { --page-bg: var(--sky); }
+body[data-page="home"] .site-header { background: color-mix(in srgb, #fff 88%, transparent); transition: background-color .9s ease, border-color .3s; }
+body[data-page="home"].night .site-header { background: color-mix(in srgb, var(--sky) 90%, transparent); }
+body[data-page="home"].night .site-header.scrolled { border-bottom-color: rgba(247, 234, 211, .12); }
+.site-header :is(.logo, .main-nav a, .nav-btn) { transition: color .9s ease, background-color .2s; }
+body[data-page="home"].night :is(.logo, .main-nav a, .nav-btn) { color: var(--cream); }
+body[data-page="home"].night .main-nav a:hover { background: rgba(247, 234, 211, .1); }
+body[data-page="home"].night .nav-btn.list { border-color: var(--cream); }
+body[data-page="home"].night .nav-btn.list:hover { background: var(--cream); color: var(--sky); }
+body[data-page="home"].night .menu-toggle span { background: var(--cream); }
+@media (max-width: 820px) { body[data-page="home"].night .main-nav { background: var(--sky); } }
+body[data-page="home"] .logo .mono { transition: border-color .9s ease, background-color .2s, color .2s; }
+body[data-page="home"].night .logo .mono { border-color: var(--cream); }
+body[data-page="home"].night .logo:hover .mono { background: var(--cream); color: var(--sky); }
+/* the work, under the night sky */
+#index { position: relative; } #index > .wrap { position: relative; z-index: 1; }
+#index :is(h2, .eyebrow, .lead, .btn.ghost, .strip-item span, .behind-cue, .chip) { transition: color .9s ease, border-color .9s ease, background-color .9s ease; }
+body.night #index .plain-head h2 { color: var(--cream); }
+body.night #index .plain-head .eyebrow { color: var(--dusk) !important; }
+body.night #index .plain-head .btn.ghost { color: var(--cream); border-color: var(--cream); }
+body.night #index .strip-item span { color: var(--cream); }
+body.night #index .chip { background: transparent; color: var(--cream); border-color: rgba(247, 234, 211, .35); }
+body.night #index .behind-cue { color: rgba(247, 234, 211, .75); } body.night #index .behind-cue:hover { color: var(--cream); }
+/* the stars, like the ones in the window: little sparkles and dots, twinkling slowly */
+.stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 1.2s ease .2s; }
+body.night .stars { opacity: 1; }
+.stars svg { position: absolute; fill: var(--star); animation: twinkle var(--t, 6s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes twinkle { 50% { opacity: .3; transform: scale(.65); } }
+@media (prefers-reduced-motion: reduce) { .stars svg { animation: none; } }
+
+
+/* first screen: intro beside the room, room as large as fits */
+.home-stage { display: grid; grid-template-columns: minmax(250px, 21%) 1fr; align-items: center; gap: clamp(4px, 1vw, 16px);
+              width: min(1880px, 100% - 24px); margin-inline: auto; min-height: calc(100svh - var(--header-h)); padding: 0 0 4px; }
+/* the room as large as the screen allows: full height under the header, nearly the full width beside the name */
+.room { min-width: 0; position: relative; --room-w: min(100%, (100svh - var(--header-h) - 8px) * 5792 / 4344); }
+.room-behind { position: absolute; right: calc((100% - var(--room-w)) / 2 + 4px); bottom: 2px; z-index: 3; }   /* the quiet way into Behind the portfolio, in the room's empty bottom-right corner */   /* the quiet way into Behind the portfolio, under the room's right corner */
+.intro { padding: 0 0 0 clamp(4px, 2vw, 28px); position: relative; z-index: 2; }
+.intro .name { font-size: clamp(38px, 3.9vw, 66px); line-height: .98; margin-bottom: 18px; }
+.intro .name span { display: block; }
+.intro .name span + span { color: var(--red); }
+.intro .name { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; line-height: .95; }
+.titles { font: 500 12.5px/1.7 var(--font-body); letter-spacing: .13em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 22px; max-width: 34ch; }
+.titles i { font-style: normal; color: var(--red); padding: 0 .2em; }
+.quote { font: italic 400 clamp(16px, 1.15vw, 19px)/1.5 var(--font-body); color: var(--ink); max-width: 30ch; }
+@keyframes bob { 50% { transform: translateY(5px); } }
+@media (max-width: 1000px) {
+  .home-stage { grid-template-columns: 1fr; min-height: 0; padding-top: 18px; }
+  .room { --room-w: 100%; width: 100vw; margin-inline: calc(50% - 50vw); }      /* phones and tablets: the room edge to edge */
+  .room-behind { position: static; display: table; margin: 4px 12px 0 auto; }
+  .intro { text-align: center; padding: 0 8px; } .intro .name span { display: inline; }
+  .quote { margin-inline: auto; border-left: 0; padding-left: 0; } .cues { align-items: center; margin-top: 20px; }
+}
+
+/* zoom into an object on click, out again on return */
+.scene { transition: transform .55s cubic-bezier(.6, 0, .4, 1), opacity .45s ease .1s; }
+.scene.zooming { transform: scale(3.2); opacity: 0; }
+.scene.zoomed-in { transform: scale(3.2); opacity: 0; transition: none; }
+.scene.zoom-out { transition: transform .8s cubic-bezier(.2, .7, .3, 1), opacity .4s ease; }
+
+/* label that follows the cursor */
+.hover-tag { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; font: 700 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase;
+             color: var(--ink); background: #fff; padding: 7px 10px; border-radius: 4px; box-shadow: 0 2px 10px rgba(23, 45, 75, .14); opacity: 0; white-space: nowrap;
+             transition: opacity .2s ease; }
+.hover-tag.on { opacity: 1; }
+a.hit:focus-visible { outline: none; }
+a.hit.armed { background: radial-gradient(closest-side, rgba(255, 170, 90, .35), transparent); }
+
+/* Freyja's speech bubble: above her head, tail pointing down to her */
+#freyja-bubble { position: absolute; right: 47.9%; bottom: 57.4%; z-index: 4; pointer-events: none; font: 600 clamp(11px, .85vw, 15px)/1.1 var(--font-body); color: var(--ink);
+                 background: #fff; border-radius: 1.4em; padding: .75em 1.1em .7em; text-align: center; white-space: nowrap;
+                 filter: drop-shadow(0 3px 8px rgba(23, 45, 75, .22)); opacity: 0; transform: translateY(8px) scale(.9); transform-origin: 38% 120%;
+                 transition: opacity .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+#freyja-bubble::after { content: ''; position: absolute; left: 30%; top: calc(100% - 1px); border-style: solid; border-width: .9em .35em 0 .75em;
+                        border-color: #fff transparent transparent transparent; transform: skewX(-18deg); }
+#freyja-bubble.on { opacity: 1; transform: none; }
+
+/* music crate beside the record player */
+.music-crate { position: absolute; left: 63%; top: 9%; z-index: 8; width: clamp(200px, 22%, 290px); background: #fffaf0; border: 1px solid rgba(23, 45, 75, .25); border-radius: 14px;
+               padding: 12px; box-shadow: 0 18px 40px -16px rgba(23, 45, 75, .45); font-family: var(--font-body); animation: pop .3s cubic-bezier(.3, 1.6, .5, 1); }
+.music-crate[hidden] { display: none; }
+.crate-title { font: 700 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 4px 6px 10px; }
+.sleeve { display: grid; grid-template-columns: 38px 1fr; column-gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: 0; padding: 6px;
+          border-radius: 10px; cursor: pointer; color: var(--ink); font: inherit; }
+.sleeve:hover, .sleeve:focus-visible { background: #f3ead6; }
+.sleeve .disc { grid-row: span 2; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle, var(--c) 0 26%, #f3ead6 27% 31%, #1d1d1d 32%); }
+.sleeve.playing .disc { animation: spin 1.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sleeve b { font-size: 15px; } .sleeve small { font-size: 13px; color: var(--ink-soft); }
+.music-crate .stop { width: 100%; margin-top: 6px; border: 2px solid var(--ink); background: none; border-radius: 999px; padding: 8px; font: 800 14px var(--font-body); cursor: pointer; color: var(--ink); }
+.crate-note { font-size: 11.5px; color: var(--ink-soft); margin: 8px 0 0; line-height: 1.3; }
+.scene.music-on .notes svg { animation-duration: 1.7s; }
+.scene.music-on .notes svg * { fill: var(--note, #111); }
+
+#pen-tools button[data-act="pin"] { background: var(--red); }
+
+/* first-visit hint: every clickable object glows once */
+.scene.hint .obj:not(.pen, #lamp, #rp), .scene.hint #haar { animation: hint 1.6s ease; }   /* hidden gems (pens, lava lamp, record player, shelf lamp) stay hidden */
+@keyframes hint { 40% { filter: drop-shadow(0 0 16px rgba(255, 150, 70, .9)) brightness(1.08); } }
+
+/* plain view under the room */
+.plain { padding: clamp(48px, 8vw, 110px) 0 clamp(24px, 4vw, 48px); background: transparent; }
+
+.plain-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+.plain-head h2 { margin: 0; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 22%); gap: 18px; overflow-x: auto; padding: 6px 2px 18px; scroll-snap-type: x mandatory; }
+.strip-item { scroll-snap-align: start; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+.strip-item img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; box-shadow: var(--shadow); transition: transform .3s; }
+.strip-item:hover img { transform: translateY(-4px) rotate(-1deg); }
+.strip-item span { font-weight: 700; font-size: 15px; }
+.plain-about { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: clamp(48px, 7vw, 96px);
+               background: #fff; border-radius: 22px; padding: clamp(20px, 4vw, 44px); box-shadow: var(--shadow); }
+.plain-about img { border-radius: 14px; transform: rotate(-2deg); }
+@media (max-width: 700px) { .plain-about { grid-template-columns: 1fr; } .strip { grid-auto-columns: 70%; } }
+html.returning .scene { opacity: 0; transition: none; }
+
+/* music notes only while a record plays */
+.notes { opacity: 0; transition: opacity .8s ease; }
+.scene.music-on .notes { opacity: 1; }
+
+/* hidden gems: no label, just the faintest hint that something is there */
+/* the pens: no hover at all, you find them by clicking */
+#freyja-bubble small { display: block; font: 500 clamp(7px, .5vw, 10px)/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-top: .5em; }
+
+/* two quiet hints under the intro: same size and font, small arrows in red */
+.cues { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: clamp(40px, 7vh, 80px); padding-top: 18px; position: relative; }
+.cues::before { content: ''; position: absolute; top: 0; left: 0; width: 44px; height: 1.5px; background: var(--ink); opacity: .25; }
+@media (max-width: 1000px) { .cues::before { left: calc(50% - 22px); } }
+.how, .scroll-cue { font: 500 15px/1.45 var(--font-body); color: var(--ink); margin: 0; max-width: 26em; text-decoration: none; }
+.how span, .scroll-cue span { color: var(--red); display: inline-block; margin-left: 4px; }
+.scroll-cue { font-weight: 700; }
+.scroll-cue span { animation: bob 1.6s ease-in-out infinite; }
+.scroll-cue:hover { color: var(--red); }
+@media (max-width: 1000px) { .cues { align-items: center; margin-top: 22px; } .how { text-align: center; } }
+
+/* the shooting star above "Off the clock" */
+.sky-row { position: relative; }
+.shooting { position: absolute; left: 0; top: -80px; width: 100%; height: calc(100% + 80px); pointer-events: none; z-index: 0; }
+.sky-row > div { position: relative; z-index: 1; }
+/* the "Off the clock" strip still scrolls sideways, just without a visible scrollbar */
+.strip { scrollbar-width: none; } .strip::-webkit-scrollbar { display: none; }
