@@ -192,3 +192,10 @@ button.hit:focus { outline: none; }          /* the focus ring would be cut into
 
 @media (prefers-reduced-motion: reduce) { #steam, #sky, #blink { display: none; } .obj { transition: none; } .notes svg { animation: none; } }
 #arm-front { position: absolute; left: 49.8964%; top: 55.4788%; width: 7.8902%; height: 12.5921%; z-index: 2; pointer-events: none; }   /* her arm stays in front when the arcade grows on hover */
+
+
+/* ---------- day and night ---------- */
+#moon-hit { position: absolute; left: 78.6474%; top: 14.8247%; width: 5.4250%; height: 7.2376%; border-radius: 50%; cursor: pointer; z-index: 3; }
+html.day #sky { display: none; }   /* no shooting stars in daylight */
+.scene > img.bg, .scene img { transition: none; }
+.scene.daynight { opacity: .35; transition: opacity .28s ease; }

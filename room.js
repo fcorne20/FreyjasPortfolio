@@ -185,7 +185,10 @@
     ctx.drawImage(ARM, 0, 0, cv.width, cv.height); ctx.restore();
   }
   let PATCH, ARM;
-  Promise.all([load('anim/rp_mask_vinyl.png'), load('anim/rp_mask_label.png'), load('anim/arm_patch.png'), load('anim/arm.png')]).then(([vm, lm, pa, ar]) => { PATCH = pa; ARM = ar;
+  const isDay = () => document.documentElement.classList.contains('day');
+  const armSrc = n => isDay() ? `anim/day/${n}.webp` : `anim/${n}.png`;
+  Promise.all([load('anim/rp_mask_vinyl.png'), load('anim/rp_mask_label.png'), load(armSrc('arm_patch')), load(armSrc('arm'))]).then(([vm, lm, pa, ar]) => { PATCH = pa; ARM = ar;
+    document.addEventListener('roomday', () => Promise.all([load(armSrc('arm_patch')), load(armSrc('arm'))]).then(([p2, a2]) => { PATCH = p2; ARM = a2; if (window.__recPause || matchMedia('(prefers-reduced-motion: reduce)').matches) draw(0, vm, lm); }));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let visible = true;
     new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
@@ -308,7 +311,8 @@
   const ctx = cv.getContext('2d');
   const IW = 1519, IH = 462, M = 40;           // image size and margin (picture pixels) around it in the canvas
   const PX = 110, PY = 235;                    // pivot: the elbow end, hidden behind the binders
-  const img = new Image(); img.src = cv.dataset.src;
+  const img = new Image(); const handSrc = () => document.documentElement.classList.contains('day') ? 'anim/day/haand.webp' : cv.dataset.src;
+  img.src = handSrc(); document.addEventListener('roomday', () => { img.src = handSrc(); });
   const TAU = Math.PI * 2, SPEED = 1.15;
   let scale = 1;
   function fit() {

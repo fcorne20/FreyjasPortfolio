@@ -173,11 +173,17 @@
     job() {
       const j = jobById(param('id')) || S.experience.find(x => x.page); document.title = j.place + ' — ' + P.short;
       document.documentElement.style.setProperty('--accent', 'var(--green)');
+      const words = ((S.about || {}).words || []).filter(w => (w.role || '').split(' · ').pop() === j.place);   // recommendations from people I worked with there
       const subs = S.projects.filter(p => p.parentJob === j.id).concat((j.projects || []).map(projectById).filter(p => p && p.parentJob !== j.id));
       set(`<header class="page-head wrap">${crumbs([['Study & work', 'experience.html'], [j.place]])}<div class="eyebrow">${years(j)}</div>
           <h1>${esc(j.role)}</h1><p class="lead">${esc(j.place)} — ${esc(j.summary)}</p></header>
         <div class="wrap">${j.photos ? `<div class="media-row job-photos">${j.photos.map(src => `<button type="button" class="ph"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>`
           : `<div class="media-row">${[1, 2, 3].map(k => `<div class="ph"><img src="${ph(j.id + k, k === 2 ? 'photo' : 'art', 4 / 3)}" alt="" loading="lazy"></div>`).join('')}</div>`}
+          ${j.made ? `<section class="p-section"><div><h2>Made here</h2></div><div class="job-made">${j.made.map(m => `<a class="job-made-item" href="${m.href}"><img src="${m.img}" alt="" loading="lazy"><span><small>${esc(m.meta)}</small><b>${esc(m.title)}</b><span>${esc(m.text)}</span><em>See it in Digital art →</em></span></a>`).join('')}</div></section>` : ''}
+          ${words.length ? `<section class="p-section"><div><h2>In their words</h2></div><div class="words job-words">${words.map(w => `<figure><blockquote><p>“${esc(w.text)}”</p></blockquote>
+            <figcaption><b>${esc(w.name)}</b><span>${esc(w.role)}</span>${w.translated ? '<span>Translated from Danish</span>' : ''}
+            ${w.pdf ? `<a href="${w.pdf}" target="_blank" rel="noopener">${esc(w.pdfLabel || 'Full recommendation')} <small>(PDF, in Danish)</small> ↗</a>` : ''}
+            ${w.original ? `<details><summary>Original wording</summary><p lang="da">“${esc(w.original)}”</p></details>` : ''}</figcaption></figure>`).join('')}</div></section>` : ''}
           ${j.bullets ? `<section class="p-section"><div><h2>What I did</h2></div><div><ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div></section>` : ''}
           ${subs.length ? `<section class="p-section"><div><h2>Projects from here</h2></div><div class="grid">${subs.map(p => projectCard(p)).join('')}</div></section>` : ''}
           <p>${cameFrom() && !/^experience\.html/.test(cameFrom().href) ? backLink('btn ghost') + ' ' : ''}<a class="btn ghost" href="experience.html">${cameFrom() && !/^experience\.html/.test(cameFrom().href) ? 'All study &amp; work' : '← All study &amp; work'}</a></p></div>`);
@@ -187,16 +193,20 @@
     /* ---------- art: the way into everything made by hand ---------- */
     art() {
       document.title = 'Art — ' + P.short; document.body.classList.add('gallery'); document.documentElement.style.setProperty('--accent', 'var(--orange)');
-      const A = S.artIndex, n = { paintings: S.art.works.length, digital: S.digital.works.length };
+      const A = S.artIndex, n = { paintings: S.art.works.length, digital: S.digital.works.length + Object.keys(S.digital.posters || {}).length };
       set(`${head(A.eyebrow, 'Art', A.intro, back)}
         <div class="wrap"><div class="art-doors">${A.doors.map(d => `<a class="door door-${d.id}" href="${d.href}">
           <div class="door-media" style="${d.bg ? '--door-bg:' + d.bg : ''}">${d.clip
             ? `<video muted loop playsinline preload="none" poster="${d.clip.replace(/\.mp4$/, '.webp')}"><source src="${d.clip.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${d.clip}" type="video/mp4"></video>`
             : `<img src="${d.img}" alt="" loading="lazy">`}</div>
           <div class="door-text"><small>${n[d.id] ? n[d.id] + ' ' + d.unit : esc(d.unit)}</small><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p><span class="door-go" aria-hidden="true">→</span></div></a>`).join('')}</div>
+          ${A.lettering ? `<section class="block lettering"><h2>${esc(A.lettering.heading)}</h2><p class="lead">${esc(A.lettering.text)}</p>
+            <div class="letter-row">${A.lettering.items.map((it, k) => `<figure><button type="button" class="letter-open" data-k="${k}"><img src="${it.src}" alt="${esc(it.cap)}" loading="lazy"></button><figcaption>${esc(it.cap)}</figcaption></figure>`).join('')}</div></section>` : ''}
           ${A.also && A.also.length ? `<p class="art-also">Also: ${A.also.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''}</div>`);
       if (!reduce && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const pr = v.play(); pr && pr.then(() => { if (!v.dataset.s) { v.dataset.s = 1; v.currentTime = 12; } }).catch(() => {}); } else v.pause(); }), { threshold: .3 });
         $$('.door video', app).forEach(v => { v.muted = true; io.observe(v); }); }
+      if (A.lettering) { const L = A.lettering.items.map(it => ({ src: it.src, title: it.cap, caption: '' }));
+        $$('.letter-open', app).forEach(b => b.addEventListener('click', () => lightbox(L, +b.dataset.k))); }
     },
 
     /* ---------- canvas: the paintings ---------- */
@@ -248,11 +258,17 @@
 
     /* ---------- poster: digital art ---------- */
     digital() {
-      document.title = 'Digital art — ' + P.short; document.body.classList.add('dark');
+      document.title = 'Digital art — ' + P.short; const daylight = document.documentElement.classList.contains('day'); document.body.classList.add(daylight ? 'daysky' : 'dark');
       set(`<div class="stars" aria-hidden="true"></div><canvas class="star-canvas" aria-hidden="true"></canvas>
         ${head('The poster', 'Digital art', S.digital.intro, back)}
         <div class="wrap"><div class="art-grid-box"><div class="line-grid">${(S.digital.grid || S.digital.works.map((w, i) => [i, 1, 4])).map(([what, w, h, c, r]) => {
           const pos = `--w:${w};--h:${h}${c ? `;--c:${c};--r:${r}` : ''}`;
+          if (typeof what === 'string' && what.startsWith('poster:')) { const id = what.slice(7), ps = (S.digital.posters || {})[id]; if (!ps) return '';
+            const tag = ps.href ? 'a' : 'button', open = ps.href ? `a href="${ps.href}" data-cursor="See the project"` : 'button type="button"';
+            return `<${open} class="piece poster-piece${ps.href ? ' is-link' : ''}${ps.fit === 'contain' ? ' fit-contain' : ''}${ps.imgs.length > 1 ? ' cycles' : ''}" data-poster="${id}" aria-label="${esc(ps.title + (ps.from ? ', from the ' + ps.from + ' project' : ''))}" style="${pos}">
+              ${ps.imgs.map((src, k) => `<img src="${src}" alt="" loading="lazy"${k ? '' : ' class="on"'}>`).join('')}
+              ${ps.imgs.length > 1 ? `<span class="cw-dots" aria-hidden="true">${ps.imgs.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}
+              <span class="piece-cap"><b>${esc(ps.title)}</b><small>${ps.from ? esc(ps.from) + ' · See the project →' : ps.imgs.length > 1 ? ps.imgs.length + ' colourways' : 'Poster'}</small></span></${tag}>`; }
           if (typeof what === 'string') return `<div class="line-rest is-${what}" style="${pos}" aria-hidden="true">${what === 'note' ? `<p>${esc(S.digital.note || '')}</p>` : ''}</div>`;
           const wk = S.digital.works[what]; if (!wk) return '';
           return `<button type="button" class="piece line-piece" data-i="${what}" aria-label="${esc(wk.title)}" style="${pos}">
@@ -260,6 +276,18 @@
           <span class="piece-cap"><b>${esc(wk.title)}</b><small>One line · ${wk.year}</small></span></button>`; }).join('')}</div></div>${artExits('digital')}</div>`);
       const lbList = S.digital.works.map(w => ({ src: w.clip.replace(/\.mp4$/, '.webp'), videoSrc: w.clip, title: w.title, caption: ` ${w.year} · ${w.medium}` }));
       $$('.line-piece', app).forEach(b => b.addEventListener('click', () => lightbox(lbList, +b.dataset.i)));
+      // posters: the big view shows every colourway, starting with the one on screen
+      $$('.poster-piece:not(.is-link)', app).forEach(b => b.addEventListener('click', () => { const ps = S.digital.posters[b.dataset.poster], n = ps.imgs.length;
+        const k = Math.max(0, [...b.querySelectorAll('img')].findIndex(i => i.classList.contains('on')));
+        lightbox(ps.imgs.map((src, j) => ({ src, title: ps.title, caption: ' ' + [ps.year, ps.medium, n > 1 ? `colourway ${j + 1} of ${n}` : ''].filter(Boolean).join(' · ') + (ps.story ? ' — ' + ps.story : '') })), k); }));
+      // colourways change slowly, one tile at a time, only while on screen
+      if (!reduce) { const cyc = $$('.poster-piece.cycles', app), seen = new Set();
+        if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { threshold: .4 }); cyc.forEach(c => io.observe(c)); }
+        let turn = 0;
+        setInterval(() => { const vis = cyc.filter(c => seen.has(c)); if (!vis.length) return; const c = vis[turn++ % vis.length];
+          if (c.matches(':hover')) return;
+          const imgs = [...c.querySelectorAll('img')], dots = [...c.querySelectorAll('.cw-dots i')], k = imgs.findIndex(i => i.classList.contains('on')), nx = (k + 1) % imgs.length;
+          imgs[k].classList.remove('on'); imgs[nx].classList.add('on'); dots.forEach((d, j) => d.classList.toggle('on', j === nx)); }, 2600); }
       // calm: at most two drawings draw themselves at a time. Each plays once and rests on the finished line,
       // then the next one on screen takes its turn. Hovering a drawing plays it straight away.
       if (!reduce && 'IntersectionObserver' in window) {
@@ -276,11 +304,11 @@
         vids.forEach(v => io.observe(v));
       }
       // SURPRISE: a shooting star now and then, like the one outside the window
-      const cv = $('.star-canvas'), c = cv.getContext('2d'); if (reduce) return;
+      const cv = $('.star-canvas'), c = cv.getContext('2d'); if (reduce || daylight) return;
       const fit = () => { cv.width = innerWidth; cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
       let star = null;
       const go = t => { c.clearRect(0, 0, cv.width, cv.height);
-        if (!star && Math.random() < .004) star = { x: Math.random() * cv.width * .6 + cv.width * .3, y: Math.random() * cv.height * .3, t0: t };
+        if (!star && Math.random() < .004) { star = { x: Math.random() * cv.width * .6 + cv.width * .3, y: Math.random() * cv.height * .3, t0: t }; window.gemFound && gemFound('stars'); }
         if (star) { const q = (t - star.t0) / 900; if (q > 1) star = null; else {
           const x = star.x - q * 380, y = star.y + q * 180, g = c.createLinearGradient(x, y, x + 120, y - 57);
           g.addColorStop(0, `rgba(255,248,225,${Math.sin(q * Math.PI)})`); g.addColorStop(1, 'rgba(255,248,225,0)');
@@ -322,6 +350,8 @@
         $('#nb-count').textContent = s < 0 ? 'cover' : `${s + 1}–${Math.min(s + 2, pages.length)}`;
         $('#nb-prev').disabled = s < 0; $('#nb-next').disabled = s + 2 >= pages.length;
         $('.corner.next', book)?.addEventListener('click', () => turn(1)); $('.corner.prev', book)?.addEventListener('click', () => turn(-1));
+        if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { window.gemFound && gemFound('notebook'); io.disconnect(); } }), { threshold: .9 });
+          $$('.coffee-ring, .doodle', book).forEach(x => io.observe(x)); }
       };
       let busy = false;
       const turn = d => {
@@ -372,29 +402,22 @@
     /* ---------- clothes rack ---------- */
     clothing() {
       document.title = 'Clothing — ' + P.short;
-      const tee = (s, i) => `<svg viewBox="0 0 200 210" aria-hidden="true"><path d="M100 4 v14" stroke="#7a5a2a" stroke-width="3"/><path d="M84 22 Q100 8 116 22" fill="none" stroke="#7a5a2a" stroke-width="3"/>
-        <path class="cloth" d="M60 28 L84 22 Q100 36 116 22 L140 28 L184 56 L168 92 L148 82 L148 200 L52 200 L52 82 L32 92 L16 56 Z" fill="${s.colour}" stroke="#172d4b" stroke-width="3" stroke-linejoin="round"/>
-        <g class="print" fill="${s.ink}">${i === 0 ? '<circle cx="100" cy="110" r="22"/>' + Array.from({ length: 10 }, (_, k) => { const a = k * Math.PI / 5; return `<rect x="98" y="72" width="4" height="12" rx="2" transform="rotate(${k * 36} 100 110)"/>`; }).join('')
-          : i === 1 ? '<path d="M112 90 a26 26 0 1 0 0 44 a20 20 0 1 1 0 -44z"/>' : '<circle cx="86" cy="108" r="14"/><circle cx="116" cy="108" r="14" fill="none" stroke="' + s.ink + '" stroke-width="5"/>'}</g></svg>`;
-      const tsh = projectById('tshirts'), up = projectById('upcycling'), job = jobById(up.parentJob);
-      set(`${head('The clothes rack', 'Clothing &amp; textiles', S.clothing.intro, back)}
-        <div class="wrap"><section><h2>T-shirt designs</h2><p class="lead">${esc(tsh.summary)}</p>
-          <div class="rack">${S.clothing.shirts.map((s, i) => `<button class="shirt" data-i="${i}" style="all:unset;cursor:pointer;text-align:center" aria-label="${esc(s.title)} — click to change colour">${tee(s, i)}<b>${esc(s.title)}</b></button>`).join('')}</div>
-          <div class="grid" style="margin-top:36px"><a class="note-card link" href="project.html?id=tshirts#logo"><img src="${ph('tshirtslogo', 'art', 1)}" alt="" style="width:72px;border-radius:10px">
-            <span><b>The logo behind the shirts</b><br><small>Part of the Sun &amp; Moon project</small></span><span class="arrow">→</span></a>
-            <a class="note-card link" href="project.html?id=tshirts"><span><b>Read the whole project</b><br><small>Case, process and result</small></span><span class="arrow">→</span></a></div></section>
-          <section class="block"><h2>${esc(up.title)}</h2><p class="lead">${esc(up.summary)}</p>
-            <div class="grid">${S.clothing.upcycled.map((u, i) => `<figure style="margin:0"><div class="ba" style="--cut:50%"><img src="${ph('before' + i, 'photo', 4 / 3)}" alt="Before: ${esc(u.before)}">
-              <img class="after" src="${ph('after' + i, 'art', 4 / 3)}" alt="After: ${esc(u.after)}"><span class="handle"></span><span class="lbl b">Before</span><span class="lbl a">After</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div><figcaption class="cap" style="padding-top:10px"><b>${esc(u.title)}</b> — ${esc(u.before)} → ${esc(u.after)}</figcaption></figure>`).join('')}</div>
-            ${job ? `<p class="grid" style="margin-top:26px"><a class="note-card link" href="job.html?id=${job.id}"><span>Part of my work as <b>${esc(job.role.toLowerCase())}</b> at <b>${esc(job.place)}</b></span><span class="arrow">→</span></a>` : '<p class="grid" style="margin-top:26px">'}
-              <a class="note-card link" href="project.html?id=upcycling"><span><b>The full up-cycling project</b></span><span class="arrow">→</span></a></p></section></div>`);
-      $$('.ba input').forEach(r => r.addEventListener('input', () => r.parentElement.style.setProperty('--cut', r.value + '%')));
-      // SURPRISE: click a shirt to try another colourway
-      const ways = [['#f2d9a6', '#c23a2b'], ['#172d4b', '#f2d9a6'], ['#e8e0cf', '#2f6b4f'], ['#c23a2b', '#fbf6ea'], ['#2f6b4f', '#f2c46b']];
-      $$('.shirt').forEach(b => { let w = +b.dataset.i; b.addEventListener('click', () => { w = (w + 1) % ways.length;
-        $('.cloth', b).setAttribute('fill', ways[w][0]); $$('.print *', b).forEach(x => x.getAttribute('fill') !== 'none' ? x.setAttribute('fill', ways[w][1]) : x.setAttribute('stroke', ways[w][1]));
-        b.animate([{ transform: 'rotate(-6deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(0)' }], { duration: 600, easing: 'ease-out' }); }); });
+      const C = S.clothing, fig = (it, si, k) => `<figure><button type="button" class="costume-open" data-s="${si}" data-k="${k}" aria-label="${esc(it.cap)}">${it.clip
+          ? `<video muted loop playsinline preload="none" poster="${it.src}"><source src="${it.clip.replace(/\.mp4(\?|$)/, '.webm$1')}" type="video/webm"><source src="${it.clip}" type="video/mp4"></video>`
+          : `<img src="${it.src}" alt="${esc(it.cap)}" loading="lazy">`}</button><figcaption>${esc(it.cap)}</figcaption></figure>`;
+      set(`${head('The clothes rack', 'Clothing &amp; textiles', C.intro, back)}
+        <div class="wrap">${C.sections.map((sec, si) => { let k = 0;
+          return `<section class="cloth-sec" id="${sec.id}"><h2>${esc(sec.heading)}</h2><p class="lead">${esc(sec.text)}</p>
+            ${sec.groups.map(g => `${g.title ? `<h3 class="cloth-sub">${esc(g.title)}${g.year ? ` <small>${g.year}</small>` : ''}</h3>${g.text ? `<p>${esc(g.text)}</p>` : ''}` : ''}
+              <div class="costume-grid">${g.items.map(it => fig(it, si, k++)).join('')}</div>
+              ${g.link ? `<p><a class="note-card link" href="${g.link[1]}" style="display:inline-flex"><span><b>${esc(g.link[0])}</b></span><span class="arrow">→</span></a></p>` : ''}`).join('')}
+            ${sec.link ? `<p><a class="note-card link" href="${sec.link[1]}" style="display:inline-flex"><span><b>${esc(sec.link[0])}</b></span><span class="arrow">→</span></a></p>` : ''}</section>`; }).join('')}</div>`);
+      // everything opens large, one section at a time; the films play while on screen
+      const lists = C.sections.map(sec => sec.groups.flatMap(g => g.items).map(it => ({ src: it.src, videoSrc: it.clip, title: it.cap, caption: '' })));
+      $$('.costume-open', app).forEach(b => b.addEventListener('click', () => lightbox(lists[+b.dataset.s], +b.dataset.k)));
+      const vids = $$('.costume-open video', app); vids.forEach(v => v.muted = true);
+      if (!reduce && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const pr = e.target.play(); pr && pr.catch(() => {}); } else e.target.pause(); }), { threshold: .4 });
+        vids.forEach(v => io.observe(v)); }
     },
 
     /* ---------- camera ---------- */
@@ -405,14 +428,14 @@
         <div class="wrap"><div class="masonry">${tiles(S.photo.photos, 'photo')}</div>
           <section class="p-section"><div><h2>Photo, video &amp; social media at work</h2></div><div>
             ${work.map(j => `<h3>${esc(j.role)} — ${esc(j.place)}</h3><p>${esc(j.summary)}</p>${j.bullets ? `<ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-              <p><a href="job.html?id=${j.id}" style="font-weight:800">More about this job →</a></p>`).join('')}
+              ${j.page ? `<p><a href="job.html?id=${j.id}" style="font-weight:800">More about this job →</a></p>` : ''}`).join('')}
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${S.photo.social.map((s, i) => `<div class="phone-frame" style="padding:8px;border-radius:26px;width:100%">
               <div class="screen" style="min-height:0;border-radius:20px;position:relative"><img src="${ph('social' + i, 'photo', 9 / 16)}" alt="" style="aspect-ratio:9/16;object-fit:cover">${fakeVideo('s' + i)}</div>
               <p style="color:#fff;margin:8px 4px 2px;font-size:14px"><b>${esc(s.title)}</b><br>${esc(s.note)}</p></div>`).join('')}</div></div></section></div>
         <div class="flash" aria-hidden="true"></div>`);
       bindLightbox(app, S.photo.photos, 'photo');
       // SURPRISE: a camera-flash every time a photo is opened
-      document.addEventListener('lightbox:open', () => { if (!reduce) $('.flash').animate([{ opacity: .9 }, { opacity: 0 }], { duration: 450, easing: 'ease-out' }); });
+      document.addEventListener('lightbox:open', () => { window.gemFound && gemFound('camera'); if (!reduce) $('.flash').animate([{ opacity: .9 }, { opacity: 0 }], { duration: 450, easing: 'ease-out' }); });
     },
 
     /* ---------- business card: CV ---------- */
@@ -429,7 +452,9 @@
             ${Object.entries(S.skills).map(([k, v]) => `<h2>${esc(k)}</h2><p class="chips">${v.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</p>`).join('')}</aside>
           <div><h2>Experience</h2>${work.map(j => `<div class="item"><b>${esc(j.place)} — ${esc(j.role)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
             <h2>Education</h2>${edu.map(j => `<div class="item"><b>${esc(j.role)}, ${esc(j.place)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
-            <h2>Selected projects</h2>${S.projects.filter(p => p.featured && !p.placeholder).sort((a, b) => a.order - b.order).map(p => `<div class="item"><b><a href="project.html?id=${p.id}">${esc(p.title)}</a></b><small>${p.year} · ${esc(p.type)}</small></div>`).join('')}
+            ${(S.recognition || []).length ? `<h2>Recognition</h2>${S.recognition.map(([t, d, u]) => `<div class="item"><b>${u ? `<a href="${u}">${esc(t)}</a>` : esc(t)}</b><p style="margin:4px 0 0">${esc(d)}</p></div>`).join('')}` : ''}
+            <h2>Selected projects</h2>${S.projects.filter(p => p.featured && !p.placeholder).sort((a, b) => a.order - b.order).map(p => { const out = (p.inShort || []).find(x => x[0] === 'Outcome');
+              return `<div class="item"><b><a href="project.html?id=${p.id}">${esc(p.title)}</a></b><small>${p.year} · ${esc(p.type)}</small>${out ? `<p style="margin:4px 0 0">${esc(out[1])}</p>` : ''}</div>`; }).join('')}
           </div></div></article></div>`);
     },
 
@@ -473,36 +498,57 @@
       const tilt = i => [-3, 2, -1.5, 3, -2.5, 1.5, -2, 2.5, -1, 3, -3][i % 11];
       const pin = (w, i) => typeof w === 'string'
         ? `<li class="pin todo" style="--r:${tilt(i)}deg"><img class="me-sleepy" src="img/me/sleepy.webp" alt="" loading="lazy"><span>To come</span><p>${esc(w)}</p></li>`
-        : `<li class="pin" style="--r:${tilt(i)}deg"><a href="${w.href}"><img src="${w.src}" alt="${esc(w.cap)}" loading="lazy" width="${w.w}" height="${w.h}"></a><p>${esc(w.cap)}</p></li>`;
+        : `<li class="pin" style="--r:${tilt(i)}deg">${w.href ? `<a href="${w.href}">` : `<button type="button" class="pin-open" data-src="${w.src}">`}<img src="${w.src}" alt="${esc(w.cap)}" loading="lazy" width="${w.w}" height="${w.h}">${w.clip ? '<span class="pin-play" aria-hidden="true">▶</span>' : ''}${w.href ? '</a>' : '</button>'}<p>${esc(w.cap)}</p></li>`;
       const q = A.people.quote;
       set(`<section class="page-head wrap">${back}<div class="about-hero" style="margin-top:28px">
-            <figure class="portrait todo-portrait"><div><img class="me-sleepy" src="img/me/sleepy.webp" alt="" style="width:46%"><span>To come</span><p>A photo of me</p></div><figcaption>that's me (soon)</figcaption></figure>
+            ${A.portrait ? `<figure class="portrait real-portrait"><img src="${A.portrait.src}" alt="Freyja" width="900" height="1200"><figcaption>${esc(A.portrait.cap)}</figcaption></figure>`
+              : `<figure class="portrait todo-portrait"><div><img class="me-sleepy" src="img/me/sleepy.webp" alt="" style="width:46%"><span>To come</span><p>A photo of me</p></div><figcaption>that's me (soon)</figcaption></figure>`}
             <div><div class="eyebrow">About me</div><h1>Hi, I'm <span class="scribble">Freyja</span>.</h1><p class="motto">${esc(A.hello)}</p></div></div></section>
         <div class="wrap about">
+          ${A.now ? `<aside class="about-now"><div class="eyebrow">${esc(A.now.heading)}</div><dl>${A.now.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+            <p class="chips">${A.now.links.map(([t, u], k) => `<a class="${k ? 'btn ghost' : 'btn'}" href="${u}">${esc(t)}</a>`).join('')}</p></aside>` : ''}
+          <section class="block people"><div class="people-grid"><div><h2>${esc(A.people.heading)}</h2><div class="about-text">${para(A.people.text)}</div></div>
+            <figure class="side-quote"><blockquote><p>“${esc(q.text)}”</p></blockquote><figcaption><b>${esc(q.name)}</b><span>${esc(q.role)}</span><span>Translated from Danish</span>
+              <details><summary>Original wording</summary><p lang="da">“${esc(q.original)}”</p></details></figcaption></figure></div></section>
           <section class="block made" id="made">
             <h2>${esc(A.made.heading)}</h2><div class="about-text">${para(A.made.before)}</div>
             <ul class="about-wall" aria-label="Some of the things I've made">${A.made.wall.map(pin).join('')}</ul>
             <div class="about-text">${para(A.made.after)}</div></section>
-          <section class="block people"><div class="people-grid"><div><h2>${esc(A.people.heading)}</h2><div class="about-text">${para(A.people.text)}</div></div>
-            <figure class="side-quote"><blockquote><p>“${esc(q.text)}”</p></blockquote><figcaption><b>${esc(q.name)}</b><span>${esc(q.role)}</span><span>Translated from Danish</span>
-              <details><summary>Original wording</summary><p lang="da">“${esc(q.original)}”</p></details></figcaption></figure></div></section>
-          <section class="block mum"><div class="mum-card"><h2>${esc(A.mum.heading)}</h2><div class="about-text">${para(A.mum.text)}</div></div></section>
+          <section class="block mum"><div class="mum-card${A.mum.clip ? ' has-clip' : ''}"><div><h2>${esc(A.mum.heading)}</h2><div class="about-text">${para(A.mum.text)}</div></div>
+            ${A.mum.clip ? `<figure class="mum-clip"><video muted loop playsinline autoplay preload="metadata" poster="${A.mum.clip.poster}"><source src="${A.mum.clip.src.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${A.mum.clip.src}" type="video/mp4"></video><figcaption>${esc(A.mum.clip.cap)}</figcaption></figure>` : ''}</div></section>
           <aside class="tools-note"><h2>${esc(A.tools.heading)}</h2><p>${esc(A.tools.text)}</p><a href="${A.tools.link[1]}">${esc(A.tools.link[0])} <span aria-hidden="true">→</span></a></aside>
-          <section class="block"><h2>A few things that describe me</h2><p class="hand" style="font-size:24px;margin-top:-8px">shuffle them</p>
-            <div class="trait-cards">${A.traits.map(([t, d], i) => `<button type="button" class="trait-card" style="--r:${(i % 2 ? 1.5 : -1.5) * (1 + i % 2)}deg;--bg:${cols[i % cols.length][0]};--fg:${cols[i % cols.length][1]}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('')}</div></section>
+          <section class="block"><h2>A few things that describe me</h2>
+            <ul class="traits">${A.traits.map(([t, d], i) => `<li style="--bg:${cols[i % cols.length][0]};--fg:${cols[i % cols.length][1]}"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></section>
           <section class="block words" aria-labelledby="words-h"><div class="eyebrow" id="words-h">A few words from people I've worked with</div>
             <div class="words-grid">${A.words.map(w => `<figure><blockquote><p>“${esc(w.text)}”</p></blockquote>
               <figcaption><b>${esc(w.name)}</b><span>${esc(w.role)}</span>${w.translated ? '<span>Translated from Danish</span>' : ''}
               ${w.href ? `<a href="${w.href}">See the project →</a>` : ''}${w.pdf ? `<a href="${w.pdf}" target="_blank" rel="noopener">${esc(w.pdfLabel || 'Full recommendation')} <small>(PDF, in Danish)</small> ↗</a>` : ''}
               ${w.original ? `<details><summary>Original wording</summary><p lang="da">“${esc(w.original)}”</p></details>` : ''}</figcaption></figure>`).join('')}</div></section></div>`);
-      // SURPRISE: the trait cards shuffle when clicked
-      $('.trait-cards').addEventListener('click', e => { if (!e.target.closest('.trait-card')) return; const box = $('.trait-cards'), kids = $$('.trait-card', box);
-        const first = new Map(kids.map(k => [k, k.getBoundingClientRect()])); kids.sort(() => Math.random() - .5).forEach(k => box.append(k));
-        if (!reduce) kids.forEach(k => { const a = first.get(k), b = k.getBoundingClientRect(); k.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: `rotate(var(--r))` }], { duration: 500, easing: 'cubic-bezier(.3,1.4,.5,1)' }); }); });
+      // pieces on the wall without a page of their own open large; the lettering opens as a little series
+      const wallBig = A.made.wall.filter(w => typeof w !== 'string' && !w.href).map(w => ({ src: w.src, videoSrc: w.clip, title: w.cap, caption: '' }));
+      $$('.pin-open', app).forEach(b => b.addEventListener('click', () => lightbox(wallBig, Math.max(0, wallBig.findIndex(x => x.src === b.dataset.src)))));
+      const mv = $('.mum-clip video'); if (mv) { mv.muted = true; if (reduce) { mv.removeAttribute('autoplay'); mv.pause(); } }
     },
 
+    /* the old spoilers address now leads to the spoilers inside Behind the portfolio */
+    gems() { location.replace('behind.html#spoilers'); },
+
     /* ---------- behind the portfolio: the case-study layout, but not one of the projects ---------- */
-    behind() { R.project(S.behind); }
+    behind() { R.project(S.behind);
+      // SPOILERS: where the hidden gems are, at the end of the story. Each answer stays covered until asked for
+      const G = S.gems, ex = $('.cs-exits', app); if (!G || !ex) return; let n = 0;
+      ex.insertAdjacentHTML('beforebegin', `<section class="cs-block gems" id="spoilers"><div class="eyebrow">Spoilers</div><h2>The hidden gems</h2><p>${esc(G.intro)}</p>
+        ${G.groups.map(g => `<h3 class="gems-sub">${esc(g.title)}</h3><div class="gem-grid">${g.items.map(it => { n++;
+          return `<article class="gem${(window.gemsFound ? gemsFound() : []).includes(it.id) ? ' found' : ''}"><small>Gem ${n}${(window.gemsFound ? gemsFound() : []).includes(it.id) ? ' · found it ✓' : ''}</small><h3>${esc(it.title)}</h3><p class="gem-hint">${esc(it.hint)}</p>
+            <button type="button" class="gem-show" aria-expanded="false">Show me</button>
+            <div class="gem-how" hidden><p>${esc(it.how)}</p>${it.href ? `<a href="${it.href}"${it.href === 'index.html' ? ' data-room' : ''}>Go and try it →</a>` : ''}</div></article>`; }).join('')}</div>`).join('')}
+        <p style="margin-top:24px"><button type="button" class="chip" id="gems-all">Show all the answers</button></p></section>`);
+      const open = (b, on) => { b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; b.textContent = on ? 'Hide it again' : 'Show me'; b.closest('.gem').classList.toggle('open', on); };
+      $$('.gem-show', app).forEach(b => b.addEventListener('click', () => open(b, b.getAttribute('aria-expanded') !== 'true')));
+      $('#gems-all').addEventListener('click', e => { const all = $$('.gem-show', app), on = all.some(b => b.getAttribute('aria-expanded') !== 'true');
+        all.forEach(b => open(b, on)); e.target.textContent = on ? 'Cover them up again' : 'Show all the answers'; });
+      if (location.hash === '#spoilers') setTimeout(() => $('#spoilers').scrollIntoView(), 60);
+    }
   };
   (R[page] || (() => {}))();
 })();

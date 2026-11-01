@@ -19,7 +19,9 @@ const PLANTS = {"pothos": {"x": 200, "y": 480, "w": 1400, "h": 2820, "hit": "dat
       leaves: m.leaves.map(([ax, ay, x, y, w, h, px, py, len]) => ({ ax, ay, x, y, w, h, px, py, len, cx: x + w / 2, cy: y + h / 2,
         th: 0, om: 0, k: 70 + Math.random() * 50 })) };
     P.holes.onload = P.atlas.onload = () => { if (++P.n === 2) prep(P); };
-    P.holes.src = m.holes; P.atlas.src = m.atlas;
+    const setSrc = () => { const d = document.documentElement.classList.contains('day'); P.n = 0;
+      P.holes.src = d ? `anim/day/plants/${name}_holes.webp` : m.holes; P.atlas.src = d ? `anim/day/plants/${name}_atlas.webp` : m.atlas; };
+    setSrc(); document.addEventListener('roomday', setSrc);
     const hi = new Image(); hi.onload = () => {
       const c = document.createElement('canvas'); c.width = P.hw = hi.width; c.height = P.hh = hi.height;
       const x = c.getContext('2d'); x.drawImage(hi, 0, 0); P.hit = x.getImageData(0, 0, hi.width, hi.height).data;
@@ -64,7 +66,7 @@ const PLANTS = {"pothos": {"x": 200, "y": 480, "w": 1400, "h": 2820, "hit": "dat
       if (P.hit[(hy * P.hw + hx) * 4] < 128) continue;
       if (P.last && Math.hypot(x - P.last.x, y - P.last.y) < 40 && now - P.last.t < .2) continue;
       P.last = { x, y, t: now };
-      nudge(P, x, y, vx || 1, vy, 1);
+      nudge(P, x, y, vx || 1, vy, 1); window.gemFound && window.gemFound('plants');
     }
   });
   // Only leaves that are moving are drawn: first what lies behind them (so their resting spot doesn't show twice),

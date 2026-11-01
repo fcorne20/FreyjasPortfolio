@@ -12,7 +12,7 @@
     if (e.pointerType === 'touch') return;
     const t = scene.classList.contains('drawing') ? null : e.target.closest('[data-label]');
     if (t !== shown) { shown = t; tag.textContent = t ? t.dataset.label : ''; tag.classList.toggle('on', !!t); }
-    if (t) tag.style.transform = `translate(${e.clientX + 18}px, ${e.clientY + 14}px)`;
+    if (t) tag.style.transform = `translate(${e.clientX - tag.offsetWidth / 2}px, ${e.clientY - tag.offsetHeight / 2}px)`;   // the label sits right on the pointer: it is the cursor
   });
   scene.addEventListener('pointerleave', () => { shown = null; tag.classList.remove('on'); });
 
@@ -50,8 +50,8 @@
   addEventListener('pageshow', e => { if (e.persisted) scene.classList.remove('zooming'); });
 
   /* ---------- Freyja says hi (and blinks) on hover ---------- */
-  const fh = $('#freyja-hit'), bubble = $('#freyja-bubble'), blink = $('#blink');
-  const hello = on => { scene.classList.toggle('hover-freyja', on); bubble.classList.toggle('on', on);
+  const fh = $('#freyja-hit'), blink = $('#blink');   // her label follows the cursor like every other object's
+  const hello = on => { scene.classList.toggle('hover-freyja', on);
     if (on && blink) { blink.style.opacity = 1; setTimeout(() => blink.style.opacity = 0, 140); } };
   fh.addEventListener('pointerenter', () => hello(true)); fh.addEventListener('pointerleave', () => hello(false));
   fh.addEventListener('focus', () => hello(true)); fh.addEventListener('blur', () => hello(false));
@@ -156,14 +156,13 @@
     scene.addEventListener('pointermove', () => { clearTimeout(t); try { localStorage.setItem('room-hint', '1'); } catch (e) {} }, { once: true }); }
 
   /* ---------- the plain view under the room ---------- */
-  const art = [...S.art.works.slice(0, 3).map(w => ({ ...w, href: 'paintings.html', kind: 'art' })), ...S.digital.works.slice(0, 3).map(w => ({ ...w, href: 'digital.html', kind: 'art' })),
-               ...S.photo.photos.slice(0, 3).map(w => ({ ...w, href: 'photo.html', kind: 'photo' }))];
+  const OC = S.offClock, art = OC.items;
   $('#index').innerHTML = `<div class="stars" aria-hidden="true"></div><div class="wrap">
       <div class="plain-head"><div><div class="eyebrow">Selected work</div><h2>Things I've made</h2></div><a class="btn ghost" href="projects.html">All projects →</a></div>
       <div class="grid">${S.projects.filter(p => p.featured).sort((a, b) => a.order - b.order).slice(0, 6).map(p => projectCard(p)).join('')}</div>
-      <div class="plain-head sky-row" style="margin-top:clamp(48px,7vw,96px)"><canvas class="shooting" aria-hidden="true"></canvas><div><div class="eyebrow" style="color:var(--orange)">Art, digital &amp; photo</div><h2>Off the clock</h2></div>
-        <div class="chips"><a class="chip" href="art.html">Art</a><a class="chip" href="digital.html">Digital</a><a class="chip" href="photo.html">Photo</a><a class="chip" href="sketchbook.html">Notebook</a></div></div>
-      <div class="strip">${art.map(w => `<a class="strip-item" href="${w.href}"><img src="${imgOf(w, w.kind, w.ratio)}" alt="${esc(w.title)}" loading="lazy" style="aspect-ratio:${w.ratio}"><span>${esc(w.title)}</span></a>`).join('')}</div>
+      <div class="plain-head sky-row" style="margin-top:clamp(48px,7vw,96px)"><canvas class="shooting" aria-hidden="true"></canvas><div><div class="eyebrow" style="color:var(--orange)">${esc(OC.eyebrow)}</div><h2>Off the clock</h2></div>
+        <div class="chips">${OC.links.map(([t, u]) => `<a class="chip" href="${u}">${esc(t)}</a>`).join('')}</div></div>
+      <div class="strip">${art.map(w => `<a class="strip-item" href="${w.href}"><img src="${w.img}" alt="${esc(w.title)}" loading="lazy"><span>${esc(w.title)}</span></a>`).join('')}</div>
       <div class="plain-about"><img src="${ph('portrait', 'photo', .8)}" alt="Portrait of Freyja" loading="lazy">
         <div><div class="eyebrow" style="color:var(--green)">About</div><h2>Hi, I'm Freyja</h2><p class="lead">${esc(P.intro)}</p>
         <p class="chips"><a class="btn" href="about.html">More about me</a><a class="btn ghost" href="cv.html">CV</a><a class="btn ghost" href="contact.html">Say hi</a></p></div></div></div>`;
@@ -179,7 +178,7 @@
   /* a shooting star, like the ones in the window, crosses the gap above "Off the clock" as it scrolls into view */
   const row = $('.sky-row', plain), cv = $('.shooting', row), cx = cv.getContext('2d');
   let flying = false;
-  function shoot() {
+  function shoot() { window.gemFound && window.gemFound('stars');
     if (flying || reduce || !document.body.classList.contains('night')) return; flying = true;
     const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
     const W = r.width, H = r.height, x0 = W * .7, y0 = H * .1, x1 = W * .36, y1 = H * .72, dur = 1100, t0 = performance.now();
@@ -196,6 +195,30 @@
       requestAnimationFrame(frame);
     })(t0);
   }
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setTimeout(shoot, 250); }), { threshold: 1, rootMargin: '0px 0px -15% 0px' }).observe(row);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.documentElement.classList.contains('day')) setTimeout(shoot, 250); }), { threshold: 1, rootMargin: '0px 0px -15% 0px' }).observe(row);
   addEventListener('scroll', () => requestAnimationFrame(sky), { passive: true }); addEventListener('load', sky); sky();
+
+
+  /* ---------- day and night: click the moon and the sun comes up (a hidden gem: no label, the cursor stays small).
+     The room's picture and every cutout swap to the day versions, and the rest of the site follows. Kept for this visit ---------- */
+  (() => { const mb = $('#moon-hit'); if (!mb) return;
+    const html = document.documentElement, bg = $('.scene > img.bg');
+    const nightBg = { src: bg.getAttribute('src'), srcset: bg.getAttribute('srcset') };
+    const dayBg = { src: nightBg.src.replace('Portfolio_4k-2_transparent', 'Portfolio_day_transparent'), srcset: nightBg.srcset.replace(/Portfolio_4k-2_transparent/g, 'Portfolio_day_transparent') };
+    const DAY = /(?:^|\/)(arcade_ext|arcade_front|lukkede|tablet_front|binder_red|binder_green|Skitsebog|Visitkort|toej_clean|kamera|haar|arm_front|flame|shade|poster|Canvas|Pladespiller|Lavalampe|Lava_glas|phone|pen_green_gone|pen_blue_gone|pen_green|pen_blue|pen_green_cap|pen_blue_cap)\.png(\?.*)?$/;
+    const imgs = $$('img', scene).filter(i => !i.closest('#pen-cursor') && DAY.test(i.getAttribute('src') || ''));
+    imgs.forEach(i => { i.dataset.night = i.getAttribute('src'); i.dataset.day = 'anim/day/' + i.getAttribute('src').match(DAY)[1] + '.webp'; });
+    const apply = on => {
+      const b = on ? dayBg : nightBg; bg.setAttribute('srcset', b.srcset); bg.setAttribute('src', b.src);
+      imgs.forEach(i => i.setAttribute('src', on ? i.dataset.day : i.dataset.night));
+      mb.setAttribute('aria-pressed', on);
+    };
+    if (html.classList.contains('day')) apply(true);
+    mb.addEventListener('click', e => { e.preventDefault(); e.stopPropagation();
+      const on = !html.classList.contains('day');
+      // a short soft fade over the room while the pictures swap
+      scene.classList.add('daynight'); setTimeout(() => { html.classList.toggle('day', on); apply(on);
+        try { sessionStorage.setItem('room-day', on ? '1' : ''); } catch (er) {}
+        document.dispatchEvent(new CustomEvent('roomday', { detail: on }));
+        setTimeout(() => scene.classList.remove('daynight'), 60); }, 280); }); })();
 })();

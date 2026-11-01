@@ -50,82 +50,68 @@
     ${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<line x1="${20 + Math.cos(a) * 13}" y1="${20 + Math.sin(a) * 13}" x2="${20 + Math.cos(a) * 18}" y2="${20 + Math.sin(a) * 18}" stroke="#c23a2b" stroke-width="2.5" stroke-linecap="round"/>`; }).join('')}
     <path d="M16 19.5q1.2 1 2.4 0M21.6 19.5q1.2 1 2.4 0M17.5 23.5q2.5 2 5 0" fill="none" stroke="#172d4b" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
-  /* ---------- the logo: a little lava lamp in the shape of Freyja's logo. Blobs of lava drift up and down;
-     hover, focus or tap and the lava gathers into her name ---------- */
-  const LOGO = {"inner": "M95.36,29.9l-.4,2.95c-.24,1.82-1.78,5.6-2.84,7.23-.69,1.07-1.4,2.07-2.32,2.94l-1.13,1.07c-1.64,1.56-4.54,2.88-6.78,3.49l-2.14.58c-1.69.46-3.34.92-4.89,1.75-1.65.87-3.13,1.9-4.55,3.11l-1.93,1.65c-2.07,1.77-4.56,2.91-7.28,3.29l-1.24.1h-.96s-1.73-.19-1.73-.19c-2.24-.49-4.25-1.5-6.07-2.9l-1.04-.8-2.47-1.77c-1.52-.98-3.11-1.69-4.87-2.13-3.46-.86-6.02-.53-9.37.59l-3.11,1.2c-2.6,1-4.79,1.87-7.72,1.92l-1.26.02-.75-.06c-4.18-.34-8.22-2.39-11.08-5.47-2.18-2.35-3.67-5.14-4.55-8.22-.48-1.69-.59-3.38-.4-5.14.22-2,1.06-4.16,1.15-6.05.04-.86.05-1.7,0-2.56-.14-2.3-1.07-4.3-1.27-6.73-.07-.87.02-1.72.12-2.61.13-1.16.44-2.25.93-3.3.79-1.69,1.79-3.21,3.12-4.54,1.64-1.63,4.27-3.22,6.53-3.9,3.67-1.29,8.04-1.23,11.76-.17,3.04.86,4.43,1.52,7.12,3.09l2.07,1.21c1.15.67,2.31,1.22,3.56,1.69,1.49.56,2.97.87,4.55.99,1.93.15,4.11-.19,5.94-.83,1.37-.49,2.65-1.05,3.89-1.8l4.18-2.52c1.58-.95,3.22-1.56,5.06-1.88,2.51-.44,5.1.15,7.29,1.47l3.14,2.04c2.33,1.52,5.09,2.12,7.85,2.37,2.81.25,5.52,1.07,7.81,2.77,3.89,2.89,5.78,7.93,6.05,12.67v3.38Z", "ring": "M99.67,26.99l-.06-1.58c-.25-2.86-.97-5.63-2.16-8.24-1.04-2.29-2.49-4.28-4.34-5.95-3.11-2.81-6.57-4.14-10.73-4.52-1.53-.14-3.01-.26-4.45-.81-1.33-.51-2.51-1.19-3.67-2.02-1.47-1.06-2.97-1.96-4.7-2.53-1.16-.38-2.3-.69-3.52-.7l-2.3-.02c-2.29.23-4.46.89-6.49,1.96l-2.45,1.42-2.23,1.42c-1.34.85-2.75,1.47-4.28,1.92-2.28.67-4.63.65-6.88-.18-1.64-.61-3.12-1.41-4.63-2.3-1.68-.99-3.33-1.9-5.13-2.68C28.79.95,25.78.21,22.68.05c-2.6-.13-4.73,0-7.27.62C8.66,2.31,2.88,7.04.77,13.76c-.81,2.57-1.05,5.82-.4,8.44l.61,2.47c.51,2.1.56,4.12-.02,6.19l-.57,2.58c-.57,3.11-.34,6.2.62,9.21.87,2.74,2.19,5.24,3.98,7.48l1.27,1.45c1.56,1.78,3.49,3.13,5.56,4.28,4.12,2.3,8.86,3.08,13.52,2.31,2.02-.33,3.9-.91,5.8-1.64,1.38-.53,2.66-1.11,4.07-1.54,1.38-.42,2.76-.72,4.2-.64,1.97.11,3.83.68,5.51,1.69,1.25.75,2.33,1.62,3.5,2.48,1.48,1.09,2.98,2.05,4.68,2.75,1.59.66,3.22,1.07,4.94,1.24h2.32c2.79-.18,5.4-1.05,7.81-2.45,1.36-.79,2.56-1.72,3.76-2.73l1.99-1.67c1.52-1.16,3.21-2.05,5.03-2.68l2.6-.74c1.72-.49,3.34-.94,4.94-1.66,2.07-.94,3.91-2.15,5.59-3.69,5.33-4.91,7.88-12.78,7.59-19.9ZM95.36,29.9l-.4,2.95c-.24,1.82-1.78,5.6-2.84,7.23-.69,1.07-1.4,2.07-2.32,2.94l-1.13,1.07c-1.64,1.56-4.54,2.88-6.78,3.49l-2.14.58c-1.69.46-3.34.92-4.89,1.75-1.65.87-3.13,1.9-4.55,3.11l-1.93,1.65c-2.07,1.77-4.56,2.91-7.28,3.29l-1.24.1h-.96s-1.73-.19-1.73-.19c-2.24-.49-4.25-1.5-6.07-2.9l-1.04-.8-2.47-1.77c-1.52-.98-3.11-1.69-4.87-2.13-3.46-.86-6.02-.53-9.37.59l-3.11,1.2c-2.6,1-4.79,1.87-7.72,1.92l-1.26.02-.75-.06c-4.18-.34-8.22-2.39-11.08-5.47-2.18-2.35-3.67-5.14-4.55-8.22-.48-1.69-.59-3.38-.4-5.14.22-2,1.06-4.16,1.15-6.05.04-.86.05-1.7,0-2.56-.14-2.3-1.07-4.3-1.27-6.73-.07-.87.02-1.72.12-2.61.13-1.16.44-2.25.93-3.3.79-1.69,1.79-3.21,3.12-4.54,1.64-1.63,4.27-3.22,6.53-3.9,3.67-1.29,8.04-1.23,11.76-.17,3.04.86,4.43,1.52,7.12,3.09l2.07,1.21c1.15.67,2.31,1.22,3.56,1.69,1.49.56,2.97.87,4.55.99,1.93.15,4.11-.19,5.94-.83,1.37-.49,2.65-1.05,3.89-1.8l4.18-2.52c1.58-.95,3.22-1.56,5.06-1.88,2.51-.44,5.1.15,7.29,1.47l3.14,2.04c2.33,1.52,5.09,2.12,7.85,2.37,2.81.25,5.52,1.07,7.81,2.77,3.89,2.89,5.78,7.93,6.05,12.67v3.38Z", "letters": ["M17.91,23.52c-.3-.25-.41-.57-.56-1.02-.09-.28-.45-1.37.04-2.58.13-.33.43-1.07,1.15-1.49.88-.52,1.91-.26,2.76-.03,3.72,1,4.09,1.42,5.74,1.74,1.3.25,3.38.63,5.39-.39.67-.34,2-1.01,2.41-2.5.36-1.32-.13-2.86-1.12-3.62-.92-.71-1.84-.42-3.99-.32-2.88.13-6.16-.17-10.26-.54-.37-.03-1.31.01-2.54.19-.45.06-.94.33-1.34.51-2.87,1.32-3.65,4.5-3.14,7.49l.59,3.47.18,1.11c.37,2.24.16,4.59-.41,6.79-.36,1.42-.72,2.78-.87,4.24v1.39c0,.13-.1,2.4,1.77,3.71,1.78,1.25,3.76.53,4.03.42.8-.31,1.29-.78,1.77-1.27.55-.55,2.23-2.23,2.41-4.25.31-3.42-3.73-6.79-3.12-7.5.27-.31.67-.43.67-.43.17-.05.36-.07.57-.05l1.73.17c1.53.05,2.8-.88,3.24-2.28.15-.47.17-.94.07-1.37-.03-.12-.21-.86-.78-1.31-.4-.32-.91-.42-3.42-.15-1.8.19-2.45.34-2.98-.11Z", "M39.03,25.08c.08-.8-.04-1.67-.5-2.35-.62-.92-1.64-1.52-2.75-1.48-1.95.07-3.82,2-4.57,3.67l-.72,1.61c-.18.41-.29.95-.65,1.05-.28.07.12-1.95.36-2.79.17-.6-.1-1.05-.64-1.28-.19-.08-.36-.1-.47-.11-.36-.03-1.4-.11-2.03.39-.51.4-.56,1.03-.67,2.07-.09.88-.24,2.23-.47,3.98-.17,1.07-.34,2.13-.5,3.2-.62,2.45-.46,4.38-.26,5.54.35,2.05,1.02,2.65,1.27,2.9.66.65,1.7.93,2.61.81,1.07-.15,1.94-.67,2.61-1.49.9-1.09,1.2-2.53,1.01-3.95-.24-1.84-1.12-3.33-1.29-4.61-.17-1.24.39-2.38,1.26-3.22.54-.52,1.17-.79,1.93-.63.92.19,1.79,0,2.59-.47,1.07-.62,1.77-1.6,1.91-2.85Z", "M48.86,37.47c1.06-.88,1.55-1.93,1.7-2.31.29-.7.35-1.24.36-1.38.05-.54.14-1.52-.44-2.22-.51-.6-1.27-.7-1.71-.75-1.45-.18-2.7.51-3.52.97-1.43.81-1.71,1.46-2.31,1.34-.45-.09-1.02-.59-1.46-2.55.69.16,1.88.33,3.31.06.74-.14,1.98-.4,3.15-1.39.46-.39,1.99-1.69,2.04-3.77.03-1.41-.62-2.67-1.59-3.64-.98-.98-2.21-1.52-3.61-1.66-2.01-.2-3.97.71-5.31,2.19-.23.25-.23.45-.07.73.87,1.57.31,3.87-1.24,4.9-.95.63-1.36.61-1.38,2.5v1.1c.05.98.29,1.89.65,2.81.16.42.36.81.6,1.18.91,1.4,2.15,2.11,2.59,2.35,2.01,1.1,3.93.94,4.53.88.83-.08,2.34-.22,3.72-1.35ZM44.61,24.22c.68.15,1.2.7,1.13,1.4-.11,1.22-2.14,1.8-3.55,1.43-.02-1.25,1.4-3.05,2.42-2.83Z", "M50.03,22.85c.73,1.03,1.23,2.13,1.51,3.4.22,1.04.55,2.02,1.06,2.93.13.23,1.43,2.3,3.63,2.39.93.04,1.67-.28,2.09-.51.05.43.07,1.21-.26,2.07-.18.47-.69,1.82-1.71,2.05-1.05.24-1.61-.93-2.8-.71-.85.16-1.35.91-1.52,1.17-.88,1.32-.65,3.29.4,4.48.72.82,1.65,1.07,2.06,1.18,1.31.35,2.39.02,2.97-.16,1.74-.55,2.75-1.73,3.21-2.28.82-.98,1.18-1.9,1.53-2.8.68-1.76.81-3.23.93-4.66.11-1.38.07-2.39-.01-4.42-.04-.93-.1-1.96-.25-3.18-.18-1.44-.27-2.17-.57-2.85-.23-.53-1.09-2.45-2.53-2.54-.6-.04-1.21.33-1.61.84-.56.71-.61,1.73-.36,2.6l.3,1.03.35,1.57c.16.69-.28,1.76-.81,1.77-1.3.01-1.98-2.16-2.26-3.55-.29-1.47-.98-2.77-2.25-3.49-1.05-.59-2.31-.25-3.11.68-.5.59-.64,1.43-.5,2.19l.49.81Z", "M68.91,27.11l-.49-3.04c-.21-1.29-.4-2.54-.79-3.77-.24-.77-.74-1.41-1.39-1.77-.93-.52-2.06.85-2.15,1.89-.08.93.02,1.78.2,2.69.51,2.66.9,5.28,1.07,8.01v4.11s-.14,1.41-.14,1.41l-.4,2.64c-.16,1.03-.52,1.99-.98,2.88-.74,1.43-2.36,2.42-3.27,1.52-.19-.27-.5-.65-.98-.97-1.47-.97-3.14-.46-3.3-.41-2.23.72-2.85,3.27-2.9,3.52-.18.8-.19,1.95,0,2.99.09.5.51,2.9,2.26,4.48,2.39,2.15,5.63,2.16,8.16.34,1.5-1.08,2.73-2.54,3.57-4.33.61-1.31,1.11-2.61,1.43-4.04.33-1.44.57-2.85.69-4.33l.18-2.3c.06-1.43.07-2.99,0-4.66-.11-2.55-.41-4.86-.76-6.87Z", "M63.92,17.38c.86.4,1.75.16,2.39-.5.88-.9.91-2.25.02-3.19-.57-.6-1.47-.87-2.29-.63-.71.2-1.2.72-1.46,1.37-.15.37-.16.7-.1,1.08.15.85.64,1.49,1.43,1.86Z", "M84.12,29.54c-1.95-.71-2.74-2.54-3.4-4.44l-.98-2.83c-.69-1.99-2.64-4.13-4.86-4.43-1.12-.15-2.19.05-3.13.64-.46.28-.86.59-1.17,1.02-.82,1.12-1.17,2.55-.71,3.86.24.68.86,1.32,1.6,1.29.87-.04,1.43-.85,1.56-1.65.11-.68.49-1.29,1.22-1.35.43-.04.78.39.86.49.47.57.57,1.57.15,2.24-.54.86-1.46.42-2.82,1.54-.63.52-.96,1.04-1.08,1.24-.1.17-.4.7-.61,1.72-.16.78-.46,2.27.13,3.98.22.63.41,1.21.97,1.76,1.09,1.08,2.59,1.02,2.93,1.01.92-.03,1.57-.4,2.26-.77,1.1-.59,1.84-1.31,2.29-1.82.12.41.34,1.03.77,1.69.33.5.68,1.03,1.36,1.41,1,.57,2.02.41,2.24.38,1-.17,1.89-.79,2.47-1.76.71-1.2.71-2.61-.05-3.79-.47-.72-1.21-1.12-2.01-1.41ZM76.25,31.04c-.49.23-1.19.56-1.74.22-.55-.34-.58-1.11-.59-1.34-.04-.96.6-1.61.73-1.74.54-.52,1.5-.95,1.98-.61.16.11.13.21.44,1.01.37.98.47,1.04.44,1.29-.09.61-.84.96-1.26,1.16Z"]};
+  /* ---------- the logo: Freyja's portrait, made of wax. The hair slowly flows like a lava lamp: its edges swell and slip,
+     little drops bud off and melt back in. Hover, focus or tap and it settles into the sharp portrait ---------- */
+  const LOGO = {"paths": ["M21.66,25.14l-.3,2.07c-.03.19-.42.63-.44.6l.05-1.64c-.34.9-.71,2.12-.44,3.16,1,3.9,3.33,4.62,6.35,6.72.43.3.81.9.65,1.46l-2.1,7.25c-.04.14-.24.39-.37.4-.16.02-.66-.08-.63-.24l.13-.73-1.49.09c-2.17,1.26-5.29,1.01-6.81-1.14-.54-.76-.73-1.01-1.86-.91-.74.07-1.51-1.1-1.84-1.88-.32.89.23,1.9,1.21,2.32-1.45.85-3.05,1.43-4.8,1.14-1.53-.26-2.92-1.32-3.54-2.76-.43-.99-.27-2.02-.15-3.13-.99.87-1.73,1.87-1.32,2.96.15.4.65.8,1.13,1.14-1.17.55-2.37.3-3.26-.44-1.83-1.49-1.2-3.69,0-5.88-2.42-2.27-2.2-4.85-.67-7.69-.17-1.9,1.62-.84,2.2-2.39-1.2-3.88.63-6.62,3.76-8.89l2.94-2.13c-.04-1.91.82-3.23,1.96-4.56.68-.79,1.21-1.76,2.07-2.41,1.06-.81,2.2-1.41,3.46-2C19.86,1.18,25.42-1.27,30.2.67c4.95-2.04,10.32.92,13.14,5.26l1.67,1.69c3.44,3.47,5.34,6.57,2.25,11.01-.31,1.61.58,3.5,1.61,4.72l.87,1.03c.94.93,1.96,1.77,2.73,2.87,1.52,2.16,1.44,4.91-.3,7.05,1.4,1.36,1.87,3.16,1.13,4.82-.73,1.64-2.34,2.87-4.31,2.55.5-.39.98-.83,1.08-1.29.14-.69.04-1.46-.64-1.79.18,1.12.17,2.01-.73,2.61.06,1.74-.97,3.12-2.56,3.74-1.9.74-3.85.52-5.68-.47-2.16,1.59-4.98,1.72-7.32.37l-.31.53c-.08.14-.44.15-.71.12l.47-9.03c.1-1.9-.49-3.53-2.33-4.42l-2.61-1.25c-2.83-1.36-1.83-3.72-3.33-4.69l-.07,1.23c-.06,1.09.14,2.02.69,2.97l.15.27c.05.09-.17.39-.26.34s-.31-.22-.39-.31c-1.8-1.96-.29-3.79-1.71-5-.57,1.59-.51,3.21.14,4.72l-.46,1.13-.14-.91c-.48-1.02-.74-2.06-.6-3.16l.29-2.3-.31.05ZM11.68,13.12c1.84-1.06,2.69-2.76,3.55-4.51-1.87.79-3.41,2.46-3.55,4.51ZM38.18,28.58c1.31-1.75,2.07-3.83,2.09-5.86l-.61.03,1.22-1.56-1.21-.91c-.13,1.15-.8,2.15-1.9,2.04-.34-.03-.97-.56-1.3-.82.62-1.71,2.31-2.35,4.09-2.06-.54-.89-1.39-.44-2.13-.37.44-.62,1.72-.55,2.21-.21.17.12.39.53.53.77.27-.46.69-1.4.74-1.94-.75-1.15-2.24-.16-3.79-.27-.12-1.1.67-1.43,1.5-1.59l.62-.12c-.4.08.63-1.81.12-3.12-.14.81-.11,2.24-1.07,2.5-1.22.14-2.65-.18-3.87-.55,1.54-1.84,1.44-3.36.83-5.35.02,1.96-.71,3.79-2.09,5.1l-2.54-.27,1.66,1.06c.24.15.3.82.11,1-.76.71-1.97-.46-3.95-.91-1.39-.32-3.08.18-4.11,1.1-.81.72-1.46,1.35-2.18,2.19-.46.53-.65,2.77-.17,2.67l.68-.13c-.13.75-.91.8-1.53.66-1.44-.34-1.47-2.8-3.32-2.12-.9.33-1.71,1.94-.99,2.77.6.68,1.22,1.24,1.87,1.92l1.28.23c.52-.43,1.03-.32,1.56.03l1.25.84c1.75-.25,2.01,1.28,2.52,2.93.35,1.13,1.56,1.79,2.6,2.19,1.36.51,2.41,1.24,3.56,2.08,1.25.9,4.45-2.25,5.71-3.94ZM45.17,10.49l.13-.17-.13.17ZM45.46,10.5l-.13.09c.67,1.92,1.14,3.89,1.43,5.96.82-1.5.87-3.27-.14-4.57l-1.16-1.48ZM31.36,10.69c-.75,1.14-1.49,1.96-2.61,3.07l.81.06c.06,0,1.63-1.93,1.8-3.13ZM24.05,15.09c1.11-.13,1.67-.86,2.2-1.62l-2.2,1.62ZM41.93,16.27s.01-.28.01-.42c0-.1-.09-.34-.08-.25-.22.17-.51.37-.43.41l.5.26ZM23.13,16.8c.24-.35,0-.36-.25-.25l-2.03.98c.76-.06,1.52-.31,2.28-.73ZM6.98,22.11c1.31-1.35,2.22-2.87,2.54-4.81-2.69,1.81-5.26,3.57-4.51,6.85l1.97-2.04ZM13.82,20.39l-1.1-.46.52,1.1.58-.64ZM41.24,21.26c.63.09,1.03-.11,1.29-.43l-1.29.43ZM14.3,21.33c0-.09-.07-.16-.16-.16s-.16.07-.16.16.07.16.16.16.16-.07.16-.16ZM17.23,23.22c-1.01.97-1.44-1.29-2.72-1.02,1.6,1.5,3.31,2.95,5.09,4.44.33-.04.48-.8.21-1.05l-2.58-2.37ZM48.83,26.73l2.09,5.7c1.39-2.17.14-4.35-2.09-5.7ZM19.52,28.42c.13-.2.22-.73.05-.84l-.72-.46c-.07.14-.11.7,0,.9.09.17.48.38.68.39ZM2.22,32.32l.92-1.86.56-2.14-1.19,1.16c-.81.8-.79,2.07-.29,2.83ZM25.41,41.47l1.27-4.38-2.62-1.85c-.39,2.17-1.64,3.21-.63,3.84s1.48,1.23,1.99,2.39Z", "M26.98,20.77l-.24-.57c-.05-.12-.27-.08-.48-.05l-.45.05c-.11.01-.01-.31.08-.36l.48-.28c.51-.3-2.02-.48-2.03-2.1l1.6.59-.25-1.14.86.6c1.44-1.16,3.82-1.19,4.84.51-1.27-.67-2.57-1.42-3.84-.51,1.9-.25,3.95.72,4.28,2.7-.84-.62-1.51-1.12-2.21-1.54-.05,1.48-1.02,1.49-1.12,2.48-.43-.42-.96-.58-1.52-.4Z", "M35.96,27.97c-1.09.78-1.26,2.26-3.19,1.56-.69-.25-1.03-.96-1.58-1.6l-.64-.75c1.97.14,2.23-.94,3.97-.38.17.06.74.01.84.17l.6.99ZM34.13,28.12l-1.03-.17c.26.36.76.34,1.03.17Z", "M20.77,23.13c-.29.2-.96-.02-1.24-.39-.31-.39-.18-1.02.14-1.5,0-.09-.41-.42-.56-.34l-.72.39c-.14-.38.11-.92.42-1.02.55-.18,1.06.01,1.37.42.38.49.4.99,0,1.46l.6.98Z", "M36.37,24.61c.16.27-1.19,1.35-1.92.81l1.67-1.23.25.42Z", "M34.68,24.81c-.42.16-.82.21-1.08.07.04-.16.3-.47.42-.41l.66.34Z"]};
+  const LV = { w: 53.65, h: 45.77, pad: 4 };
+  // a wink and a tongue, borrowed from the other portrait (Aktiv 6) and placed over this face's own eye and mouth
+  const WINK = { eye: "M13.4,12.71s-.12.18-.13.21-.1.05-.11.02l-.07-.26-.72-.02.33-.28c-.38-.14-.74-.43-.84-.89l.86.37.07-.26.57.32-.03-.55h.09s.15.45.15.45c.83-.03,1.45.27,2.16.73l-.46-.62c.36.12.58.46.55.82l.26.55c-.37-.07-.58-.15-.89-.37-.45-.32-1.32-.38-1.8-.22Z", mouth: "M17.64,18.73c-.22.32-.52.41-.86.37-.27-.03-.51-.31-.62-.63l-.45-1.3c-.06-.19-.23-.41-.37-.64.3.05.59,0,.89-.1l.86-.3c.14-.05.45.15.52.24l.35-.09c.1-.02.28.22.28.33l.03.51c-.83.05-.04.73-.63,1.6ZM16.87,16.8h-.06s.06,0,.06,0h.11s-.06,0-.06,0h-.06ZM17.06,17.15c.06.3.1.61.07.81-.12-.33-.15-.74-.43-.92-.19-.12-.57-.15-.83-.17l.4,1.29c.09.3.32.77.68.74.61-.06.77-.72.69-1.23-.06-.34-.31-.63-.58-.51Z" };
+  const LAVA_ON = false;   // the wax effect is switched off for now: the logo is the plain portrait. Set to true to bring it back
   function lavaLogo() {
-    return `<span class="lava-box"><canvas width="200" height="126"></canvas>
-      <svg class="lava" viewBox="0 0 99.69 62.52" aria-hidden="true" focusable="false"><path class="lava-ring" d="${LOGO.ring}" fill-rule="evenodd"/>
-      <g class="lava-crisp">${LOGO.letters.map(d => `<path d="${d}"/>`).join('')}</g></svg></span>`;
+    const vb = `${-LV.pad} ${-LV.pad} ${LV.w + 2 * LV.pad} ${LV.h + 2 * LV.pad}`;
+    if (!LAVA_ON) return `<span class="lava-box is-still"><svg class="lava" viewBox="${vb}" aria-hidden="true" focusable="false"><g class="lava-crisp">
+      ${LOGO.paths.map((d, i) => `<path d="${d}"${i === 1 ? ' class="face-eye"' : i === 2 ? ' class="face-mouth"' : ''}/>`).join('')}
+      <g class="face-wink" transform="translate(28.05 18.95) rotate(-4) scale(1.79) translate(-14 -12.35)"><path d="${WINK.eye}"/></g>
+      <g class="face-tongue" transform="translate(33.3 28.3) scale(1.79) translate(-16.75 -17.6)"><path d="${WINK.mouth}"/></g></g></svg></span>`;
+    return `<span class="lava-box"><canvas width="${(LV.w + 2 * LV.pad) * 4 | 0}" height="${(LV.h + 2 * LV.pad) * 4 | 0}"></canvas>
+      <svg class="lava" viewBox="${vb}" aria-hidden="true" focusable="false"><g class="lava-crisp">${LOGO.paths.map(d => `<path d="${d}"/>`).join('')}</g></svg></span>`;
   }
-  // Wax that lives in the logo, rendered like the lamp in the room: a pool lies along the bottom of the shape and
-  // creeps up its sides, blobs warm up, stretch, rise, cool and sink back. On hover the wax flows into the letters.
   function initLava(a) {
     const cv = a.querySelector('canvas'); if (!cv) return;
-    const W = cv.width, H = cv.height, S = W / 99.69, ctx = cv.getContext('2d');
-    const mk = (draw) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.scale(S, S); draw(g); return g.getImageData(0, 0, W, H).data; };
-    const inner = mk(g => { const p = new Path2D(LOGO.inner); g.fill(p); g.lineWidth = 2.4; g.stroke(p); });   // reaches a little under the outline: no seam
-    const lett = mk(g => LOGO.letters.forEach(d => g.fill(new Path2D(d))));
-    // inside mask, distance to the outline, and per-row / per-column edges of the inside
-    const ins = new Float32Array(W * H), dist = new Float32Array(W * H), L = new Float32Array(W * H);
-    const left = new Float32Array(H).fill(W / 2), right = new Float32Array(H).fill(W / 2), top = new Float32Array(W).fill(H / 2), bot = new Float32Array(W).fill(H / 2);
-    for (let y = 0; y < H; y++) { let l = -1, r = -1; for (let x = 0; x < W; x++) { const v = inner[(y * W + x) * 4 + 3] / 255; ins[y * W + x] = v; if (v > .5) { if (l < 0) l = x; r = x; } } if (l >= 0) { left[y] = l; right[y] = r; } }
-    for (let x = 0; x < W; x++) { let t = -1, b2 = -1; for (let y = 0; y < H; y++) if (ins[y * W + x] > .5) { if (t < 0) t = y; b2 = y; } if (t >= 0) { top[x] = t; bot[x] = b2; } }
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) dist[y * W + x] = Math.max(0, Math.min(x - left[y], right[y] - x, y - top[x], bot[x] - y));
-    // the letters, softened so the wax can grow into them
-    for (let i = 0; i < W * H; i++) L[i] = lett[i * 4 + 3] / 255;
+    const W = cv.width, H = cv.height, S = W / (LV.w + 2 * LV.pad), ctx = cv.getContext('2d');
+    const mk = draw => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.scale(S, S); g.translate(LV.pad, LV.pad); draw(g); return g.getImageData(0, 0, W, H).data; };
+    const full = mk(g => LOGO.paths.forEach(d => g.fill(new Path2D(d))));                          // the portrait as drawn
+    const solid = mk(g => LOGO.paths[0].split(/(?=M)/).forEach(d => d.trim() && g.fill(new Path2D(d))));     // its silhouette, no holes
+    const A = new Float32Array(W * H), O = new Float32Array(W * H);
+    for (let i = 0; i < W * H; i++) { A[i] = full[i * 4 + 3] / 255; O[i] = solid[i * 4 + 3] / 255; }
     const blur = (src, r) => { const out = new Float32Array(W * H), tmp = new Float32Array(W * H);
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let k = -r; k <= r; k++) { const xx = x + k; if (xx >= 0 && xx < W) { s += src[y * W + xx]; n++; } } tmp[y * W + x] = s / n; }
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let k = -r; k <= r; k++) { const yy = y + k; if (yy >= 0 && yy < H) { s += tmp[yy * W + x]; n++; } } out[y * W + x] = s / n; }
       return out; };
-    const LB = blur(blur(L, 2), 2);
-    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)), ease = t => t * t * (3 - 2 * t);
+    const AB = blur(A, 1), OB = blur(blur(O, 3), 3);
+    // where the outline is: a soft band around the silhouette's edge (the face and its details are left alone)
+    const band = new Float32Array(W * H); for (let i = 0; i < W * H; i++) { const d = (OB[i] - .5) / .22; band[i] = Math.exp(-d * d); }
+    // edge points of the silhouette, for drops that bud off and melt back
+    const edgePts = []; for (let y = 2; y < H - 2; y += 3) for (let x = 2; x < W - 2; x += 3) { const i = y * W + x; if (O[i] > .5 && (O[i - 3] < .5 || O[i + 3] < .5 || O[i - 3 * W] < .5 || O[i + 3 * W] < .5)) edgePts.push([x, y]); }
+    const cx = W / 2, cy = H / 2;
     const hash = (p, q) => { let h = (p * 374761393 + q * 668265263 + 1442695041) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-    // travelling blobs, each cycle a little different (same idea as the lamp in the room)
-    const N = 5, cyc = (jj, k) => { const r1 = hash(jj, k * 7 + 1), r2 = hash(jj, k * 7 + 2), r3 = hash(jj, k * 7 + 3), r4 = hash(jj, k * 7 + 4);
-      return { r: 7 + 7 * r1 * r1, T: 16 + 12 * r2, reach: r3 < .7 ? 1 : .45 + .4 * r4, rest: .14 + .08 * r4, linger: .06 + .1 * r3 }; };
-    const starts = Array.from({ length: N }, (_, jj) => [-(jj / N) * 22 - hash(jj, 9) * 3]);
-    const cycleAt = (jj, t) => { const s = starts[jj]; while (s[s.length - 1] + cyc(jj, s.length - 1).T <= t) s.push(s[s.length - 1] + cyc(jj, s.length - 1).T);
-      let k = s.length - 1; while (k > 0 && s[k] > t) k--; return [k, (t - s[k]) / cyc(jj, k).T]; };
-    const travel = (jj, t) => { const [k, p] = cycleAt(jj, t), c = cyc(jj, k), pv = cyc(jj, Math.max(0, k - 1));
-      const rise = (1 - c.rest - c.linger) * .5, t0 = c.rest + rise, t1 = t0 + c.linger; let h, v;
-      if (p < c.rest) { h = 0; v = 0; } else if (p < t0) { const q = (p - c.rest) / rise; h = ease(q); v = 6 * q * (1 - q); }
-      else if (p < t1) { h = 1; v = 0; } else { const q = (p - t1) / (1 - t1); h = 1 - ease(q); v = 6 * q * (1 - q); }
-      const lane = W * (.17 + .66 * (jj + .5) / N) + Math.sin(t * (.15 + .04 * jj) + jj * 2.3) * W * .05, xi = clamp(lane | 0, 0, W - 1);
-      const lo = bot[xi] - 2, hi = top[xi] + 4, y = lo + (hi + (lo - hi) * (1 - c.reach) - lo) * h;
-      const m = ease(clamp(p / c.rest, 0, 1)), R = (pv.r + (c.r - pv.r) * m) * (1 - .22 * h);
-      const sy = 1 + .45 * v; return { x: lane, y, r: R, sx: 1 / Math.sqrt(sy), sy }; };
+    const ND = 7, T = 7;   // drops, and seconds per bud-and-return
+    const drop = (k, t) => { const n = Math.floor((t + k * T / ND) / T), p = ((t + k * T / ND) / T) % 1, pt = edgePts[(hash(k, n) * edgePts.length) | 0] || [cx, cy];
+      const nx = pt[0] - cx, ny = pt[1] - cy, l = Math.hypot(nx, ny) || 1, out = Math.sin(Math.PI * p);
+      const fall = ny > 0 ? 1.6 : .6;   // drops at the bottom hang lower, like wax
+      return { x: pt[0] + nx / l * out * S * 2.6, y: pt[1] + (ny / l * out * 2.6 + out * out * fall * 2) * S, r: (1.1 + 1.3 * hash(k, n + 99)) * S * Math.min(1, out * 1.6) }; };
     const img = ctx.createImageData(W, H), px = img.data;
-    let col = [27, 58, 114];
-    const readCol = () => { const m = getComputedStyle(a).getPropertyValue('--lava').trim().match(/^#?([0-9a-f]{6})$/i); if (m) col = [0, 2, 4].map(k => parseInt(m[1].substr(k, 2), 16)); };
-    readCol();
-    let w = 0, want = 0;                    // w: 0 = free wax, 1 = the name
+    let col = [23, 53, 98];
+    const m = getComputedStyle(a).getPropertyValue('--lava').trim().match(/^#?([0-9a-f]{6})$/i); if (m) col = [0, 2, 4].map(k => parseInt(m[1].substr(k, 2), 16));
+    let w = 0, want = 0;
     const frame = t => {
-      w += (want - w) * .12; if (Math.abs(want - w) < .002) w = want;
-      const f0 = 1 - w, P = [];
-      // the pool along the bottom (and a little cooled wax along the top), breathing slowly
-      for (let k = 0; k < 4; k++) { const u = .2 + .2 * k + Math.sin(t * .23 + k * 1.7) * .05, xi = (W * u) | 0;
-        P.push({ x: W * u, y: bot[xi] + 3, r: (11 + 3 * Math.sin(t * .4 + k * 2.1)) * f0, sx: 1.9, sy: .75 }); }
-      for (let k = 0; k < 2; k++) { const u = .35 + .3 * k + Math.sin(t * .17 + k) * .06, xi = (W * u) | 0;
-        P.push({ x: W * u, y: top[xi] - 1, r: (6 + 2 * Math.sin(t * .3 + k * 3)) * f0, sx: 2, sy: .6 }); }
-      for (let jj = 0; jj < N; jj++) { const b = travel(jj, t); b.r *= f0; P.push(b); }
-      // the sides creep: a thin film along the outline that swells and thins along its length
+      w += (want - w) * .14; if (Math.abs(want - w) < .002) w = want;
+      const f0 = 1 - w, D = []; for (let k = 0; k < ND; k++) { const d = drop(k, t); d.r *= f0; if (d.r > .05) D.push(d); }
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-        const i = y * W + x, e = ins[i]; if (e <= 0) { px[i * 4 + 3] = 0; continue; }
-        let f = 0;
-        for (let k = 0; k < P.length; k++) { const b = P[k]; if (b.r <= .05) continue; const dx = (x - b.x) / b.sx, dy = (y - b.y) / b.sy; f += b.r * b.r / (dx * dx + dy * dy + 1); }
-        const film = (.55 + .45 * Math.sin(x * .07 + y * .05 + t * .6) * Math.sin(x * .031 - t * .37)) * f0;
-        f += film * 2.2 * Math.exp(-dist[i] / 2.6) + w * 2.1 * LB[i];
-        const al = clamp((f - .97) / .07, 0, 1) * e;
+        const i = y * W + x;
+        // the drawing itself, plus a slow flowing swell along the silhouette
+        let f = AB[i] * 2 + band[i] * f0 * 1.15 * (Math.sin(x * .045 + t * .55) * Math.sin(y * .05 - t * .4) + .35 * Math.sin((x + y) * .028 + t * .8));
+        for (let k = 0; k < D.length; k++) { const d = D[k], dx = x - d.x, dy = y - d.y; f += d.r * d.r / (dx * dx + dy * dy + 1) * 1.2; }
+        const al = Math.max(0, Math.min(1, (f - .97) / .07));
         px[i * 4] = col[0]; px[i * 4 + 1] = col[1]; px[i * 4 + 2] = col[2]; px[i * 4 + 3] = al * 255;
       }
       ctx.putImageData(img, 0, 0);
       a.classList.toggle('lava-crisp-on', w > .97);
     };
-    const T0 = performance.now() - 40000; let last = 0;
-    const loop = now => { if (!document.hidden && now - last > 33) { last = now; frame((now - T0) / 1000); } requestAnimationFrame(loop); };
-    if (reduce) frame(40); else requestAnimationFrame(loop);
-    const set = on => { want = on ? 1 : 0; a.classList.toggle('lava-name', on); if (reduce) { w = want; frame(40); } };
+    const T0 = performance.now(); let last = 0;
+    const loop = now => { if (!document.hidden && now - last > 33) { last = now; frame((now - T0) / 1000 + 20); } requestAnimationFrame(loop); };
+    if (reduce) frame(20); else requestAnimationFrame(loop);
+    const set = on => { want = on ? 1 : 0; a.classList.toggle('lava-name', on); if (reduce) { w = want; frame(20); } };
     a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') set(true); });
     a.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') set(false); });
     a.addEventListener('focus', () => set(true)); a.addEventListener('blur', () => set(false));
@@ -144,6 +130,10 @@
       <nav class="main-nav" id="main-nav" aria-label="Main">${S.nav.map(n => `<a href="${n.href}"${n.href === navActive ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}
       ${page === 'home' ? '<a class="nav-btn list" href="#index">View as list</a>' : ''}</nav></div>`;
     document.body.prepend(h); initLava($('.logo', h));
+    // touch screens have no hover: a tap makes her wink first, then goes to the room
+    if (!LAVA_ON) { const lg = $('.logo', h); lg.addEventListener('click', e => { if (!matchMedia('(hover: none)').matches || reduce || lg.classList.contains('wink')) return;
+      e.preventDefault(); e.stopImmediatePropagation(); lg.classList.add('wink'); try { sessionStorage.setItem('room-return', '1'); } catch (er) {}
+      setTimeout(() => { location.href = lg.getAttribute('href'); }, 550); }, true); }
     const t = $('.menu-toggle', h), nav = $('.main-nav', h);
     t.addEventListener('click', () => { const o = nav.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
     nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); t.setAttribute('aria-expanded', false); } });
@@ -287,18 +277,22 @@
       if (!t || !t.closest) return 'gone';
       if (t.closest('#pen-tools')) return 'link';
       if (t.closest('input, textarea, [contenteditable], .scene.drawing, .tt-board')) return 'gone';   // typing and drawing keep their own pointers
-      const card = t.closest('.card');
+      const card = t.closest('.card, [data-cursor]');
       if (card) return 'card';
-      const dark = !!t.closest(DARK) || (document.body.classList.contains('night') && !!t.closest('#index') && !t.closest('.plain-about'));
-      const click = t.closest(CLICK), gem = t.closest('.pen-hit, #lamp-hit, #rp-hit, #shelf-lamp-hit, .logo-lava');   // hidden gems (and the logo, so the name isn't covered): the dot stays small
+      const day = document.documentElement.classList.contains('day');
+      const dark = (!!t.closest(DARK) && !(day && t.closest('.site-footer'))) || (!day && document.body.classList.contains('night') && !!t.closest('#index') && !t.closest('.plain-about'));
+      if (t.closest('.hit[data-label]') && !t.closest('.scene.drawing')) return 'gone';   // in the room the object's label is the cursor
+      const click = t.closest(CLICK), gem = t.closest('.pen-hit, #lamp-hit, #rp-hit, #shelf-lamp-hit, #moon-hit, .logo-lava');   // hidden gems (and the logo, so the name isn't covered): the dot stays small
       return (dark ? 'dark ' : '') + (click && !gem ? (t.closest('.hit') ? 'link room' : 'link') : '');
     }
     addEventListener('pointermove', e => {
       tx = e.clientX; ty = e.clientY;
       if (dot.classList.contains('away')) { dx = x = tx; dy = y = ty; dot.classList.remove('away'); }
-      const m = look(e.target), card = m === 'card' ? e.target.closest('.card') : null;
+      const m = look(e.target), card = m === 'card' ? e.target.closest('.card, [data-cursor]') : null;
       if (card && card !== last) { const c = card.querySelector('.card-circle');      // new project: take its colour
-        if (c) { cur.setAttribute('style', c.getAttribute('style')); if (!on) { x = tx; y = ty; } } }
+        cur.textContent = card.dataset.cursor || 'Read the case';
+        if (c) cur.setAttribute('style', c.getAttribute('style')); else cur.removeAttribute('style');
+        if (!on) { x = tx; y = ty; } }
       last = card;
       if (!!card !== on) { on = !!card; cur.classList.toggle('on', on); }
       if (m !== mode) { mode = m; dot.className = 'cur-dot ' + m; }
@@ -369,4 +363,33 @@
   window.Pins = Pins;
 
   header(); footer(); transitions();
+
+  /* ---------- hidden gems: finding one shows a small, quiet score (1/13). Remembered in this browser only.
+     Clicking the score leads to the spoilers in Behind the portfolio ---------- */
+  const GEMS = ((S.gems || {}).groups || []).flatMap(g => g.items.map(i => i.id)).filter(Boolean);
+  let found = []; try { found = JSON.parse(localStorage.getItem('gems-found') || '[]').filter(id => GEMS.includes(id)); } catch (e) {}
+  let badge = null, quiet;
+  const showScore = (fresh) => {
+    if (!found.length || !GEMS.length) return;
+    if (!badge) { badge = document.createElement('a'); badge.className = 'gem-score'; badge.href = 'behind.html#spoilers';
+      document.body.append(badge); }
+    badge.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h8l4 5-8 10L2 8z"/><path d="M2 8h16M6 3l4 15 4-15" fill="none"/></svg><span class="gs-new">${fresh ? 'Hidden gem!' : ''}</span><b>${found.length}/${GEMS.length}</b>`;
+    badge.setAttribute('aria-label', `Hidden gems found: ${found.length} of ${GEMS.length}`); badge.title = found.length < GEMS.length ? 'There are more to find' : 'You found them all!';
+    badge.classList.toggle('all', found.length === GEMS.length);
+    if (fresh) { badge.classList.remove('fresh'); void badge.offsetWidth; badge.classList.add('fresh'); clearTimeout(quiet); quiet = setTimeout(() => badge.classList.remove('fresh'), 3200); }
+  };
+  window.gemFound = id => { if (!GEMS.includes(id) || found.includes(id)) return; found.push(id);
+    try { localStorage.setItem('gems-found', JSON.stringify(found)); } catch (e) {}
+    showScore(true); document.dispatchEvent(new CustomEvent('gem:found', { detail: id })); };
+  window.gemsFound = () => found.slice();
+  showScore(false);
+  // the gems that are a click or a hover away
+  const CLICKS = [['#moon-hit', 'moon'], ['#lamp-hit', 'lava'], ['#shelf-lamp-hit', 'shelf'], ['#rp-hit', 'record'], ['.pen-hit', 'markers'], ['#coin', 'arcade']];
+  document.addEventListener('click', e => { const t = e.target.closest && e.target; if (!t) return;
+    for (const [sel, id] of CLICKS) if (t.closest(sel)) gemFound(id);
+    if (t.closest('.logo') && matchMedia('(hover: none)').matches) gemFound('logo'); }, true);
+  document.addEventListener('mouseover', e => { const t = e.target; if (!t.closest) return;
+    if (t.closest('.logo-lava, .site-header .logo')) gemFound('logo');
+    if (page === 'contact' && t.closest('#cform button[type=submit]')) gemFound('phone'); });
+  if (page === 'contact') document.addEventListener('submit', () => gemFound('phone'), true);
 })();

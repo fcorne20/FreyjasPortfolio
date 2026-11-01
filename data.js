@@ -14,7 +14,7 @@ window.SITE = {
     linkedin: 'https://www.linkedin.com/',                         // TODO real profile
     instagram: 'https://www.instagram.com/',                       // TODO real profile
     cvPdf: '',                                                     // e.g. 'media/Freyja-Kira-CV.pdf'
-    location: 'Copenhagen, Denmark',
+    location: 'Aalborg, Denmark',
     intro: 'I design playful, human things — interfaces, images and objects — and I make art whenever my hands are free.'
   },
 
@@ -93,7 +93,7 @@ window.SITE = {
              ['Tools', 'Unity · C# · Adobe Illustrator · 2D Animation · Level Design · User Testing · Statistical Analysis'], ['Team', '6 Interaction Design students · supervisor Henning Pohl'],
              ['Recognition', 'ACM CHI PLAY \'22 · Published & presented · Out-of-Competition Jury Award']],
       contribution: 'I worked across the full design, development and research process, with particular responsibility for the game\'s visual identity, character animation and level design. The project later developed into a published paper presented at CHI PLAY 2022 in Bremen.',
-      heroVisual: {"src": "media/eggventures/hero.webp", "cap": "A level from the final game", "w": 2200, "h": 1130},
+      heroVisual: { video: 'media/eggventures/gameplay.mp4', poster: 'media/eggventures/gameplay.webp', cap: 'Two players, one rubber band: gameplay from the final game', w: 2100, h: 900 },
       case: { heading: 'Can a game mechanic make people cooperate?', text: [
         'Our starting theme was broad: Connecting People. Through ideation around different forms of connection, we became interested in something games already do well — bringing people together around a shared challenge.',
         'We decided to explore that idea by building a local two-player platform game in which progression depended on cooperation rather than simply placing two players in the same world.'] },
@@ -363,7 +363,7 @@ window.SITE = {
       cv: 'Master\'s degree (kandidat) in Interaction Design, starting September 2026. Expected to finish in 2028.' },
     { id: 'ba', kind: 'education', role: 'BA in Interaction Design', place: 'Aalborg University', start: '2020', end: '2025', tags: [],
       summary: 'Bachelor\'s degree in Interaction Design.',
-      cv: 'Bachelor\'s degree in Interaction Design, including one year\'s leave to work at UngAalborg and two periods of maternity leave.',
+      cv: 'Bachelor\'s degree in Interaction Design. Project work in AI interaction, game design, tangible interaction and participatory design, including a paper published at ACM CHI PLAY \'22. Included one year\'s leave to work at UngAalborg and two periods of maternity leave.',
       /* why a three-year degree took five: shown as a little bar under the entry */
       journey: { note: 'A three-year degree that took five: a year off to work at UngAalborg, a maternity leave, and then one more little one before the master\'s.',
         from: '2020-09', to: '2026-08', parts: [
@@ -373,18 +373,28 @@ window.SITE = {
           { kind: 'study', from: '2025-02', to: '2025-06', label: 'Finishing the BA' },
           { kind: 'mum', from: '2025-07', to: '2026-08', label: 'Maternity leave' }] },
       projects: ['bewrite', 'eggventures', 'trekanten', 'rotatris'] },
+    { id: 'freelance', kind: 'work', role: 'Freelance Graphic Designer', place: 'Self-employed', start: '2020', end: 'now', tags: [], projects: ['breadbykaerup', 'sana'],
+      summary: 'Visual identities, logos, print and merchandise for small businesses and organisations: the BreadByKaerup logo and everything it ended up on, from signage and cups to two T-shirts, and the visual identity for SANA — The Wildlife Network. Open to new projects.',
+      cv: 'Logos, visual identities, print and merchandise for small clients: the BreadByKaerup logo, signage, takeaway cups and two T-shirt designs (2020–2024), and the visual identity and business cards for SANA — The Wildlife Network (2021). Open to new projects.' },
+    { id: 'photography', kind: 'work', role: 'Photographer', place: 'Friends & family', start: 'Ongoing', tags: ['photo'],
+      summary: 'Family portraits, weddings and events, and pregnancy shoots for friends and family. Unpaid, but every shoot runs from planning and directing on the day to editing the final pictures.',
+      cv: 'Unpaid photography for friends and family: family portraits, weddings and events, and pregnancy shoots, from planning and directing to editing the final pictures.' },
     { id: 'ungaalborg', kind: 'work', role: 'Creative Project Coordinator', place: 'UngAalborg', start: '2022', end: '2024', page: true, tags: ['teaching'],
       cover: 'media/ungaalborg/flowers.webp', photos: ['flowers', 'normal-life', 'records', 'squiggles', 'shapes', 'hama'].map(n => 'media/ungaalborg/' + n + '.webp'),
+      /* things I designed while I was there */
+      made: [{ img: 'media/digital/posters/ansvar-1.webp', title: 'Det er dit ansvar!', meta: 'Campaign poster, 2023 · six colourways', href: 'digital.html',
+        text: 'A poster for week 6, when we teach young people about healthy relationships, boundaries and sex. It is in my digital art, with all six colourways.' }],
       summary: 'Coordinated creative projects and activities at Blok X and Street Station, working closely with young people and emerging artists. Combined creative facilitation, communication and hands-on coordination to help turn ideas into activities and experiences.',
-      cv: 'Coordinated creative projects and activities with young people and emerging artists at Blok X and Street Station, combining facilitation, communication and hands-on project coordination.' },
+      cv: 'Coordinated creative projects and activities with young people and emerging artists at Blok X and Street Station, combining facilitation, communication and hands-on project coordination. Designed campaign material, including the poster series “Det er dit ansvar!” for week 6, on healthy relationships, boundaries and sex.' },
     { id: 'cafe', kind: 'work', role: 'Social Media & Graphic Design Assistant', place: 'Kaffebaren', start: '2021', end: '2022', page: true, tags: ['photo'], projects: ['kaffebaren'],
       summary: 'Responsible for social media, photography and graphic design across the café\'s digital and physical communication, including posters, signage and menu design.',
-      cv: 'Responsible for social media, photography and graphic design, creating posters, signage, menus and digital content for the café.' },
+      cv: 'Responsible for social media, photography and graphic design. Created an illustrated poster series, signage, the menu card and photography and content for social media, all in one recognisable visual style.' },
     { id: 'surdejsbageren', kind: 'work', role: 'Social Media Manager & Barista', place: 'Surdejsbageren', start: '2020', end: '2021', page: true, tags: ['photo'],
       summary: 'Managed and streamlined the bakery\'s social media presence through product photography, graphics and visual content. Created a consistent Instagram presentation, including custom imagery and graphics for story highlights and seasonal content.',
       cv: 'Managed and streamlined the bakery\'s social media presence through product photography, graphics and visual content, including a cohesive Instagram highlight system.' },
     { id: 'cogsci', kind: 'education', role: 'Cognitive Science', place: 'Aarhus University', start: '2019', end: '2020', tags: [],
-      summary: 'Bachelor\'s studies in Cognitive Science.', projects: ['emojis'] },
+      summary: 'Bachelor\'s studies in Cognitive Science.', projects: ['emojis'],
+      cv: 'Bachelor\'s studies in Cognitive Science, including an individual online experiment on how emojis change the way a text message is read.' },
     { id: 'studiodanmark', kind: 'work', role: 'Photography & Video Assistant', place: 'StudioDanmark', start: '2017', end: '2017', page: true, tags: ['photo'],
       summary: 'Assisted with photography and video production for weddings, advertising and music videos in Denmark and abroad, gaining early hands-on experience with visual storytelling and creative production.',
       cv: 'Assisted with photography and video production for weddings, advertising and music videos in Denmark and abroad.' },
@@ -393,11 +403,14 @@ window.SITE = {
   ],
 
   skills: {
-    Design: ['Interaction design', 'UX research', 'Prototyping', 'Visual identity', 'Illustration'],
-    Tools: ['Figma', 'Adobe Illustrator', 'Photoshop', 'InDesign', 'Procreate', 'Unity', 'Premiere Pro'],
+    Design: ['Interaction design', 'UX/UI design', 'Participatory design', 'Prototyping', 'Game design', 'Visual identity', 'Illustration'],
+    Research: ['Interviews', 'Workshops & Make-exercises', 'Usability testing (SUS)', 'Thematic analysis', 'Experiments & statistics'],
+    Tools: ['Figma', 'Adobe XD', 'Illustrator', 'Photoshop', 'InDesign', 'Lightroom', 'Premiere Pro', 'Procreate', 'Unity & C#', 'Arduino', 'SolidWorks', 'Laser cutting & 3D printing'],
     Making: ['Painting', 'Printmaking', 'Photography', 'Sewing', 'Crochet & knitting'],
     Languages: ['Danish (native)', 'English (fluent)']
   },
+  /* the CV's "Recognition" list: [what, detail, link] */
+  recognition: [['ACM CHI PLAY \'22, Bremen', 'Eggventures: paper published and presented, and given the Out-of-Competition Jury Award.', 'project.html?id=eggventures']],
 
   art: {
     intro: 'Paintings, close-ups and moments from the middle of the process. Some are finished, some never quite will be. Click anything to see the painting it belongs to, from start to wherever it is now.',
@@ -407,34 +420,46 @@ window.SITE = {
     wall: [
       ['The Pink Man', 'pink-final', 'big', 1, 1],
       ['Metanoia', 'meta-clip', 'tall', 3, 1],
-      ['The Tiger', 'tiger-d1', 'p', 4, 1],
-      ['The Pink Man', 'pink-02', 'p', 4, 4],
-      ['The Woman in the Clouds', 'woman-5', 'p', 3, 5],
-      ['Metanoia', 'meta-6', 'l', 1, 6],
-      ['Abstract I', 'abs1-final', 'p', 3, 8],
+      ['The Woman in the Clouds', 'woman-5', 'p', 4, 1],
+      ['Nalle', 'nalle-final', 'p', 4, 4],
+      ['For baby B', 'baby-final', 'p', 3, 5],
+      ['Lille blob', 'blob-final', 'l', 1, 6],
       ['The Orangutan', 'oran-clip', 'tall', 4, 7],
-      ['Abstract I', 'abs1-d2', 's', 1, 9],
-      ['Abstract II', 'abs2-d3', 's', 2, 9],
-      ['The Woman in the Clouds', 'woman-final', 'p', 1, 11],
-      ['Metanoia', 'meta-2', 'p', 2, 11],
-      ['The Pink Man', 'pink-07', 'big', 3, 11],
-      ['For baby B', 'baby-3', 's', 1, 14],
-      ['The Orangutan', 'oran-final', 'p', 2, 14],
-      ['Metanoia', 'meta-4', 'p', 1, 16],
-      ['Metanoia', 'meta-final', 'l', 3, 16],
-      ['Abstract II', 'abs2-d1', 's', 2, 17],
-      ['The Woman in the Clouds', 'woman-2', 's', 1, 19],
-      ['Metanoia', 'meta-d2', 's', 2, 19],
+      ['The Pink Man', 'pink-05', 'p', 3, 8],
+      ['Abstract II', 'abs2-d3', 's', 1, 9],
+      ['Metanoia', 'meta-d2', 's', 2, 9],
+      ['Metanoia', 'meta-4', 'p', 1, 11],
+      ['The Orangutan', 'oran-final', 'p', 2, 11],
+      ['Mama wolf', 'wolf-final', 'big', 3, 11],
+      ['Abstract II', 'abs2-d1', 's', 1, 14],
+      ['Abstract I', 'abs1-final', 'p', 2, 14],
+      ['The Tiger', 'tiger-d1', 'p', 1, 16],
+      ['Abstract II', 'abs2-final', 'l', 3, 16],
+      ['Nalle', 'nalle-d1', 's', 2, 17],
+      ['For baby B', 'baby-3', 's', 1, 19],
+      ['Mama wolf', 'wolf-d2', 's', 2, 19],
       ['Abstract I', 'abs1-d1', 's', 3, 19],
-      ['The Orangutan', 'oran-4', 's', 4, 19],
-      ['Abstract II', 'abs2-final', 'l', 1, 21],
-      ['The Tiger', 'tiger-final', 'p', 1, 24],
-      ['Metanoia', 'meta-d1', 'p', 2, 24],
-      ['The Pink Man', 'pink-05', 'p', 3, 21],
-      ['The Woman in the Clouds', 'woman-6', 's', 4, 21],
-      ['Metanoia', 'meta-d4', 's', 4, 23],
-      ['For baby B', 'baby-final', 'p', 3, 24],
-      ['Abstract II', 'abs2-d2', 's', 4, 25]],
+      ['Metanoia', 'meta-d4', 's', 4, 19],
+      ['Metanoia', 'meta-6', 'l', 1, 21],
+      ['The Pink Man', 'pink-02', 'p', 3, 21],
+      ['The Orangutan', 'oran-2', 's', 4, 21],
+      ['Mama wolf', 'wolf-3', 's', 4, 23],
+      ['The Woman in the Clouds', 'woman-final', 'p', 1, 24],
+      ['Barnedåb', 'dab-final', 'p', 2, 24],
+      ['Metanoia', 'meta-d1', 'p', 3, 24],
+      ['The Woman in the Clouds', 'woman-2', 's', 4, 25],
+      ['The Pink Man', 'pink-07', 'big', 1, 27],
+      ['Mama wolf', 'wolf-d1', 'p', 3, 27],
+      ['Abstract II', 'abs2-d2', 's', 4, 27],
+      ['Metanoia', 'meta-2', 'p', 4, 29],
+      ['The Woman in the Clouds', 'woman-6', 's', 3, 30],
+      ['Metanoia', 'meta-final', 'l', 1, 32],
+      ['The Tiger', 'tiger-final', 'p', 3, 32],
+      ['Lille blob', 'blob-cat', 'p', 4, 32],
+      ['Mama wolf', 'wolf-2', 's', 1, 35],
+      ['The Orangutan', 'oran-4', 's', 2, 35],
+      ['Abstract I', 'abs1-d2', 's', 3, 35],
+      ['The Woman in the Clouds', 'woman-4', 's', 4, 35]],
     /* real paintings. Each opens large with its process underneath; medium and size to come */
     works: [
       { title: 'The Woman in the Clouds', year: 2022, img: 'media/art/woman-final.webp?v=2', ratio: 0.773,
@@ -456,8 +481,29 @@ window.SITE = {
         process: [['media/art/abs2-1.webp', 'Early layers'], ['media/art/abs2-final.webp?v=2', 'Finished'], ['media/art/abs2-d1.webp', 'Detail'], ['media/art/abs2-d2.webp', 'Detail'], ['media/art/abs2-d3.webp', 'Detail']] },
       { title: 'For baby B', year: 2025, img: 'media/art/baby-final.webp?v=2', ratio: 0.8,
         process: [['media/art/baby-1.webp', 'A red frame'], ['media/art/baby-2.webp', 'Cut into stripes'], ['media/art/baby-3.webp', 'A textured sky'], ['media/art/baby-4.webp', 'Sun rays'], ['media/art/baby-final.webp?v=2', 'Finished']] }
+      ,{ title: 'Mama wolf', year: 2026, img: 'media/art/wolf-final.webp?v=2', ratio: 0.71,
+        process: [['media/art/wolf-1.webp', 'It started as a seascape in an old frame'], ['media/art/wolf-2.webp', 'A pink sunset over the sea'], ['media/art/wolf-3.webp', 'Painted over: mountains and a moon'], ['media/art/wolf-4.webp', 'A pinker sky, deeper shadows'], ['media/art/wolf-final.webp?v=2', 'Finished, in a gold frame'], ['media/art/wolf-d1.webp', 'The wolf'], ['media/art/wolf-d2.webp', 'The moon']] },
+      { title: 'Barnedåb', year: 2026, img: 'media/art/dab-final.webp', ratio: 0.753,
+        process: [['media/art/dab-1.webp', 'Pencil sketch on the canvas'], ['media/art/dab-2.webp', 'A wash of green'], ['media/art/dab-final.webp', 'Finished'], ['media/art/dab-d1.webp', 'Detail']] },
+      { title: 'Lille blob', year: 2023, img: 'media/art/blob-final.webp', ratio: 1.456,
+        process: [['media/art/blob-sketch-2.webp', 'A first pencil sketch'], ['media/art/blob-final.webp', 'The castle'], ['media/art/blob-sketch-1.webp', 'The cat, sketched in pencil'], ['media/art/blob-cat.webp?v=2', 'The cat']] },
+      { title: 'Nalle', year: 2021, img: 'media/art/nalle-final.webp', ratio: 0.7,
+        process: [['media/art/nalle-final.webp', 'Finished'], ['media/art/nalle-d1.webp', 'Detail']] }
     ],
     process: 'Here is one of them, from the first rough lines in my notebook to the finished painting. Click a stage to see it large.'
+  },
+
+  /* the front page's "Off the clock" strip: a few real pieces, each leading to where it lives */
+  offClock: {
+    eyebrow: 'Art, digital & clothing',
+    links: [['Paintings', 'paintings.html'], ['Digital art', 'digital.html'], ['Clothing', 'clothing.html']],
+    items: [
+      { title: 'The Pink Man', img: 'media/art/pink-final.webp?v=3', ratio: 0.8, href: 'paintings.html' },
+      { title: 'Faces', img: 'media/digital/line-5.webp', ratio: 0.75, href: 'digital.html' },
+      { title: 'Cute but dangerous', img: 'media/clothing/jacket-cbd-2.webp', ratio: 0.75, href: 'clothing.html' },
+      { title: 'Mama wolf', img: 'media/art/wolf-final.webp?v=2', ratio: 0.71, href: 'paintings.html' },
+      { title: 'Dream Team', img: 'media/digital/posters/dream-1.webp?v=2', ratio: 0.75, href: 'digital.html' },
+      { title: 'Metanoia', img: 'media/art/meta-final.webp?v=2', ratio: 1.25, href: 'paintings.html' }]
   },
 
   /* the Art overview: one door per kind of work. img/clip is what the door shows */
@@ -465,19 +511,46 @@ window.SITE = {
     eyebrow: 'Made by hand',
     intro: 'Next to the design work I paint and draw, on canvas and on the iPad. Pick a door.',
     also: [['Photography', 'photo.html'], ['The notebook', 'sketchbook.html']],
+    /* signs and cards for other people's big days */
+    lettering: {
+      heading: 'Lettering & gifts',
+      text: 'Hand-lettered signs and cards for friends\' and family\'s big days.',
+      items: [
+        { src: 'media/art/dab-final.webp', cap: 'Baptism sign, 2026' },
+        { src: 'media/about/sign-wedding.webp', cap: 'Wedding welcome sign, 2026' },
+        { src: 'media/about/heart-sketch.webp', cap: 'A 25th anniversary: the sketch' },
+        { src: 'media/about/heart.webp', cap: '…and the finished heart, 2022' },
+        { src: 'media/about/card-rk.webp', cap: 'A card for R & K, 2025' }]
+    },
     doors: [
-      { id: 'paintings', href: 'paintings.html', title: 'Paintings', unit: 'paintings', text: 'Large canvases, close-ups and the steps from first sketch to finished (or not quite).', img: 'media/art/meta-d2.webp' },
-      { id: 'digital', href: 'digital.html', title: 'Digital art', unit: 'drawings', text: 'One-line drawings that draw themselves, made in Procreate.', clip: 'media/digital/line-4.mp4', bg: '#fff' }
+      { id: 'paintings', href: 'paintings.html', title: 'Paintings', unit: 'paintings', text: 'Canvases big and small, from The Pink Man to abstract pours. Click any piece to follow it from the first sketch to the finished painting (or not quite).', img: 'media/art/pink-final.webp?v=3' },
+      { id: 'digital', href: 'digital.html', title: 'Digital art', unit: 'pieces', text: 'One-line drawings that draw themselves, posters that shift between colourways, and work made for Kaffebaren and BreadByKaerup.', clip: 'media/digital/line-5.mp4', bg: '#fff' }
     ]
   },
 
   digital: {
-    intro: 'One-line drawings made in Procreate: each one is a single line, drawn without lifting the pen. The recordings are sped up, so every drawing takes about half a minute to appear.',
+    intro: 'Posters and one-line drawings. The drawings are made in Procreate as a single line, without lifting the pen, and sped up so each takes about half a minute to appear. Posters that come in several colourways slowly change from one to the next.',
     /* the grid: 4 columns, a row is a third of a column, so a 1 x 4 tile is exactly the drawings' 3:4.
        [work number in the list below | 'navy' | 'black' | 'note', columns, rows, column, row]. The plain tiles are breathing room */
-    grid: [[3, 2, 8, 1, 1], [1, 1, 4, 3, 1], ['navy', 1, 4, 4, 1], ['black', 1, 4, 3, 5], [0, 1, 4, 4, 5],
-      [2, 1, 4, 1, 9], ['note', 1, 4, 2, 9], [5, 2, 8, 3, 9], ['navy', 1, 4, 1, 13], [7, 1, 4, 2, 13],
-      [4, 2, 8, 1, 17], [6, 1, 4, 3, 17], ['black', 1, 4, 4, 17], ['navy', 1, 4, 3, 21], [8, 1, 4, 4, 21]],
+    grid: [[3, 2, 8, 1, 1], ['poster:dream', 1, 4, 3, 1], [1, 1, 4, 4, 1], ['poster:blast', 2, 4, 3, 5],
+      ['poster:bbktee', 2, 8, 1, 9], [0, 1, 4, 3, 9], ['poster:bbklogo', 1, 4, 4, 9], [2, 1, 4, 3, 13], ['black', 1, 4, 4, 13],
+      ['poster:kaffe', 1, 4, 1, 17], ['note', 1, 4, 2, 17], [7, 1, 4, 3, 17], ['poster:poop', 1, 4, 4, 17],
+      [5, 2, 8, 1, 21], [6, 1, 4, 3, 21], ['poster:kram', 1, 4, 4, 21], [8, 1, 4, 3, 25], ['navy', 1, 4, 4, 25],
+      ['poster:kfood', 1, 4, 1, 29], ['navy', 1, 4, 2, 29], [4, 2, 8, 3, 29], ['poster:pixel', 1, 4, 1, 33], ['poster:ansvar', 1, 4, 2, 33]],
+    /* posters. Several colourways of one design share a tile and slowly change from one to the next */
+    posters: {
+      dream: { title: 'Dream Team', medium: 'Poster, four colourways', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: [1, 2, 3, 4].map(n => `media/digital/posters/dream-${n}.webp?v=2`) },
+      poop: { title: 'Full of Beans', medium: 'Poster, four colourways', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: [1, 2, 3, 4].map(n => `media/digital/posters/poop-${n}.webp?v=2`) },
+      pixel: { title: 'Pixel Bean', medium: 'Poster', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: ['media/digital/posters/pixel.webp'] },
+      blast: { title: 'Mosaic Blast', medium: 'Poster', imgs: ['media/digital/posters/blast.webp'], fit: 'contain' },
+      ansvar: { title: 'Det er dit ansvar!', medium: 'Campaign poster for UngAalborg, six colourways', story: 'Made for week 6, when young people learn about healthy relationships, boundaries and sex.', year: 2023, imgs: [1, 2, 3, 4, 5, 6].map(n => `media/digital/posters/ansvar-${n}.webp`), fit: 'contain' },
+      /* work made for clients. These tiles link to the project they belong to */
+      kaffe: { title: 'Meget mere end bare kaffe', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: [0, 3, 5, 8].map(n => `media/kaffebaren/poster-${n}.webp`) },
+      kram: { title: 'Kaffe er som et kram', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: ['media/kaffebaren/poster-2.webp'] },
+      kfood: { title: 'Lad dig friste', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: ['media/kaffebaren/poster-7.webp'] },
+      bbktee: { title: 'T-shirt prints', medium: 'For BreadByKaerup', from: 'BreadByKaerup', href: 'project.html?id=breadbykaerup', imgs: ['media/breadbykaerup/tee-2023.webp', 'media/breadbykaerup/tee-xmas.webp'] },
+      bbklogo: { title: 'The logo', medium: 'For BreadByKaerup', from: 'BreadByKaerup', href: 'project.html?id=breadbykaerup', imgs: ['media/breadbykaerup/logo-circle.webp'], fit: 'contain' }
+    },
     note: 'One line. No lifting the pen.',
     /* screen recordings, cropped to the canvas and sped up to ~30 s loops. Titles are working titles */
     works: [
@@ -523,7 +596,47 @@ window.SITE = {
   ],
 
   clothing: {
-    intro: 'Clothes are my favourite canvas: you can wear an idea.',
+    intro: 'Things I have made to be worn: painted jackets, T-shirt designs and the odd costume.',
+    /* each section: heading, text, then groups of pictures (a group can have its own title and text). clip = a short film that plays in place of the picture */
+    sections: [
+      { id: 'jackets', heading: 'Hand-painted jackets', text: 'Leather turned into a canvas. The motif is drawn straight onto the jacket, then painted layer by layer.',
+        groups: [
+          { title: 'Cute but dangerous', year: 2022, items: [
+            { src: 'media/clothing/jacket-cbd-1.webp', cap: 'The drawing, straight on the leather' },
+            { src: 'media/clothing/jacket-cbd-2.webp', cap: 'Painted' },
+            { src: 'media/clothing/jacket-cbd.webp', clip: 'media/clothing/jacket-cbd.mp4', cap: 'Finished, flames and all' }] },
+          { title: 'Pink sky', year: 2023, items: [
+            { src: 'media/clothing/jacket-sky.webp?v=2', cap: 'The painted back' },
+            { src: 'media/clothing/jacket-sky-clip.webp?v=2', clip: 'media/clothing/jacket-sky.mp4?v=2', cap: 'Worn' }] }] },
+      { id: 'tees', heading: 'T-shirt designs', text: 'Two T-shirts for BreadByKaerup, for the running club and for Christmas, both drawn by hand and then redrawn digitally. A personal T-shirt made from someone\'s everyday doodles. And T-shirts for a hen party.',
+        groups: [
+          { title: 'BreadByKaerup', year: '2023–2024', link: ['The whole BreadByKaerup project', 'project.html?id=breadbykaerup'], items: [
+            { src: 'media/breadbykaerup/tee-2023.webp', cap: 'Running club, BreadByKaerup 2023' },
+            { src: 'media/breadbykaerup/tee-xmas.webp', cap: 'Christmas edition, BreadByKaerup 2024' },
+            { src: 'media/clothing/bbk-xmas-held.webp', cap: 'The Christmas edition (photo: BreadByKaerup)' },
+            { src: 'media/clothing/bbk-xmas-flat.webp', cap: 'With a coffee, of course (photo: BreadByKaerup)' },
+            { src: 'media/breadbykaerup/tee-2023-worn.webp', cap: 'The running-club T-shirt in the bakery' },
+            { src: 'media/breadbykaerup/tee-xmas-worn.webp', cap: 'The Christmas T-shirt' }] },
+          { title: 'Doodles, made into a T-shirt', year: 2023, text: 'A personal gift: I collected his everyday doodles, on napkins and paper plates, and turned them into a T-shirt design that is all his.', items: [
+            { src: 'media/clothing/doodle-1.webp', cap: 'A doodle on a napkin' },
+            { src: 'media/clothing/doodle-2.webp', cap: 'And another one' },
+            { src: 'media/clothing/doodle-3.webp', cap: 'Faces on paper plates' },
+            { src: 'media/clothing/doodle-4.webp', cap: 'More plates' },
+            { src: 'media/clothing/doodle-tee-front.webp', cap: 'The T-shirt, front' },
+            { src: 'media/clothing/doodle-tee-back.webp', cap: 'And back' }] },
+          { title: 'For a hen party', year: 2026, items: [
+            { src: 'media/clothing/hen-tees.webp', cap: 'T-shirts for the bride and her friends' },
+            { src: 'media/clothing/hen-tees-2.webp', cap: 'Front and back' }] }] },
+      { id: 'costumes', heading: 'Costumes & party wear', text: 'Some ideas are meant to be worn for one night only. Fairy wings drawn, cut and painted from scratch, a phone you can wear and a gingerbread house.',
+        groups: [
+          { items: [
+            { src: 'media/clothing/wings-1.webp', cap: 'Fairy wings: the drawing' },
+            { src: 'media/clothing/wings-2.webp', cap: 'Painted and drying' },
+            { src: 'media/clothing/wings-3.webp', cap: 'Finished and worn' },
+            { src: 'media/clothing/phone.webp', cap: 'A phone to wear' },
+            { src: 'media/clothing/gingerbread.webp', cap: 'A gingerbread house to wear' }] }] }
+    ],
+    /* old placeholders, no longer shown */
     shirts: [
       { title: 'Sleepy sun', colour: '#f2d9a6', ink: '#c23a2b' },
       { title: 'Moon tee', colour: '#172d4b', ink: '#f2d9a6' },
@@ -536,31 +649,36 @@ window.SITE = {
     ]
   },
 
+
   /* ABOUT ME: who I am. Projects show what I can do, the green binder where I've done it, Behind the portfolio how this site was made. */
   about: {
-    hello: 'I simply cannot stop exploring, ideating and creating.',
+    hello: 'Interaction designer who can\'t stop exploring, ideating and making things.',
+    /* practical facts for whoever is skimming */
+    now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–2028)'], ['Open to', 'Student jobs, internships and freelance projects'], ['Based in', 'Aalborg, Denmark']],
+      links: [['See my CV', 'cv.html'], ['Get in touch', 'contact.html']] },
+    /* portrait: { src: 'media/about/your-photo.webp', cap: 'that\'s me' },   <- add when the new photo is in */
     made: {
       heading: 'Always making something',
       before: [
-        'It started with drawing and painting. It never really stopped there.',
-        'Since then I\'ve experimented with digital illustration, large acrylic paintings, papier-mâché mobiles, ceramics, polymer-clay figures, pencil drawings, photography and video, graphic design, gel nails, hair, crochet and knitting. I\'ve crocheted stuffed animals without patterns and designed my own knitting pattern while I was still learning how to knit.',
-        'To me, these aren\'t completely separate things. They\'re different ways of figuring out how something could work, look or feel.'],
+        'It started with drawing and painting, and it never really stopped there.',
+        'Since then I\'ve worked with digital illustration, large acrylic paintings, ceramics, textiles, papier-mâché, photography and graphic design. I\'ve crocheted animals without a pattern and designed my own knitting pattern while I was still learning to knit.',
+        'To me these aren\'t separate hobbies. They\'re different ways of figuring out how something could work, look or feel.'],
       after: [
-        'Crocheting without a pattern, for example, feels strangely similar to drawing pixel art in 3D. You build something one tiny unit at a time and keep adjusting as it starts taking shape.',
-        'That way of working follows me into design. My head is usually full of possible solutions and “what if we tried…?” thoughts. I love learning something I don\'t know yet, testing it, getting it wrong, adjusting it and eventually seeing the thing become tangible.'],
-      /* a loose wall of my own work. Strings are honest placeholders until the real photos are in. */
+        'Making by hand is how I learned to prototype: try it, look at it, adjust it, try again. It\'s the same loop I use in interaction design, just with different materials.',
+        'Crocheting without a pattern, for example, feels a lot like drawing pixel art in 3D. You build something one small unit at a time and keep adjusting as it takes shape.',
+        'My head is usually full of possible solutions and “what if we tried…?” thoughts. I love learning something I don\'t know yet, testing it, getting it wrong and adjusting until the idea becomes something real.'],
+      /* a curated wall of my own work: linked pieces first, then a few objects */
       wall: [
-        'A large acrylic painting',
+        { src: 'media/about/tiger-home.webp', cap: 'The Tiger, at home among the plants', w: 825, h: 1100, href: 'paintings.html' },
         { src: 'media/breadbykaerup/motif-sketch.webp', cap: 'Hand-drawn motif, later a logo', w: 900, h: 1200, href: 'project.html?id=breadbykaerup' },
-        'A crocheted animal, made without a pattern',
-        'Digital illustration',
-        'My own knitting pattern',
-        'Ceramics',
+        { src: 'media/digital/line-5.webp', cap: 'Digital illustration', w: 900, h: 1200, href: 'digital.html' },
         { src: 'media/kaffebaren/sketch.webp', cap: 'Poster sketch, 2021', w: 900, h: 1248, href: 'project.html?id=kaffebaren' },
-        'Papier-mâché mobile',
-        'Polymer-clay figures',
-        'A photograph I took',
-        'Something half-finished'
+        { src: 'media/about/mobile.webp', cap: 'Papier-mâché and crochet mobile', w: 1012, h: 1100 },
+        { src: 'media/about/jacket.webp', cap: 'A hand-painted leather jacket', w: 825, h: 1100, href: 'clothing.html' },
+        { src: 'media/about/mug-butterflies.webp', cap: 'Ceramics', w: 825, h: 1100 },
+        { src: 'media/about/magpie.webp', cap: 'Watercolour', w: 825, h: 1100 },
+        { src: 'media/about/paper-flowers.webp', cap: 'Crepe-paper flowers', w: 825, h: 1100, clip: 'media/about/paper-flowers.mp4' },
+        { src: 'media/about/collage.webp', cap: 'Collage', w: 825, h: 1100 }
       ]
     },
     people: {
@@ -575,10 +693,11 @@ window.SITE = {
         name: 'Camilla Lindum', role: 'Cultural House Manager · UngAalborg' }
     },
     mum: {
+      clip: { src: 'media/about/drawing-together.mp4', poster: 'media/about/drawing-together.webp', cap: 'Drawing together, 2025' },
       heading: 'My greatest creations',
       text: [
         'I\'m a mum of two. Of everything I\'ve ever made, nothing comes close: literal human life. Hard to compete with.',
-        'Becoming a mum has changed both how I see the world and how I work. Two small children have introduced me to a new level of prioritisation and efficiency: there simply isn\'t much room for unnecessary bullshit.',
+        'Becoming a mum has changed both how I see the world and how I work. Two small children have introduced me to a new level of prioritisation and efficiency: there simply isn\'t room for anything that doesn\'t matter.',
         'At the same time, seeing the world again through their curious, wonderfully naïve eyes is incredibly refreshing. Things adults stopped noticing years ago suddenly become fascinating again. They remind me how much there still is to notice, question, play with and rediscover.']
     },
     tools: {
@@ -590,8 +709,8 @@ window.SITE = {
       ['Creative', '“I don\'t know how” usually means “I haven\'t tried yet”.'],
       ['Curious', 'I like understanding how things (and people) work.'],
       ['Empathetic', 'Understanding the person behind a problem matters to me as much as solving it.'],
-      ['Spontaneous', 'Some of my favourite ideas begin with “What if…?”'],
-      ['Positive', 'I tend to see possibilities before limitations.'],
+      ['Structured', 'I like a messy start and a clear plan.'],
+      ['Critical', 'I ask the question no one else asked.'],
       ['Maker', 'Pixels, paint, yarn, clay, interfaces: the material changes. The urge to create doesn\'t.']],
     /* two people from very different places describing the same thing */
     words: [
@@ -602,6 +721,26 @@ window.SITE = {
         name: 'Camilla Lindum', role: 'Cultural House Manager · UngAalborg', translated: true,
         original: 'Hvis der er noget, Freyja brænder for, så sætter hun en stor ære i at realisere sine vilde tanker og ideer på kvalificeret vis, og hun er ikke bange for at gå forrest.',
         pdf: 'files/recommendation-freyja-cornelius.pdf' }]
+  },
+
+  /* SPOILERS: the hidden gems, behind a reveal each. Reached from the footer. */
+  gems: {
+    intro: 'The site is full of little things that only happen if you poke at them. Here is where they hide. Each answer stays covered until you ask for it, so you can still go looking yourself.',
+    groups: [
+      { title: 'In the room', items: [
+        { id: 'moon', title: 'Day and night', hint: 'Something in the sky can be clicked.', how: 'The room follows the clock on your device: day in the daytime, night in the evening. Click the moon (or, in daylight, the sun) to switch, and the rest of the site follows.', href: 'index.html' },
+        { id: 'lava', title: 'The lava lamp', hint: 'Not everything that glows is only glowing.', how: 'Click the lava lamp and the lava changes colour.', href: 'index.html' },
+        { id: 'shelf', title: 'The shelf lamp', hint: 'It is a bit dark in that corner.', how: 'Click the little lamp on the shelf to switch it on and off.', href: 'index.html' },
+        { id: 'record', title: 'The record player', hint: 'Put something on.', how: 'Click the record player and pick a record. The music is made right there in your browser.', href: 'index.html' },
+        { id: 'markers', title: 'The markers', hint: 'She is drawing. You can too.', how: 'Pick up one of the markers on the desk and draw on the room. Pin your drawing, and it follows you around the site.', href: 'index.html' },
+        { id: 'plants', title: 'The plants', hint: 'Brush past them.', how: 'Move the cursor through the plants and the leaves rustle.', href: 'index.html' },
+        { id: 'stars', title: 'Shooting stars', hint: 'Keep an eye on the night sky.', how: 'Now and then a shooting star crosses the window. There are more in the night sky on the Digital art page.', href: 'index.html' }] },
+      { title: 'Around the site', items: [
+        { id: 'logo', title: 'The logo', hint: 'Say hi to her.', how: 'Hover over the portrait in the top-left corner, or tap it on a phone, and she winks and sticks her tongue out.' },
+        { id: 'arcade', title: 'The arcade', hint: 'Insert coin.', how: 'On the games page the game hides behind INSERT COIN. And the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes the cabinet glow in rainbow colours.', href: 'games.html' },
+        { id: 'phone', title: 'The phone', hint: 'She is watching the send button.', how: 'On the contact page her face winks when you are about to send a message, and blows a kiss once it is sent.', href: 'contact.html' },
+        { id: 'camera', title: 'The camera', hint: 'Say cheese.', how: 'Open a photo on the Photo & video page and the camera flashes.', href: 'photo.html' },
+        { id: 'notebook', title: 'The notebook', hint: 'Look closely at the pages.', how: 'There is a coffee ring on one page, and a doodle that draws itself in the margin of another.', href: 'sketchbook.html' }] }]
   },
 
   /* BEHIND THE PORTFOLIO: not project 09. A small behind-the-scenes story, reached from the room, the footer and the About page. */
@@ -622,13 +761,22 @@ window.SITE = {
         'With ChatGPT, I explored different versions of the room and tested how the concept might look. Rather than choosing one generated image and calling it finished, I compared iterations, kept elements I liked, rejected others and combined ideas from different directions.',
         'Getting something on screen quickly didn\'t finish the design process. It gave me something tangible to think with.'],
         visual: { src: 'media/behind/room-early.webp', cap: 'An earlier version of the room', w: 1800, h: 1013, natural: true },
-        board2: [{ todo: 'More explorations of the room, including rejected directions' }, { todo: 'Elements I kept from different versions' }] },
+        board2: [
+          { src: 'media/behind/explore-line-1.webp', cap: 'A line-art direction', w: 1050, h: 1400, natural: true },
+          { src: 'media/behind/explore-line-2.webp', cap: 'Another line-art version', w: 1254, h: 1254, natural: true },
+          { src: 'media/behind/explore-character.webp', cap: 'Working out the character from every angle', w: 1400, h: 933, natural: true },
+          { src: 'media/behind/explore-2.webp', cap: 'A darker, moodier room', w: 1400, h: 788, natural: true },
+          { src: 'media/behind/explore-4.webp', cap: 'A round rug and an orange window', w: 1400, h: 1050, natural: true },
+          { src: 'media/behind/explore-3.webp', cap: 'Zooming in on the character', w: 1400, h: 788, natural: true }] },
       { title: 'Making it mine', text: [
         'Once the direction became clearer, the process moved back and forth between generative tools and manual editing.',
         'I combined elements from different explorations, rebuilt and adjusted details in Photoshop, used generative AI where it was useful and corrected things manually where it wasn\'t. I then refined the colours in Lightroom.',
         'The goal wasn\'t to preserve an AI-generated image. The goal was to get closer to the room I had imagined.'],
         compare: [{ src: 'media/behind/room-early.webp', cap: 'Earlier version', w: 1800, h: 1013 }, { src: 'media/behind/room-final.webp', cap: 'The finished static room', w: 1800, h: 1350 }],
-        board2: [{ todo: 'Compositing elements from different explorations' }, { todo: 'Details rebuilt in Photoshop' }, { todo: 'Generative fill next to manual fixes' }, { todo: 'Colour development in Lightroom' }] },
+        board2: [
+          { src: 'media/behind/explore-1.webp', cap: 'Close to the final…', w: 1400, h: 1050, natural: true },
+          { src: 'media/behind/explore-5.webp', cap: '…and another one…', w: 1400, h: 1050, natural: true },
+          { src: 'media/behind/explore-6.webp', cap: '…compared detail by detail before choosing', w: 1400, h: 1050, natural: true }] },
       { title: 'Making it move', text: [
         'A static illustration wasn\'t enough. I wanted the room to respond.',
         'I brought the image into Claude and used it as a coding partner while developing the interactive experience. Again, the process was a mixture of prompting, testing, correcting and manual work.',
