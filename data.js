@@ -85,7 +85,7 @@ window.SITE = {
         board: [{"src": "media/bewrite/mockup.webp", "cap": "The final app", "w": 1800, "h": 1200}, {"src": "media/bewrite/poster-white.webp", "cap": "My poster design", "w": 1170, "h": 1656, "natural": true}] },
       takeaway: ['Bewrite changed how I think about AI UX. Good AI interaction isn\'t necessarily about automating as much as possible.',
                  'Sometimes the designer\'s role is to decide what the AI should leave for the human to do.'] },
-    { id: 'eggventures', title: 'Eggventures', tagline: 'Designing cooperation into play', year: 2022, kind: 'study', img: 'media/eggventures/hero.webp',
+    { id: 'eggventures', title: 'Eggventures', tagline: 'Designing cooperation into play', year: 2022, kind: 'study', img: 'media/eggventures/card.webp', cardVideo: 'media/eggventures/card.mp4',
       inShort: [['Challenge', 'Turn “connecting people” into a game where players have to cooperate.'], ['My role', 'Visual identity, character animation and level design, across the full design and research process.'], ['Outcome', 'Published at ACM CHI PLAY \'22 and given the Out-of-Competition Jury Award.']],
       tags: ['games', 'interaction', 'research'], featured: true, order: 2, type: 'Game design · HCI research',
       summary: 'A two-player platformer where an elastic rubber band ties the players together — published at CHI PLAY \'22 and given the Out-of-Competition Jury Award.',
