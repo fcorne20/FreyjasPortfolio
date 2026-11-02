@@ -6,11 +6,15 @@
 <title>Freyja Kira Baaré Cornelius — interaction designer, artist &amp; graphic designer</title>
 <meta name="description" content="Portfolio of Freyja Kira Baaré Cornelius: interaction design, art, graphic design and photography. Explore her room.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='12' fill='%23f2c46b' stroke='%23172d4b' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=20261101zh">
-<link rel="stylesheet" href="home.css?v=20261101zh">
+<script>/* day or night: whatever the visitor chose, otherwise the clock on their device (day 07–19). Then preload the matching room picture */try{var d=sessionStorage.getItem('room-day'),h=new Date().getHours();if(d===null?(h>=7&&h<19):d==='1')document.documentElement.classList.add('day')}catch(e){}
+(function(){var b=document.documentElement.classList.contains('day')?'Portfolio_day_transparent':'Portfolio_4k-2_transparent',v='?v=20261102a',l=document.createElement('link');l.rel='preload';l.as='image';l.setAttribute('fetchpriority','high');
+l.setAttribute('imagesrcset',[1000,1150,1300,1500,1700,1950,2250,2600,3000,3450,4000,4600].map(function(w){return b+'_'+w+'.webp'+v+' '+w+'w'}).join(', ')+', '+b+'.webp'+v+' 5792w');l.setAttribute('imagesizes','min(100vw, 70vw, (100vh - 120px) * 1.333)');document.head.appendChild(l);})();</script>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/adventor-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=20261102a">
+<link rel="stylesheet" href="home.css?v=20261102a">
 <script>try{if(sessionStorage.getItem('room-return')&&sessionStorage.getItem('room-from'))document.documentElement.classList.add('returning')}catch(e){}</script>
-<link rel="stylesheet" href="room.css?v=20261101zh">
-<script>/* day or night: whatever the visitor chose, otherwise the clock on their device (day 07–19) */try{var d=sessionStorage.getItem('room-day'),h=new Date().getHours();if(d===null?(h>=7&&h<19):d==='1')document.documentElement.classList.add('day')}catch(e){}</script>
+<link rel="stylesheet" href="room.css?v=20261102a">
 </head>
 <body data-page="home">
   <a class="sr-only" href="#index">Skip to the list of work</a>
@@ -27,86 +31,86 @@
     </div>
     <div class="room">
   <div class="scene">
-    <img class="bg" src="Portfolio_4k-2_transparent.webp?v=20261101zh"
-         srcset="Portfolio_4k-2_transparent_1000.webp?v=20261101zh 1000w, Portfolio_4k-2_transparent_1150.webp?v=20261101zh 1150w, Portfolio_4k-2_transparent_1300.webp?v=20261101zh 1300w, Portfolio_4k-2_transparent_1500.webp?v=20261101zh 1500w, Portfolio_4k-2_transparent_1700.webp?v=20261101zh 1700w, Portfolio_4k-2_transparent_1950.webp?v=20261101zh 1950w, Portfolio_4k-2_transparent_2250.webp?v=20261101zh 2250w, Portfolio_4k-2_transparent_2600.webp?v=20261101zh 2600w, Portfolio_4k-2_transparent_3000.webp?v=20261101zh 3000w, Portfolio_4k-2_transparent_3450.webp?v=20261101zh 3450w, Portfolio_4k-2_transparent_4000.webp?v=20261101zh 4000w, Portfolio_4k-2_transparent_4600.webp?v=20261101zh 4600w, Portfolio_4k-2_transparent.webp?v=20261101zh 5792w"
+    <img class="bg" fetchpriority="high" data-src="Portfolio_4k-2_transparent.webp?v=20261102a"
+         data-srcset="Portfolio_4k-2_transparent_1000.webp?v=20261102a 1000w, Portfolio_4k-2_transparent_1150.webp?v=20261102a 1150w, Portfolio_4k-2_transparent_1300.webp?v=20261102a 1300w, Portfolio_4k-2_transparent_1500.webp?v=20261102a 1500w, Portfolio_4k-2_transparent_1700.webp?v=20261102a 1700w, Portfolio_4k-2_transparent_1950.webp?v=20261102a 1950w, Portfolio_4k-2_transparent_2250.webp?v=20261102a 2250w, Portfolio_4k-2_transparent_2600.webp?v=20261102a 2600w, Portfolio_4k-2_transparent_3000.webp?v=20261102a 3000w, Portfolio_4k-2_transparent_3450.webp?v=20261102a 3450w, Portfolio_4k-2_transparent_4000.webp?v=20261102a 4000w, Portfolio_4k-2_transparent_4600.webp?v=20261102a 4600w, Portfolio_4k-2_transparent.webp?v=20261102a 5792w"
          sizes="min(100vw, 70vw, (100vh - 120px) * 1.333)" alt="Freyja's room">
 
     <a class="hit" id="arcade-hit" href="games.html" data-label="Games" aria-label="Arcade machine: Games"></a>
-    <div class="obj" id="arcade" aria-hidden="true"><img class="cut" src="anim/arcade_ext.png?v=20261101zh" alt=""><div class="screen-wrap"><canvas id="arcade-screen" width="640" height="680"></canvas></div></div>
-    <img id="arcade-front" src="anim/arcade_front.png?v=20261101zh" alt="" aria-hidden="true">
-    <img id="blink" src="anim/lukkede.png" alt="" aria-hidden="true">
+    <div class="obj" id="arcade" aria-hidden="true"><img class="cut" data-src="anim/arcade_ext.webp?v=20261102a" alt=""><div class="screen-wrap"><canvas id="arcade-screen" width="640" height="680"></canvas></div></div>
+    <img id="arcade-front" data-src="anim/arcade_front.webp?v=20261102a" alt="" aria-hidden="true">
+    <img id="blink" data-src="anim/lukkede.webp?v=20261102a" alt="" aria-hidden="true">
 
-    <canvas id="hand" data-src="anim/haand.png?v=20261101zh" aria-hidden="true"></canvas>
-    <img id="tablet-front" src="anim/tablet_front.png?v=20261101zh" alt="" aria-hidden="true">
+    <canvas id="hand" data-src="anim/haand.webp?v=20261102a" aria-hidden="true"></canvas>
+    <img id="tablet-front" data-src="anim/tablet_front.webp?v=20261102a" alt="" aria-hidden="true">
 
     <canvas id="steam" width="340" height="440" aria-hidden="true"></canvas>
 
     <a class="hit" id="binder-green-hit" href="experience.html" data-label="Study &amp; work" aria-label="Green binder: study and work"></a>
     <a class="hit" id="binder-red-hit" href="projects.html" data-label="Projects" aria-label="Red binder: projects"></a>
-    <div class="obj binder-obj" id="binder-red" aria-hidden="true"><img class="cut" src="anim/binder_red.png?v=20261101zh" alt="">
+    <div class="obj binder-obj" id="binder-red" aria-hidden="true"><img class="cut" data-src="anim/binder_red.webp?v=20261102a" alt="">
       <div class="labels"><div class="label red">Projects</div></div>  <!-- text on the red binder -->
     </div>
-    <div class="obj binder-obj" id="binder-green" aria-hidden="true"><img class="cut" src="anim/binder_green.png" alt="">
+    <div class="obj binder-obj" id="binder-green" aria-hidden="true"><img class="cut" data-src="anim/binder_green.webp?v=20261102a" alt="">
       <div class="labels"><div class="label green">Study &amp; work</div></div>   <!-- text on the green binder -->
     </div>
 
     <a class="hit" id="sketch-hit" href="sketchbook.html" data-label="Notebook" aria-label="Sketchbook: Notebook"></a>
-    <div class="obj" id="sketch" aria-hidden="true"><img class="cut" src="Skitsebog.png" alt=""></div>
+    <div class="obj" id="sketch" aria-hidden="true"><img class="cut" data-src="Skitsebog.webp?v=20261102a" alt=""></div>
 
     <a class="hit" id="card-hit" href="cv.html" data-label="CV" aria-label="Business card: CV"></a>
-    <div class="obj" id="card" aria-hidden="true"><img class="cut" src="Visitkort.png" alt="">
+    <div class="obj" id="card" aria-hidden="true"><img class="cut" data-src="Visitkort.webp?v=20261102a" alt="">
       <div class="labels"><div class="label card"><b>Freyja Kira</b><span>creative human</span></div></div>   <!-- text on the business card -->
     </div>
 
     <a class="hit" id="toej-hit" href="clothing.html" data-label="Clothing" aria-label="Clothes rack: Clothing"></a>
-    <div class="obj" id="toej" aria-hidden="true"><img class="cut" src="anim/toej_clean.png" alt=""></div>
+    <div class="obj" id="toej" aria-hidden="true"><img class="cut" data-src="anim/toej_clean.webp?v=20261102a" alt=""></div>
 
     <a class="hit" id="kamera-hit" href="photo.html" data-label="Photo &amp; video" aria-label="Camera: Photo and video"></a>
-    <div class="obj" id="kamera" aria-hidden="true"><img class="cut" src="anim/kamera.png" alt=""></div>
+    <div class="obj" id="kamera" aria-hidden="true"><img class="cut" data-src="anim/kamera.webp?v=20261102a" alt=""></div>
 
-    <img id="haar" src="anim/haar.png" alt="" aria-hidden="true">
-    <img id="arm-front" src="anim/arm_front.png?v=20261101zh" alt="" aria-hidden="true">
-    <img id="freyja-glow" src="anim/freyja_glow.png" alt="" aria-hidden="true">
+    <img id="haar" data-src="anim/haar.webp?v=20261102a" alt="" aria-hidden="true">
+    <img id="arm-front" data-src="anim/arm_front.webp?v=20261102a" alt="" aria-hidden="true">
+    <img id="freyja-glow" src="anim/freyja_glow.webp?v=20261102a" alt="" aria-hidden="true">
     <a class="hit" id="freyja-hit" href="about.html" data-label="About me" aria-label="Freyja: about me"></a>
 
     <canvas id="sky" width="800" height="850" aria-hidden="true"></canvas>
     <button class="hit" id="moon-hit" aria-label="Switch the room between night and day" aria-pressed="false" style="border:0;padding:0;background:none"></button>
     <div id="candle-glow" aria-hidden="true"></div>
-    <img id="flame" src="anim/flame.png" alt="" aria-hidden="true">
+    <img id="flame" data-src="anim/flame.webp?v=20261102a" alt="" aria-hidden="true">
     <div id="shelf-lamp-glow" aria-hidden="true"></div>
-    <img id="shelf-shade" src="anim/shade.png" alt="" aria-hidden="true">
+    <img id="shelf-shade" data-src="anim/shade.webp?v=20261102a" alt="" aria-hidden="true">
     <button id="shelf-lamp-hit" class="lamp-switch" aria-label="Turn the lamp on or off" aria-pressed="false" style="border:0;padding:0;background:none"></button>
 
     <a class="hit" id="poster-hit" href="digital.html" data-label="Digital art" aria-label="Poster: Digital art"></a>
-    <div class="obj" id="poster" aria-hidden="true"><img class="cut" src="anim/poster.png" alt=""></div>
+    <div class="obj" id="poster" aria-hidden="true"><img class="cut" data-src="anim/poster.webp?v=20261102a" alt=""></div>
 
     <a class="hit" id="canvas-hit" href="paintings.html" data-label="Paintings" aria-label="Painting: Paintings"></a>
-    <div class="obj" id="canvas" aria-hidden="true"><img class="cut" src="Canvas.png" alt=""></div>
+    <div class="obj" id="canvas" aria-hidden="true"><img class="cut" data-src="Canvas.webp?v=20261102a" alt=""></div>
 
     <button class="hit" id="rp-hit" aria-label="Choose music on the record player" aria-expanded="false"></button>
     <div class="obj" id="rp" aria-hidden="true">
-      <img class="cut" src="Pladespiller.png" alt="">
+      <img class="cut" data-src="Pladespiller.webp?v=20261102a" alt="">
       <canvas id="rec" width="1280" height="224"></canvas>
     </div>
     <div class="notes" aria-hidden="true"><svg viewBox="0 0 30 50"><ellipse cx="9" cy="41" rx="8" ry="6" transform="rotate(-20 9 41)" fill="#111"/><rect x="14.5" y="4" width="3" height="37" fill="#111"/><path d="M17.5 4c2 7 11 9 9 19c-1-5-5-8-9-9z" fill="#111"/></svg><svg viewBox="0 0 46 50"><ellipse cx="9" cy="41" rx="8" ry="6" transform="rotate(-20 9 41)" fill="#111"/><ellipse cx="35" cy="36" rx="8" ry="6" transform="rotate(-20 35 36)" fill="#111"/><rect x="14.5" y="8" width="3" height="33" fill="#111"/><rect x="40.5" y="3" width="3" height="33" fill="#111"/><path d="M14.5 8l29-5v7l-29 5z" fill="#111"/></svg><svg viewBox="0 0 30 50"><ellipse cx="9" cy="41" rx="8" ry="6" transform="rotate(-20 9 41)" fill="#111"/><rect x="14.5" y="4" width="3" height="37" fill="#111"/><path d="M17.5 4c2 7 11 9 9 19c-1-5-5-8-9-9z" fill="#111"/></svg><svg viewBox="0 0 46 50"><ellipse cx="9" cy="41" rx="8" ry="6" transform="rotate(-20 9 41)" fill="#111"/><ellipse cx="35" cy="36" rx="8" ry="6" transform="rotate(-20 35 36)" fill="#111"/><rect x="14.5" y="8" width="3" height="33" fill="#111"/><rect x="40.5" y="3" width="3" height="33" fill="#111"/><path d="M14.5 8l29-5v7l-29 5z" fill="#111"/></svg></div>
 
     <button class="hit" id="lamp-hit" aria-label="Change the lava colour"></button>
     <div class="obj" id="lamp" aria-hidden="true">
-      <img class="cut" src="Lavalampe.png" alt="">
-      <img class="glass" src="Lava_glas.png" alt="">
+      <img class="cut" data-src="Lavalampe.webp?v=20261102a" alt="">
+      <img class="glass" data-src="Lava_glas.webp?v=20261102a" alt="">
       <canvas id="lava" width="204" height="337"></canvas>
-      <img class="cap" src="Lavalampe.png" alt="">
+      <img class="cap" data-src="Lavalampe.webp?v=20261102a" alt="">
     </div>
     <a class="hit" id="phone-hit" href="contact.html" data-label="Say hi" aria-label="Phone: contact"></a>
-    <div class="obj" id="phone" aria-hidden="true"><img class="cut" src="anim/phone.png?v=20261101zh" alt=""></div>
-    <img class="pen-gone" id="pen-green-gone" src="anim/pen_green_gone.png?v=20261101zh" alt="" aria-hidden="true">
-    <img class="pen-gone" id="pen-blue-gone" src="anim/pen_blue_gone.png?v=20261101zh" alt="" aria-hidden="true">
+    <div class="obj" id="phone" aria-hidden="true"><img class="cut" data-src="anim/phone.webp?v=20261102a" alt=""></div>
+    <img class="pen-gone" id="pen-green-gone" data-src="anim/pen_green_gone.webp?v=20261102a" alt="" aria-hidden="true">
+    <img class="pen-gone" id="pen-blue-gone" data-src="anim/pen_blue_gone.webp?v=20261102a" alt="" aria-hidden="true">
     <button class="hit pen-hit" id="pen-green-hit" data-pen="green" aria-label="Pick up the orange marker and draw"></button>
-    <div class="obj pen" id="pen-green" aria-hidden="true"><img class="cut" src="anim/pen_green.png?v=20261101zh" alt=""></div>
+    <div class="obj pen" id="pen-green" aria-hidden="true"><img class="cut" data-src="anim/pen_green.webp?v=20261102a" alt=""></div>
     <button class="hit pen-hit" id="pen-blue-hit" data-pen="blue" aria-label="Pick up the blue marker and draw"></button>
-    <div class="obj pen" id="pen-blue" aria-hidden="true"><img class="cut" src="anim/pen_blue.png?v=20261101zh" alt=""></div>
-    <img class="pen-cap" id="pen-green-cap" src="anim/pen_green_cap.png?v=20261101zh" alt="" aria-hidden="true">
-    <img class="pen-cap" id="pen-blue-cap" src="anim/pen_blue_cap.png?v=20261101zh" alt="" aria-hidden="true">
+    <div class="obj pen" id="pen-blue" aria-hidden="true"><img class="cut" data-src="anim/pen_blue.webp?v=20261102a" alt=""></div>
+    <img class="pen-cap" id="pen-green-cap" data-src="anim/pen_green_cap.webp?v=20261102a" alt="" aria-hidden="true">
+    <img class="pen-cap" id="pen-blue-cap" data-src="anim/pen_blue_cap.webp?v=20261102a" alt="" aria-hidden="true">
     <div id="paper-dim" aria-hidden="true"></div>
     <div id="paper" aria-hidden="true"><canvas id="ink"></canvas></div>
     <img id="pen-cursor" alt="" aria-hidden="true">
@@ -119,11 +123,16 @@
   <section class="plain" id="index" tabindex="-1"></section>
   </main>
   <div class="hover-tag" aria-hidden="true"></div>
+  <script>/* load each picture of the room once, in the right version (day or night): the room's own picture and the cutouts */(function(){var day=document.documentElement.classList.contains('day');
+  document.querySelectorAll('.scene img[data-src]').forEach(function(i){var n=i.getAttribute('data-src'),ss=i.getAttribute('data-srcset');
+    if(i.classList.contains('bg')){if(day){n=n.replace('Portfolio_4k-2_transparent','Portfolio_day_transparent');ss=ss.replace(/Portfolio_4k-2_transparent/g,'Portfolio_day_transparent');}i.setAttribute('srcset',ss);}
+    else{i.decoding='async';if(day)n='anim/day/'+n.match(/([^\/?]+)\.webp/)[1]+'.webp';}
+    i.setAttribute('src',n);});})();</script>
   <script>window.PENS = {"green": {"x": 3088, "y": 3650, "w": 520, "h": 233, "tip": [3597.690730595222, 3842.512045231122], "tip_open": [3488.485487558367, 3806.3181324975344], "ax": [0.9547042752654414, 0.29755629180020376], "ink": "#e8763a"}, "blue": {"x": 2979, "y": 3714, "w": 536, "h": 248, "tip": [3502.836327267962, 3922.2878205178376], "tip_open": [3383.335252959031, 3880.7409341675193], "ax": [0.9494440471706764, 0.3139363013290536], "ink": "#2f5fb0"}};</script>
-  <script src="room.js?v=20261101zh"></script>
-  <script src="plants.js?v=20261101zh"></script>
-  <script src="data.js?v=20261101zh"></script>
-  <script src="site.js?v=20261101zh"></script>
-  <script src="home.js?v=20261101zh"></script>
+  <script src="room.js?v=20261102a"></script>
+  <script src="plants.js?v=20261102a"></script>
+  <script src="data.js?v=20261102a"></script>
+  <script src="site.js?v=20261102a"></script>
+  <script src="home.js?v=20261102a"></script>
 </body>
 </html>

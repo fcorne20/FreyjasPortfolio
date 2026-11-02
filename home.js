@@ -196,21 +196,21 @@
     })(t0);
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.documentElement.classList.contains('day')) setTimeout(shoot, 250); }), { threshold: 1, rootMargin: '0px 0px -15% 0px' }).observe(row);
-  addEventListener('scroll', () => requestAnimationFrame(sky), { passive: true }); addEventListener('load', sky); sky();
+  let skyQ = 0; addEventListener('scroll', () => { if (!skyQ) skyQ = requestAnimationFrame(() => { skyQ = 0; sky(); }); }, { passive: true }); addEventListener('load', sky); sky();
 
 
   /* ---------- day and night: click the moon and the sun comes up (a hidden gem: no label, the cursor stays small).
      The room's picture and every cutout swap to the day versions, and the rest of the site follows. Kept for this visit ---------- */
   (() => { const mb = $('#moon-hit'); if (!mb) return;
     const html = document.documentElement, bg = $('.scene > img.bg');
-    const nightBg = { src: bg.getAttribute('src'), srcset: bg.getAttribute('srcset') };
+    // night versions come from the markup (data-src); the inline script in index.html already loaded the right set once
+    const nightBg = { src: bg.dataset.src, srcset: bg.dataset.srcset };
     const dayBg = { src: nightBg.src.replace('Portfolio_4k-2_transparent', 'Portfolio_day_transparent'), srcset: nightBg.srcset.replace(/Portfolio_4k-2_transparent/g, 'Portfolio_day_transparent') };
-    const DAY = /(?:^|\/)(arcade_ext|arcade_front|lukkede|tablet_front|binder_red|binder_green|Skitsebog|Visitkort|toej_clean|kamera|haar|arm_front|flame|shade|poster|Canvas|Pladespiller|Lavalampe|Lava_glas|phone|pen_green_gone|pen_blue_gone|pen_green|pen_blue|pen_green_cap|pen_blue_cap)\.png(\?.*)?$/;
-    const imgs = $$('img', scene).filter(i => !i.closest('#pen-cursor') && DAY.test(i.getAttribute('src') || ''));
-    imgs.forEach(i => { i.dataset.night = i.getAttribute('src'); i.dataset.day = 'anim/day/' + i.getAttribute('src').match(DAY)[1] + '.webp'; });
+    const imgs = $$('img[data-src]', scene).filter(i => i !== bg);
+    imgs.forEach(i => { i.dataset.night = i.dataset.src; i.dataset.day = 'anim/day/' + i.dataset.src.match(/([^/?]+)\.webp/)[1] + '.webp'; });
     const apply = on => {
-      const b = on ? dayBg : nightBg; bg.setAttribute('srcset', b.srcset); bg.setAttribute('src', b.src);
-      imgs.forEach(i => i.setAttribute('src', on ? i.dataset.day : i.dataset.night));
+      const b = on ? dayBg : nightBg; if (bg.getAttribute('srcset') !== b.srcset) { bg.setAttribute('srcset', b.srcset); bg.setAttribute('src', b.src); }
+      imgs.forEach(i => { const v = on ? i.dataset.day : i.dataset.night; if (i.getAttribute('src') !== v) i.setAttribute('src', v); });
       mb.setAttribute('aria-pressed', on);
     };
     if (html.classList.contains('day')) apply(true);

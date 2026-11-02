@@ -1,4 +1,8 @@
 // Freyja's room — animations. Needs the markup from index.html.
+// 0) Is the room on screen? The animation loops below skip their work while it is scrolled away.
+window.__roomOn = true;
+(() => { const sc = document.querySelector('.scene'); if (sc && 'IntersectionObserver' in window) new IntersectionObserver(es => { window.__roomOn = es[0].isIntersecting; }).observe(sc); })();
+
 // 1) Lava lamp wax
 (() => {
   const W = 204, H = 337;
@@ -81,7 +85,29 @@
     return { x, y, r, sx, sy };
   }
 
-  const img = ctx.createImageData(W, H), px = img.data;
+  // The wax is computed per pixel, so it is rendered at the size the lamp is actually shown (x device pixels),
+  // not at the 204 x 337 picture size: on a laptop that is ~7x fewer pixels to work out every frame.
+  // Geometry stays in picture pixels; GX/GY map each canvas pixel to its picture-pixel position.
+  let CW = W, CH = H, img, px, GX, GY, EDGE_S, IDX;
+  function size() {
+    const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    const k = r.width ? Math.min(1, Math.max(.25, r.width * d * 1.15 / W)) : 1;     // a little headroom for sharpness
+    const cw = Math.max(8, Math.round(W * k)), ch = Math.max(8, Math.round(H * k));
+    if (cw === CW && ch === CH && img) return false;
+    CW = cv.width = cw; CH = cv.height = ch;
+    img = ctx.createImageData(CW, CH); px = img.data;
+    GX = new Float32Array(CW); GY = new Float32Array(CH);
+    for (let x = 0; x < CW; x++) GX[x] = (x + .5) * W / CW - .5;
+    for (let y = 0; y < CH; y++) GY[y] = (y + .5) * H / CH - .5;
+    EDGE_S = new Float32Array(CW * CH); const inside = [];
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
+      const e = edge[Math.min(H - 1, Math.round(GY[y])) * W + Math.min(W - 1, Math.round(GX[x]))];
+      EDGE_S[y * CW + x] = e; if (e > 0) inside.push(y * CW + x);
+    }
+    IDX = Uint32Array.from(inside);          // only the pixels inside the glass are worked out
+    return true;
+  }
+  size();
   // lava colours: click the lamp to cycle; the change blends smoothly over ~0.8 s
   // colours taken from the illustration itself (edge = a darker shade of the same colour)
   const P = (name, r, g, b) => ({ name, core: [r, g, b], edge: [r * .68 | 0, g * .68 | 0, b * .68 | 0] });
@@ -113,13 +139,14 @@
       return { x: left[yc(y)] + (right[yc(y)] - left[yc(y)]) * p.u + Math.sin(t * .3 + p.ph) * 3, y, r: p.r, sx: p.sx, sy: p.sy };
     });
     for (let j = 0; j < N; j++) P.push(travel(j, t));
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const i = y * W + x, e = edge[i];
-      if (e <= 0) { px[i * 4 + 3] = 0; continue; }
+    const nb = P.length, BX = new Float32Array(nb), BY = new Float32Array(nb), BIX = new Float32Array(nb), BIY = new Float32Array(nb), BR = new Float32Array(nb);
+    for (let j = 0; j < nb; j++) { BX[j] = P[j].x; BY[j] = P[j].y; BIX[j] = 1 / P[j].sx; BIY[j] = 1 / P[j].sy; BR[j] = P[j].r * P[j].r; }
+    for (let n = 0; n < IDX.length; n++) {
+      const i = IDX[n], x = GX[i % CW], y = GY[(i / CW) | 0], e = EDGE_S[i];
       let f = 0;
-      for (let j = 0; j < P.length; j++) {
-        const b = P[j], dx = (x - b.x) / b.sx, dy = (y - b.y) / b.sy;
-        f += b.r * b.r / (dx * dx + dy * dy + 1);
+      for (let j = 0; j < nb; j++) {
+        const dx = (x - BX[j]) * BIX[j], dy = (y - BY[j]) * BIY[j];
+        f += BR[j] / (dx * dx + dy * dy + 1);
       }
       const a = clamp((f - .92) / .16, 0, 1) * e;                      // anti-aliased surface at f = 1
       const k = clamp((f - 1) / .9, 0, 1);                             // darker rim -> bright core
@@ -136,6 +163,7 @@
   const T0 = performance.now() - START * 1000;
   let visible = true, last = 0;
   new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
+  new ResizeObserver(() => { if (size() && (reduce || window.__lavaPause)) frame(window.__lavaLast != null ? window.__lavaLast : START); }).observe(cv);
   function loop(now) {
     if (visible && !window.__lavaPause && now - last > 33) { last = now; frame((now - T0) / 1000); }  // ~30 fps
     requestAnimationFrame(loop);
@@ -146,11 +174,20 @@
 
 // 2) Record player: spinning record + tonearm
 (() => {
-  const D = {"x": 4170, "y": 2266, "w": 640, "h": 112, "cx": 239, "cy": 75, "rx": 230, "ry": 25, "lcx": 238.0, "lcy": 75.0, "lrx": 87.0, "lry": 11.0, "px": 595, "py": 52}, S = 2;                                   // canvas is 2x the source pixels
+  const D = {"x": 4170, "y": 2266, "w": 640, "h": 112, "cx": 239, "cy": 75, "rx": 230, "ry": 25, "lcx": 238.0, "lcy": 75.0, "lrx": 87.0, "lry": 11.0, "px": 595, "py": 52};
+  let S = 2;                                   // canvas pixels per source pixel: set from the size the record is shown at (see fit)
   const cv = document.getElementById('rec'), ctx = cv.getContext('2d');
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
   const off = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const A = off(cv.width, cv.height), a = A.getContext('2d'), B = off(cv.width, cv.height), b = B.getContext('2d');
+  // The record is only ~120 px wide on a laptop, so drawing it at 1280 px every frame was ~25x the work needed.
+  function fit() {
+    const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    const w = r.width ? Math.min(1280, Math.max(160, Math.round(r.width * d * 1.25))) : 1280;   // headroom for the hover zoom
+    if (w === cv.width) return false;
+    S = w / D.w; cv.width = A.width = B.width = w; cv.height = A.height = B.height = Math.round(D.h * S); return true;
+  }
+  fit();
   const RPM = 33.33, k = D.ry / D.rx;
   // fixed groove rings with small irregular sheen patches: they ride round with the record
   let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -186,15 +223,16 @@
   }
   let PATCH, ARM;
   const isDay = () => document.documentElement.classList.contains('day');
-  const armSrc = n => isDay() ? `anim/day/${n}.webp` : `anim/${n}.png`;
+  const armSrc = n => isDay() ? `anim/day/${n}.webp` : `anim/${n}.webp`;
   Promise.all([load('anim/rp_mask_vinyl.png'), load('anim/rp_mask_label.png'), load(armSrc('arm_patch')), load(armSrc('arm'))]).then(([vm, lm, pa, ar]) => { PATCH = pa; ARM = ar;
     document.addEventListener('roomday', () => Promise.all([load(armSrc('arm_patch')), load(armSrc('arm'))]).then(([p2, a2]) => { PATCH = p2; ARM = a2; if (window.__recPause || matchMedia('(prefers-reduced-motion: reduce)').matches) draw(0, vm, lm); }));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let visible = true;
     new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
     window.__recFrame = s => { window.__recPause = true; draw(s, vm, lm); };
+    new ResizeObserver(() => { if (fit() && (reduce || window.__recPause)) draw(0, vm, lm); }).observe(cv);
     if (reduce) { draw(0, vm, lm); return; }
-    const loop = now => { if (visible && !window.__recPause) draw(now / 1000, vm, lm); requestAnimationFrame(loop); };
+    const loop = now => { if (visible && window.__roomOn && !window.__recPause) draw(now / 1000, vm, lm); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   });
 })();
@@ -202,7 +240,12 @@
 // 3) Coffee steam: soft, foggy puffs that rise, widen, drift and fade
 (() => {
   const cv = document.getElementById('steam'); if (!cv) return;
-  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;   // puffs are described in these 340 x 440 units
+  let K = 1;                                                       // canvas pixels per unit, from the size the mug is shown at
+  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    K = r.width ? Math.min(1, Math.max(.2, r.width * d * 1.15 / W)) : 1;
+    cv.width = Math.round(W * K); cv.height = Math.round(H * K); };
+  fit(); new ResizeObserver(fit).observe(cv);
   const RIM_X = 170, RIM_Y = 412, RIM_W = 120;          // mug opening in canvas pixels
   let seed = 11; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
   const puffs = []; let next = 0;
@@ -213,7 +256,7 @@
   }
   function draw(t) {
     while (t >= next) spawn(next || t);
-    ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(K, 0, 0, K, 0, 0);
     for (let i = puffs.length - 1; i >= 0; i--) {
       const p = puffs[i], q = (t - p.t0) / p.life;
       if (q >= 1) { puffs.splice(i, 1); continue; }
@@ -235,7 +278,7 @@
   const T0 = performance.now() / 1000 - 8;
   let visible = true; new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
   window.__steamFrame = s => { window.__steamPause = true; puffs.length = 0; next = 0; for (let u = Math.max(0, s - 8); u < s; u += 1 / 30) draw(u); draw(s); };
-  const loop = now => { if (visible && !window.__steamPause) draw(now / 1000 - T0); requestAnimationFrame(loop); };
+  const loop = now => { if (visible && window.__roomOn && !window.__steamPause) draw(now / 1000 - T0); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 })();
 
@@ -270,13 +313,15 @@
     star = { t0: t, dur: .9 + Math.random() * .4, x0, y0, x1, y1 };
     nextStar = t + 7 + Math.random() * 9;                    // every 7-16 s
   }
+  let skyDirty = false;
   function drawSky(t) {
     if (!sc) return;
-    sc.clearRect(0, 0, sky.width, sky.height);
     if (!star && t >= nextStar) spawnStar(t);
+    if (skyDirty) { sc.clearRect(0, 0, sky.width, sky.height); skyDirty = false; }   // nothing to wipe between stars
     if (!star) return;
     const q = (t - star.t0) / star.dur;
     if (q >= 1) { star = null; return; }
+    skyDirty = true;
     const e = 1 - Math.pow(1 - q, 2);
     const L = Math.hypot(star.x1 - star.x0, star.y1 - star.y0), dx = (star.x1 - star.x0) / L, dy = (star.y1 - star.y0) / L;
     const hx = star.x0 + dx * L * e, hy = star.y0 + dy * L * e;              // head
@@ -294,7 +339,14 @@
   window.__fxFrame = s => { window.__fxPause = true; candle(s); };
   window.__shootStar = () => { const t = performance.now() / 1000; star = null; nextStar = t; };
   if (!reduce) {
-    const loop = now => { const t = now / 1000; if (!window.__fxPause) candle(t); drawSky(t); requestAnimationFrame(loop); };
+    // the flicker is irregular, so ~30 updates a second look the same as 60 and halve the work
+    let lastC = 0;
+    const loop = now => { const t = now / 1000;
+      if (window.__roomOn) {
+        if (!window.__fxPause && now - lastC > 30) { lastC = now; candle(t); }
+        if (!document.documentElement.classList.contains('day') || star) drawSky(t);
+      }
+      requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
   // shelf lamp: click (or Enter/Space, it is a button) toggles the light
@@ -313,6 +365,15 @@
   const PX = 110, PY = 235;                    // pivot: the elbow end, hidden behind the binders
   const img = new Image(); const handSrc = () => document.documentElement.classList.contains('day') ? 'anim/day/haand.webp' : cv.dataset.src;
   img.src = handSrc(); document.addEventListener('roomday', () => { img.src = handSrc(); });
+  // The 1519 px picture is shrunk once to the size it is drawn at (browser's best scaler), so each frame only
+  // turns a small, ready-made sprite instead of resampling the whole picture with high-quality smoothing.
+  let sprite = null, spriteK = 0;
+  function prepSprite() {
+    if (!img.complete || !img.naturalWidth || !window.createImageBitmap) return;
+    const k = scale, want = img.src + k;
+    createImageBitmap(img, { resizeWidth: Math.max(1, Math.round(IW * k)), resizeHeight: Math.max(1, Math.round(IH * k)), resizeQuality: 'high' })
+      .then(b => { if (img.src + scale !== want) return; if (sprite && sprite.close) sprite.close(); sprite = b; spriteK = k; draw(last); }).catch(() => {});
+  }
   const TAU = Math.PI * 2, SPEED = 1.15;
   let scale = 1;
   function fit() {
@@ -377,17 +438,19 @@
     if (!img.complete || !img.naturalWidth) return;
     const [r, dx] = pose(Math.max(0, s));
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingEnabled = true;
+    const sp = sprite && spriteK === scale;
+    ctx.imageSmoothingQuality = sp ? 'low' : 'high';
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.translate(M + PX + dx, M + PY); ctx.rotate(r); ctx.translate(-PX, -PY);
-    ctx.drawImage(img, 0, 0);
+    if (sp) { ctx.scale(1 / scale, 1 / scale); ctx.drawImage(sprite, 0, 0); } else ctx.drawImage(img, 0, 0);
   }
-  fit(); addEventListener('resize', () => { fit(); draw(last); });
+  fit(); addEventListener('resize', () => { fit(); prepSprite(); draw(last); });
   let last = 0;
   window.__handFrame = s => { window.__handPause = true; last = s; draw(s); };
-  img.onload = () => draw(0);
+  img.onload = () => { draw(last); prepSprite(); };
   if (reduce) return;
-  const loop = now => { if (!window.__handPause) draw(last = now / 1000); requestAnimationFrame(loop); };
+  const loop = now => { if (!window.__handPause && window.__roomOn) draw(last = now / 1000); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 })();
 
@@ -481,7 +544,7 @@
     if (pen && pen !== name) drop();
     pen = name; scene.dataset.pen = name; scene.classList.add('drawing');
     clearTimeout(window.__paperT); window.__paperT = setTimeout(() => { if (pen) scene.classList.add('paper-up'); }, 650);   // let the cap pop off first
-    cur.src = `anim/pen_${name}_open.png?v=2`; if (e) place(e); popCap(name);
+    cur.src = `anim/pen_${name}_open.webp?v=3`; if (e) place(e); popCap(name);
   }
   function drop() {
     const was = pen; pen = null; cur_stroke = null; clearTimeout(window.__paperT); scene.classList.remove('drawing', 'paper-up');

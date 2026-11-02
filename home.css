@@ -30,6 +30,7 @@ body.night #index .behind-cue { color: rgba(247, 234, 211, .75); } body.night #i
 body.night .stars { opacity: 1; }
 .stars svg { position: absolute; fill: var(--star); animation: twinkle var(--t, 6s) ease-in-out var(--dl, 0s) infinite; }
 @keyframes twinkle { 50% { opacity: .3; transform: scale(.65); } }
+body:not(.night) .stars svg { animation-play-state: paused; }   /* 70 twinkles cost nothing while the sky is hidden */
 @media (prefers-reduced-motion: reduce) { .stars svg { animation: none; } }
 
 

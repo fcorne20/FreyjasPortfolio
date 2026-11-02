@@ -306,13 +306,14 @@
       // SURPRISE: a shooting star now and then, like the one outside the window
       const cv = $('.star-canvas'), c = cv.getContext('2d'); if (reduce || daylight) return;
       const fit = () => { cv.width = innerWidth; cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
-      let star = null;
-      const go = t => { c.clearRect(0, 0, cv.width, cv.height);
+      let star = null, dirty = false;
+      const go = t => { if (dirty) { c.clearRect(0, 0, cv.width, cv.height); dirty = false; }   // the canvas covers the whole window: only touch it while a star flies
+        if (document.hidden) { requestAnimationFrame(go); return; }
         if (!star && Math.random() < .004) { star = { x: Math.random() * cv.width * .6 + cv.width * .3, y: Math.random() * cv.height * .3, t0: t }; window.gemFound && gemFound('stars'); }
         if (star) { const q = (t - star.t0) / 900; if (q > 1) star = null; else {
           const x = star.x - q * 380, y = star.y + q * 180, g = c.createLinearGradient(x, y, x + 120, y - 57);
           g.addColorStop(0, `rgba(255,248,225,${Math.sin(q * Math.PI)})`); g.addColorStop(1, 'rgba(255,248,225,0)');
-          c.strokeStyle = g; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 120, y - 57); c.stroke(); } }
+          c.strokeStyle = g; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 120, y - 57); c.stroke(); dirty = true; } }
         requestAnimationFrame(go); };
       requestAnimationFrame(go);
     },
