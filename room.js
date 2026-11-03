@@ -302,7 +302,6 @@ window.__roomOn = true;
   }
   // shooting stars
   const sky = document.getElementById('sky'), sc = sky && sky.getContext('2d');
-  const skyMask = new Image(); skyMask.src = 'anim/sky_mask.png';   // only the open night sky shows the star
   let star = null, nextStar = 2.5;
   // fixed paths that stay entirely on open sky (never cross the window frame, moon or clouds)
   const PATHS = [[600, 160, 401, 293], [768, 304, 548, 401], [684, 477, 464, 568], [308, 210, 156, 286], [548, 357, 400, 418]];   // [x0, y0, x1, y1] in sky-canvas pixels
@@ -364,7 +363,7 @@ window.__roomOn = true;
   const IW = 1519, IH = 462, M = 40;           // image size and margin (picture pixels) around it in the canvas
   const PX = 110, PY = 235;                    // pivot: the elbow end, hidden behind the binders
   const img = new Image(); const handSrc = () => document.documentElement.classList.contains('day') ? 'anim/day/haand.webp' : cv.dataset.src;
-  img.src = handSrc(); document.addEventListener('roomday', () => { img.src = handSrc(); });
+  img.src = handSrc(); document.addEventListener('roomday', () => { sprite = null; img.src = handSrc(); });   // drop the old sprite, so the other version never shows for a frame
   // The 1519 px picture is shrunk once to the size it is drawn at (browser's best scaler), so each frame only
   // turns a small, ready-made sprite instead of resampling the whole picture with high-quality smoothing.
   let sprite = null, spriteK = 0;
@@ -542,7 +541,7 @@ window.__roomOn = true;
   }
   function pick(name, e) {
     if (pen && pen !== name) drop();
-    pen = name; scene.dataset.pen = name; scene.classList.add('drawing');
+    pen = name; scene.dataset.pen = name; scene.classList.add('drawing', 'paper-ready');
     clearTimeout(window.__paperT); window.__paperT = setTimeout(() => { if (pen) scene.classList.add('paper-up'); }, 650);   // let the cap pop off first
     cur.src = `anim/pen_${name}_open.webp?v=3`; if (e) place(e); popCap(name);
   }

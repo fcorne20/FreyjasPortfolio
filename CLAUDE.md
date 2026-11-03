@@ -14,6 +14,28 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
 - Cache busting: every HTML file loads css/js with `?v=<tag>`. Bump the tag in all HTML files after changing css/js.
 - Media lives in `media/<section>/`. Images are webp (~1000–1400 px). Clips come as `.mp4`, `.webm` and a `.webp` poster with the same name.
 
+### Performance rules (the front page used to lag on laptops)
+
+- **Room picture and cutouts:**
+  - These are webp files. Night versions are in `anim/`, day versions in `anim/day/`.
+  - In `index.html` the room picture and cutouts have `data-src`. An inline script after the room loads either the day set or the night set, never both.
+  - The head script preloads the matching room picture.
+- **Animation canvases** (lava, record, steam, hand):
+  - Each canvas is sized to how big it shows on screen, not to the picture's own size.
+  - All loops skip their work while the room is scrolled away (`window.__roomOn`).
+- **Plant leaves:**
+  - Leaf images are files in `anim/plants/`, not embedded in `plants.js`.
+  - They are fetched once the page is idle.
+- **Full-window canvases** (e.g. the shooting stars on Digital art) only clear while something is drawn on them.
+- **Half-size room pictures:**
+  - Most screens show the room small, so the cutouts and plant leaves come in half-size versions: `anim/half/`, `anim/day/half/`, `anim/plants/half/` and `anim/day/plants/half/`.
+  - The inline script in `index.html` picks half or full size (`window.__roomHalf`, `window.roomSrc`).
+  - A new cutout needs all four versions: night, day, and a half-size copy of each.
+- **No `mix-blend-mode` on anything that moves or sits over moving things.** Blending makes the browser re-mix the whole area every frame.
+  - Paper grain is a ready-made see-through tile: `--grain-dark`, or `--grain-28`/`--grain-45` baked into the binder backgrounds.
+  - Don't use SVG noise filters or blend modes for grain.
+- **Paper texture:** the drawing paper's texture loads only when a marker is picked up (`.paper-ready`).
+
 ### Notable features
 
 - **Day/night:**
@@ -69,7 +91,9 @@ The root of the old folder is `C:\dev\FreyjaPortfolio\`. Its `v2\` subfolder was
 | Folder | What's in it | Used for |
 |---|---|---|
 | `v2\Art\<painting>\` | Phone photos of each painting, from first layer to finished, plus a few clips. Folders: Abstract_1, Abstract_2, B dåb (Barnedåb), For baby B, Lille blob, Mama wolf, Metanoia, Nalle, The Orangutan, The Pink Man, The Tiger, The Woman in the Clouds. Loose: Lille blob pencil sketches (2023-10-28) | `media/art/` |
-| `v2\Digital art\` | `One liners\` (Procreate screen recordings, .mov), `Plakater\` (poster PDFs: Dream Team, Full of Beans, Pixel Bean, Mosaic Blast, Uge6 "Det er dit ansvar!"), `Greyscale\` (911 MB video, not used yet) | `media/digital/` |
+| `v2\Digital art\` | `One liners\` (Procreate screen recordings, .mov), `Plakater\` (poster PDFs: Dream Team, Full of Beans, Pixel Bean, Mosaic Blast, Uge6 "Det er dit ansvar!"), `Greyscale\` (911 MB video, not used yet), the DN wedding monogram (pencil sketches + `Uden_sort.svg`) | `media/digital/` |
+| `v2\Notebook\` | Pencil drawings (sleeping woman, sleeping child, two faces), the 2020 snack-vending-machine redesign sketches, a hot-air-balloon concept sketch, a SolidWorks shaker drawing | `media/notebook/` (Notebook page) |
+| `v2\Photography\Travel\` | Travel photos, 6000 px originals (Indonesia, Cambodia, the Philippines and more) | `media/photo/travel-*.webp` + `-sm` thumbnails (Photo & video page) |
 | `v2\Clothing\` | Painted jackets ("Cute but dangerous" 2022 incl. videos, "Pink sky" 2023), BreadByKaerup T-shirt Instagram photos, doodle T-shirt (napkins, paper plates, finished shirt 2023), hen-party T-shirts | `media/clothing/` |
 | `v2\Extras\` | Mixed making: paper flowers (+2 videos), ceramics, papier-mâché/crochet mobile, collage, watercolours, gel nails, lettering (wedding sign, 25-year heart, R&K card), costumes (fairy wings, phone, gingerbread house), son drawing (videos, no face), selfies | `media/about/`, `media/clothing/` |
 | `v2\Portfolio\` | AI explorations of the room (line art, character sheet, colour versions) | `media/behind/explore-*` |

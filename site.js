@@ -125,7 +125,7 @@
     const navActive = { 'project.html': 'projects.html', 'games.html': 'projects.html', 'job.html': 'experience.html', 'cv.html': 'experience.html',
                         'paintings.html': 'art.html', 'digital.html': 'art.html', 'photo.html': 'art.html', 'sketchbook.html': 'art.html', 'clothing.html': 'projects.html' }[cur] || cur;
     const h = document.createElement('header'); h.className = 'site-header';
-    h.innerHTML = `<div class="wrap"><a class="logo logo-lava" href="index.html" data-room aria-label="${esc(P.short)} — back to the room">${lavaLogo()}</a>
+    h.innerHTML = `<div class="wrap"><a class="logo logo-lava" href="index.html" data-room aria-label="${esc(P.short)}, back to the room">${lavaLogo()}</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="main-nav" aria-label="Main">${S.nav.map(n => `<a href="${n.href}"${n.href === navActive ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}
       ${page === 'home' ? '<a class="nav-btn list" href="#index">View as list</a>' : ''}</nav></div>`;
@@ -183,7 +183,7 @@
     const pg = document.body.dataset.page;
     const to = a && a.getAttribute('href'); if (to && same(to.replace(/^\.\//, ''), here())) return;
     if (pg === 'project' && to && /^project\.html/.test(to)) return;     // project → project (previous/next) keeps the original way back
-    const label = pg === 'home' ? 'the room' : document.title.split(' — ')[0];
+    const label = pg === 'home' ? 'the room' : document.title.split(' | ')[0];
     const t = readTrail(); t.push({ href: here(), y: scrollY, label }); saveTrail(t);
   }
   function cameFrom() { const t = readTrail(); const c = t[t.length - 1]; return c && !same(c.href, here()) ? c : null; }
@@ -307,7 +307,9 @@
   const cardClip = p => `<video class="card-clip" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"><source src="${p.cardVideo.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${p.cardVideo}" type="video/mp4"></video>`;
   if ('IntersectionObserver' in window && !reduce) {
     const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const pr = v.play(); pr && pr.catch(() => {}); } else v.pause(); }), { threshold: .2 });
-    new MutationObserver(() => document.querySelectorAll('video.card-clip:not([data-watched])').forEach(v => { v.dataset.watched = 1; v.muted = true; vio.observe(v); }))
+    // look for new clips at most once per frame (the page changes a lot of small things, e.g. the cursor label)
+    let mq = 0; const watch = () => { mq = 0; document.querySelectorAll('video.card-clip:not([data-watched])').forEach(v => { v.dataset.watched = 1; v.muted = true; vio.observe(v); }); };
+    new MutationObserver(() => { if (!mq) mq = requestAnimationFrame(watch); })
       .observe(document.documentElement, { childList: true, subtree: true });
   }
   function projectCard(p, extra = '') {
@@ -390,6 +392,5 @@
     if (t.closest('.logo') && matchMedia('(hover: none)').matches) gemFound('logo'); }, true);
   document.addEventListener('mouseover', e => { const t = e.target; if (!t.closest) return;
     if (t.closest('.logo-lava, .site-header .logo')) gemFound('logo');
-    if (page === 'contact' && t.closest('#cform button[type=submit]')) gemFound('phone'); });
-  if (page === 'contact') document.addEventListener('submit', () => gemFound('phone'), true);
+    if (page === 'contact' && t.closest('#composer button[type=submit]')) gemFound('phone'); });
 })();

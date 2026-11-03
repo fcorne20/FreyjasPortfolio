@@ -32,7 +32,10 @@
   --pencil-v: url('img/pencil-v.svg');
   --pencil-h: url('img/pencil-h.svg');
   --pencil-circle: url('img/pencil-circle.svg');
-  --grain: url('img/grain.svg');
+  --grain: url('img/grain.webp');            /* paper grain for overlay-blended layers (footer, quotes) */
+  --grain-dark: url('img/grain-dark.webp');
+  /* the binder's grain baked into its own backgrounds (no extra see-through layers to repaint when the dividers move) */
+  --grain-28: url('img/grain-dark-28.webp'); --grain-45: url('img/grain-dark-45.webp');  /* the same grain as a dark see-through tile: looks like 'multiply' but needs no blending, so it is cheap to move and scroll */
 }
 @view-transition { navigation: auto; }
 * { box-sizing: border-box; }
@@ -193,29 +196,29 @@ button.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); 
 /* ---------- binder (projects overview): red board, metal rings, coloured paper dividers with tabs ---------- */
 .binder { --tab-h: 46px; --peek: 5px; --spine: clamp(44px, 5vw, 64px); position: relative; margin-top: 70px;
           padding: 16px clamp(14px, 2vw, 22px) clamp(18px, 2.4vw, 26px) calc(var(--spine) + 10px); border-radius: 10px 18px 18px 10px;
-          background: linear-gradient(90deg, #8f2a1f 0, #b43526 calc(var(--spine) - 6px), #7e2419 calc(var(--spine) - 3px), #c23a2b var(--spine), #b9372a 100%);
+          background: var(--grain-45) 0 0 / 220px, linear-gradient(90deg, #8f2a1f 0, #b43526 calc(var(--spine) - 6px), #7e2419 calc(var(--spine) - 3px), #c23a2b var(--spine), #b9372a 100%);
           box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 -3px 0 rgba(0, 0, 0, .12) inset, 0 24px 50px -24px rgba(23, 45, 75, .55), 0 3px 8px rgba(23, 45, 75, .15); }
-.binder::after { opacity: .45 !important; mix-blend-mode: multiply; }
+.binder::after { display: none; }   /* its grain is part of the background above */
 .stack { position: relative; min-height: 420px; }
 .divider { position: absolute; inset: 0; transform: translateY(calc(var(--depth, 0) * var(--peek) * -1 - var(--lift, 0px))); transition: transform .16s ease-out;
-           background: var(--c); border-radius: 4px 10px 10px 4px; box-shadow: 0 1px 2px rgba(60, 40, 20, .22), 0 0 0 .5px rgba(60, 40, 20, .12); }
-.divider::after, .tab::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;   /* paper texture */
-           background: var(--grain), var(--grain); background-size: 180px, 470px; background-position: 0 0, 37px 91px; mix-blend-mode: multiply; opacity: .28; }
+           background: var(--grain-28) 0 0 / 180px, var(--grain-28) 37px 91px / 470px, var(--c);   /* paper texture: two sizes of grain, so it never looks tiled */
+           border-radius: 4px 10px 10px 4px; box-shadow: 0 1px 2px rgba(60, 40, 20, .22), 0 0 0 .5px rgba(60, 40, 20, .12); }
 .tab { position: absolute; bottom: calc(100% - 2px); left: calc(var(--tab-x) * (100% - 24px) / 5 + 12px); width: calc((100% - 24px) / 5 - 10px); height: var(--tab-h);
-       border: 0; margin: 0; padding: 4px 10px 0; background: var(--c); color: var(--t); cursor: pointer; border-radius: 12px 12px 0 0;
+       border: 0; margin: 0; padding: 4px 10px 0; background: var(--grain-28) 0 0 / 180px, var(--grain-28) 37px 91px / 470px, var(--c); color: var(--t); cursor: pointer; border-radius: 12px 12px 0 0;
        font: 700 13px/1.15 var(--font-body); letter-spacing: .02em; display: grid; place-items: center; text-align: center;
        box-shadow: 0 -1px 2px rgba(60, 40, 20, .16); transition: transform .12s ease-out; }
 /* plain rounded tab (no flared shoulders: they let the sheets behind show through) */
 .divider:not(.front):hover, .divider:not(.front):focus-within { --lift: 5px; }   /* the whole divider lifts, so the tab never comes loose from its sheet */
 .tab .s { display: none; }
-.tab { z-index: 2; } .divider::after { z-index: 1; }
+.tab { z-index: 2; }
 .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .divider.front .tab { box-shadow: none; }
 .sheet-content { position: relative; z-index: 20; padding: clamp(22px, 3vw, 36px) clamp(18px, 3vw, 36px) clamp(26px, 3vw, 40px) clamp(30px, 3.5vw, 48px); }
 .sheet-content .card { box-shadow: 0 1px 2px rgba(60, 40, 20, .18), 0 12px 24px -16px rgba(60, 40, 20, .45); }
 .sheet-content .card:hover { box-shadow: 0 2px 4px rgba(60, 40, 20, .18), 0 20px 34px -18px rgba(60, 40, 20, .55); }
 /* punched holes in the paper with the rings through them */
-.divider.front { background-image: radial-gradient(circle at 15px 50%, #6e241a 0 6px, rgba(0, 0, 0, .25) 6.5px, transparent 7.5px); background-size: 30px 140px; background-repeat: repeat-y; background-position: 0 40px; }
+.divider.front { background-image: var(--grain-28), var(--grain-28), radial-gradient(circle at 15px 50%, #6e241a 0 6px, rgba(0, 0, 0, .25) 6.5px, transparent 7.5px);
+                 background-size: 180px, 470px, 30px 140px; background-repeat: repeat, repeat, repeat-y; background-position: 0 0, 37px 91px, 0 40px; }
 .binder > .rings { position: absolute; z-index: 30; left: calc(var(--spine) - 23px); top: 16px; bottom: 26px; width: 56px; pointer-events: none;
          background: url('img/ring.svg?v=2') 0 40px / 56px 140px repeat-y; }
 .rings::before { content: ''; position: absolute; left: -7px; top: 0; bottom: 0; width: 12px; border-radius: 6px;   /* ring mechanism plate on the spine */
@@ -284,7 +287,32 @@ body.dark .stars { position: fixed; inset: 0; z-index: -1; background-image: rad
 .nb-title { font: 700 clamp(30px, 4.5vw, 56px)/1 var(--font-hand); color: var(--ink); margin: 30% 0 0; text-align: center; }
 .nb-note { font: 500 clamp(17px, 2.1vw, 26px)/1.3 var(--font-hand); color: #3b4a64; margin: 0 0 6%; }
 .nb-poem { font: 500 clamp(18px, 2.3vw, 28px)/1.45 var(--font-hand); white-space: pre-line; margin: 10% 6%; color: #2b2b2b; }
-.nb-drawing { width: 82%; margin: 2% auto 6%; transform: rotate(-1.5deg); }
+.nb-drawing { width: 82%; margin: 2% auto 6%; transform: rotate(-1.5deg); position: relative; }
+.nb-drawing img { display: block; width: 100%; height: auto; max-height: 60cqh; object-fit: contain; box-shadow: 0 4px 12px rgba(0, 0, 0, .14); background: #fff; }
+.nb-drawing::before { content: ''; position: absolute; z-index: 1; top: -9px; left: 34%; width: 32%; height: 18px; background: rgba(242, 196, 107, .75); transform: rotate(-2deg); }   /* a strip of tape */
+.photo-h { margin: 0 0 18px; }
+/* ---------- notebook as a scrapbook: taped drawings, polaroids, notes and stickers, placed by data.js ---------- */
+.page.collage .sb { position: absolute; margin: 0; transform: rotate(var(--r, 0deg)); }
+.sb-photo img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 .6cqw 1.8cqw rgba(60, 40, 20, .22); }
+.sb-photo::before, .sb-pol::before { content: ''; position: absolute; z-index: 1; top: -1.6cqw; left: 32%; width: 36%; height: 3.4cqw;
+                                      background: rgba(242, 196, 107, .78); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }   /* washi tape */
+.sb-photo:nth-child(even)::before { background: rgba(160, 196, 220, .7); left: auto; right: -3cqw; top: 1cqw; width: 22%; transform: rotate(38deg); }
+.sb-pol { background: #fffdf8; padding: 4% 4% 0; box-shadow: 0 .8cqw 2.2cqw rgba(60, 40, 20, .25); }
+.sb-pol img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.page.collage figcaption { font: 500 clamp(11px, 3.4cqw, 19px)/1.2 var(--font-note); color: #4a4036; text-align: center; padding: 1.2cqw 0 1.4cqw; }
+.page.collage .nb-link { display: block; margin: .6cqw 0 0; font-size: clamp(11px, 3.2cqw, 18px); }
+.sb-note { font: 500 clamp(13px, 4.6cqw, 26px)/1.25 var(--font-note); color: #2f3e5c; }
+.sb-title { font: 700 clamp(22px, 10cqw, 58px)/1 var(--font-note); color: var(--ink); text-align: center; }
+.sb-star svg { display: block; width: 100%; height: auto; fill: #f2c46b; stroke: #c98a2a; stroke-width: .8; }
+.sb-arrow svg { display: block; width: 100%; height: auto; }
+.page.collage .coffee-ring, .page.collage .doodle { z-index: 40; pointer-events: none; }
+.nb-link { display: inline-block; margin-left: .3em; color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption .nb-link { display: block; margin: 2px 0 0; }
+.book .page, .book-grid .page { container-type: size; }   /* so a drawing can be sized against its page (cqh) */
+.book .page .nb-title, .book-grid .page .nb-title { font-size: clamp(22px, 10cqw, 56px); }
+.book .page .nb-note, .book-grid .page .nb-note { font-size: clamp(13px, 5cqw, 26px); }
+.book .page figcaption, .book-grid .page figcaption { font-size: clamp(12px, 3.6cqw, 20px); }
 .nb-drawing figcaption, .polaroid figcaption { font: 500 clamp(14px, 1.7vw, 20px) var(--font-hand); text-align: center; color: #555; }
 .polaroid { background: #fff; padding: 4% 4% 0; width: 46%; box-shadow: 0 6px 14px rgba(0, 0, 0, .18); display: inline-block; margin: 2% 1%; position: relative; }
 .polaroid:nth-child(odd) { transform: rotate(-4deg); } .polaroid:nth-child(even) { transform: rotate(3deg); }
@@ -356,6 +384,75 @@ body.arcade .site-header { background: color-mix(in srgb, #0a1226 85%, transpare
                               background: var(--white); color: var(--ink); }
 .form textarea { min-height: 110px; resize: vertical; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(224, 122, 58, .3); }
+
+/* ---------- contact: the red phone and the business card from the room ---------- */
+.contact-desk { display: grid; grid-template-columns: auto minmax(0, 440px); gap: clamp(40px, 7vw, 110px); align-items: center; justify-content: center; margin-top: 8px; }
+.phone-obj { width: 370px; }
+.phone-body { position: relative; background: #d8452f; border: 3px solid #1c1410; border-radius: 42px; padding: 11px; transform: rotate(-2.2deg);
+              box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .14), 0 34px 50px -26px rgba(40, 20, 10, .55); }
+.phone-body::before, .phone-body::after { content: ''; position: absolute; width: 5px; border: 2.5px solid #1c1410; background: #b9381f; border-radius: 4px; }   /* side buttons */
+.phone-body::before { left: -8px; top: 120px; height: 54px; border-right: 0; border-radius: 4px 0 0 4px; }
+.phone-body::after { right: -8px; top: 150px; height: 70px; border-left: 0; border-radius: 0 4px 4px 0; }
+.phone-screen { height: 640px; border-radius: 31px; background: var(--paper); box-shadow: 0 0 0 3px #1c1410; overflow: hidden; display: flex; flex-direction: column; }
+.phone-status { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px 6px; font: 700 13px/1 var(--font-body); color: var(--ink); background: var(--white); }
+.ps-cam { width: 74px; height: 21px; border-radius: 12px; background: #1c1410; }
+.ps-sys { display: flex; gap: 5px; align-items: center; } .ps-sys svg { height: 11px; width: auto; fill: currentColor; }
+.ps-time { min-width: 38px; }
+.contact-desk .phone-top { padding: 8px 16px 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(23, 45, 75, .1); background: var(--white); }
+.contact-desk .phone-top b { display: block; font-size: 16px; } .contact-desk .phone-top small { color: var(--ink-soft); font-size: 12.5px; }
+.me-wrap { position: relative; flex: none; }
+.contact-desk .avatar.me-face { width: 46px; height: 46px; }
+.me-wrap .online { position: absolute; right: 0; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: #3fae6a; border: 2px solid var(--white); }
+.contact-desk .chat { flex: 1; overflow-y: auto; padding: 16px 14px 10px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
+.contact-desk .bubble { font-size: 15px; padding: 10px 14px; max-width: 82%; }
+.contact-desk .bubble.them { align-self: flex-start; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 14px 12px; justify-content: flex-end; }
+.quick[hidden] { display: none; }
+.quick button { font: 600 14px/1 var(--font-body); color: var(--ink); background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+                animation: pop .35s cubic-bezier(.3, 1.6, .5, 1) both; transition: background .15s, color .15s; }
+.quick button:nth-child(2) { animation-delay: .06s; } .quick button:nth-child(3) { animation-delay: .12s; }
+.quick button:hover, .quick button:focus-visible { background: var(--ink); color: var(--paper); }
+.composer { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px 8px; border-top: 1px solid rgba(23, 45, 75, .1); background: var(--white); }
+.composer textarea { flex: 1; resize: none; font: 400 16px/1.35 var(--font-body); color: var(--ink); background: var(--paper); border: 1.5px solid rgba(23, 45, 75, .18);
+                     border-radius: 20px; padding: 10px 14px; max-height: 120px; }
+.composer textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(224, 122, 58, .3); }
+.composer button { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--red); display: grid; place-items: center; cursor: pointer; transition: transform .15s; }
+.composer button svg { width: 20px; height: 20px; fill: none; stroke: #fffaf0; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.composer button:hover { transform: scale(1.06); }
+.composer.wait textarea, .composer.wait button { opacity: .55; }
+.home-bar { width: 118px; height: 5px; border-radius: 3px; background: #1c1410; margin: 2px auto 8px; opacity: .85; }
+.phone-screen > .home-bar { flex: none; } .phone-screen { background: var(--paper); }
+.phone-screen .home-bar { background-clip: padding-box; }
+
+.card-obj { min-width: 0; }
+.bizcard { position: relative; background: #fbf4e4; border: 2px solid #5b4632; border-radius: 8px; padding: clamp(24px, 3vw, 34px); transform: rotate(1.6deg);
+           box-shadow: 0 6px 0 -2px #fbf4e4, 0 6px 0 0 #5b4632, 0 12px 0 -2px #f6ecd7, 0 12px 0 0 #5b4632, 0 34px 44px -22px rgba(40, 20, 10, .45); }   /* a little stack of cards, like on the desk */
+.bc-name { padding-bottom: 18px; margin-bottom: 10px; border-bottom: 1.5px dashed rgba(91, 70, 50, .45); }
+.bc-name b { display: block; font: 700 clamp(34px, 4vw, 46px)/1 var(--font-display); letter-spacing: -.02em; color: #1c1410; }
+.bc-name span { display: block; margin-top: 8px; font: 700 12px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+.bc-rows { list-style: none; margin: 0; padding: 0; }
+.bc-rows li { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; font-size: 16px; color: var(--ink); }
+.bc-rows svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bc-rows a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(23, 45, 75, .25); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.bc-rows a:hover { text-decoration-color: var(--red); color: var(--red); }
+.bc-copy { font: 700 11px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1.5px solid rgba(23, 45, 75, .3);
+           border-radius: 999px; padding: 7px 10px; cursor: pointer; }
+.bc-copy:hover { border-color: var(--ink); } .bc-copy.ok { background: var(--green); border-color: var(--green); color: #fffaf0; }
+.contact-coda { text-align: center; margin: clamp(56px, 8vw, 90px) auto 0; font: italic 400 17px/1.5 var(--font-body); color: var(--ink-soft); }
+.contact-coda a { font-style: normal; font-weight: 700; color: var(--ink); margin-left: 6px; white-space: nowrap; }
+@media (max-width: 860px) {
+  .contact-desk { grid-template-columns: 1fr; justify-items: center; }
+  .card-obj { width: min(100%, 440px); }
+}
+@media (max-width: 700px) {   /* phones: you are already holding a phone, so no phone drawing: the chat is the page */
+  .phone-obj { width: 100%; }
+  .phone-body { transform: none; background: none; border: 0; padding: 0; box-shadow: none; }
+  .phone-body::before, .phone-body::after, .phone-status, .home-bar { display: none; }
+  .phone-screen { height: min(72svh, 600px); min-height: 440px; border-radius: 18px; box-shadow: 0 0 0 1.5px rgba(23, 45, 75, .14), 0 18px 34px -24px rgba(23, 45, 75, .35); }
+  .bizcard { transform: none; }
+  .contact-desk { gap: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .quick button { animation: none; } }
 
 /* ---------- CV ---------- */
 .cv { background: var(--white); border-radius: 6px; box-shadow: var(--shadow); padding: clamp(28px, 6vw, 72px); border: 1.5px solid rgba(23, 45, 75, .12); }
@@ -432,8 +529,8 @@ body.arcade .site-header { background: color-mix(in srgb, #0a1226 85%, transpare
 /* ---------- grain: the same fine paper grain as the room picture ---------- */
 .grain, .site-footer, .cv, .binder, .wall, .note-card, .plain-about { position: relative; }
 .site-footer::after, .book .page::after, .cv::after, .binder::after, .wall::after, .grain::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: var(--grain); background-size: 220px;
-  mix-blend-mode: multiply; opacity: .22; z-index: 0; }
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: var(--grain-dark); background-size: 220px;
+  opacity: .22; z-index: 0; }
 /* the same fine paper grain as the room, over the clouds and the footer alike (masked to the cloud shape so the sky above stays clean) */
 .site-footer::after { inset: -130px 0 0 0; border-radius: 0; background: var(--grain); background-size: 130px; mix-blend-mode: overlay; opacity: .45;
   -webkit-mask: url('img/clouds.svg') left top / 900px 130px repeat-x, linear-gradient(#000, #000) left 130px / 100% calc(100% - 130px) no-repeat;
@@ -789,7 +886,7 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; }
                transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), left .45s cubic-bezier(.3, 1, .5, 1), top .45s cubic-bezier(.3, 1, .5, 1); }
 .card:focus-visible .card-circle { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1); }   /* keyboard: the circle sits in the middle of the picture */
 /* mouse: the pointer itself becomes the circle */
-.case-cursor { position: fixed; left: 0; top: 0; z-index: 119; pointer-events: none; transform: translate(-50%, -50%);   /* the label is the cursor, like the room's */
+.case-cursor { position: fixed; left: 0; top: 0; z-index: 119; pointer-events: none; transform: translate(-50%, -50%); will-change: translate;   /* the label is the cursor, like the room's; own layer, so following the mouse never repaints the page */
                display: flex; align-items: center; gap: 8px; white-space: nowrap; background: #fff; color: #172d4b; padding: 7px 10px; border-radius: 4px;
                font: 700 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 2px 10px rgba(23, 45, 75, .14);
                opacity: 0; clip-path: inset(calc(50% - 6px) calc(50% - 6px) round 3px);
@@ -870,7 +967,7 @@ video.card-clip { display: block; width: 100%; height: 100%; object-fit: cover; 
 html.dot-cursor, html.dot-cursor * { cursor: none !important; }
 html.dot-cursor :is(input, textarea, [contenteditable]) { cursor: text !important; }
 html.dot-cursor :is(.tt-board, .tt-board *) { cursor: default !important; }   /* the game board keeps a normal pointer */
-.cur-dot { position: fixed; left: 0; top: 0; z-index: 120; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 3px; pointer-events: none;   /* a small rounded square */
+.cur-dot { position: fixed; left: 0; top: 0; z-index: 120; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 3px; pointer-events: none; will-change: translate;   /* a small rounded square */
        background: var(--ink); scale: 1; transition: scale .25s cubic-bezier(.3, 1.4, .5, 1), background-color .2s ease, opacity .2s ease; }
 .cur-dot.link { scale: 2.6; background: var(--red); opacity: .4; }   /* see-through, so the link text stays readable */
 .cur-dot.link.room { background: var(--orange); }
@@ -921,6 +1018,7 @@ html.dot-cursor :is(.tt-board, .tt-board *) { cursor: default !important; }   /*
 .cs-result > .slot.small { max-width: 680px; }
 /* pictures that must be seen whole (logos, posters) */
 .slot.whole .slot-img img, .cs-board .slot.whole .slot-img img { object-fit: contain !important; background: #fff; padding: 6%; box-sizing: border-box; }
+.slot.whole.dark .slot-img img { background: #2c2a29; padding: 0; }   /* a tall photo shown whole in a wide frame: dark around it, like the panel */
 /* the full-width layout keeps its wide pictures and its single 760px text column */
 .layout-bleed .cs-sec > .slot:not(.small), .layout-bleed .cs-sec > .cs-board, .layout-bleed .cs-sec > .cs-compare { width: 100cqi; }
 .layout-bleed .cs-body, .layout-bleed .cs-sec > .cs-after { max-width: 760px; margin-left: 0; margin-right: 0; }
@@ -1028,9 +1126,17 @@ body.gallery .site-header { background: color-mix(in srgb, #f5f2ed 90%, transpar
 .art-grid .piece img, .art-grid .piece video { width: 100%; height: 100%; object-fit: cover; }
 .art-grid .piece.is-big .piece-cap b { font-size: 26px; }
 .art-grid .piece[hidden] { display: none; }
+/* plain breathing tiles between the paintings (data.js: art.wall rows without a painting) */
+.art-grid .wall-rest { grid-column: var(--c, auto) / span var(--w); grid-row: var(--r, auto) / span var(--h); border-radius: 4px; background: #ebe4d8;
+                       display: flex; align-items: flex-end; padding: 22px; }
+.art-grid .wall-rest.is-clay { background: #e9d6c6; }
+.art-grid .wall-rest.is-note { background: transparent; border: 1px solid rgba(23, 45, 75, .16); }
+.art-grid .wall-rest p { margin: 0; font: 400 clamp(18px, 1.8vw, 26px)/1.2 var(--font-display); color: var(--ink); max-width: 9ch; }
+.art-grid .wall-rest[hidden] { display: none; }
 @media (max-width: 700px) {   /* phones: two columns, the same sizes, filled in reading order */
   .art-grid { --gap: 8px; grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; grid-auto-rows: calc((100cqw - var(--gap)) / 4 - var(--gap) / 2); }
-  .art-grid .piece { grid-column: auto / span min(var(--w), 2); grid-row: auto / span var(--h); }   /* placed exactly by the page script; this is the fallback */
+  .art-grid .piece { grid-column: auto / span min(var(--w), 2); grid-row: auto / span var(--h); }
+  .art-grid .wall-rest:not(.is-note) { display: none; } .art-grid .wall-rest { padding: 14px; } .art-grid .wall-rest p { font-size: 17px; }   /* placed exactly by the page script; this is the fallback */
 }
 
 /* ---------- digital: a calm grid of one-line drawings with plain tiles as breathing room ---------- */
@@ -1045,8 +1151,8 @@ body.gallery .site-header { background: color-mix(in srgb, #f5f2ed 90%, transpar
 .line-rest.is-note { background: transparent; border: 1px solid rgba(243, 234, 214, .14); }
 .line-rest p { margin: 0; font: 400 clamp(18px, 1.8vw, 26px)/1.2 var(--font-display); color: #f3ead6; max-width: 9ch; }
 @media (max-width: 700px) {
-  .line-grid { --gap: 8px; grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; grid-auto-rows: calc((100cqw - var(--gap)) / 6 - var(--gap) * 3 / 4); }
-  .line-grid > * { grid-column: auto / span var(--w); grid-row: auto / span var(--h); }
+  .line-grid { --gap: 8px; grid-template-columns: repeat(2, 1fr); grid-auto-rows: calc((100cqw - var(--gap)) / 6 - var(--gap) * 3 / 4); }
+  .line-grid > * { grid-column: auto / span var(--w); grid-row: auto / span var(--h); order: var(--o, 999); }   /* the order from gridMobile in data.js */
   .line-rest { padding: 14px; } .line-rest p { font-size: 17px; }
 }
 

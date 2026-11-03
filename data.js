@@ -15,7 +15,7 @@ window.SITE = {
     instagram: 'https://www.instagram.com/',                       // TODO real profile
     cvPdf: '',                                                     // e.g. 'media/Freyja-Kira-CV.pdf'
     location: 'Aalborg, Denmark',
-    intro: 'I design playful, human things — interfaces, images and objects — and I make art whenever my hands are free.'
+    intro: 'I design playful, human things: interfaces, images and objects. And I make art whenever my hands are free.'
   },
 
   nav: [
@@ -37,7 +37,7 @@ window.SITE = {
      A section: { title, text: [paragraphs; lines starting with '- ' become a list], note: { label, text }, visual: 'what image goes here' }.
      visual / heroVisual describe the image to add; give an item  img: 'media/file.jpg'  (or video: 'media/file.mp4') when it exists. */
   projects: [
-    { id: 'bewrite', title: 'Bewrite', tagline: 'AI that helps you write — without writing for you', year: 2025, kind: 'study', img: 'media/bewrite/mockup.webp',
+    { id: 'bewrite', title: 'Bewrite', tagline: 'AI that helps you write, without writing for you', year: 2025, kind: 'study', img: 'media/bewrite/mockup.webp',
       inShort: [['Challenge', 'Make AI help people write better without rewriting their messages for them.'], ['My role', 'Figma prototype, AI chatbot prompts, test and interview design, and user evaluation.'], ['Outcome', 'A working app that scored 90.5 on the System Usability Scale (grade A).']],
       tags: ['interaction', 'research'], featured: true, order: 1, type: 'AI interaction · UX/UI',
       summary: 'An AI writing assistant that points out grammar, tone and context problems but leaves the rewriting to you.',
@@ -47,7 +47,7 @@ window.SITE = {
       heroVisual: {"src": "media/bewrite/hero.webp", "cap": "Bewrite's onboarding screens", "w": 2000, "h": 1500},
       case: { heading: 'When does AI assistance stop being helpful?', text: [
         'AI writing tools can make communication faster, but automatically rewriting a message also removes the moment where the user has to understand why something could be improved.',
-        'We explored whether AI could instead act as a cognitive support tool: identifying problems with grammar, tone and context while leaving the user responsible for deciding what — and how — to change.',
+        'We explored whether AI could instead act as a cognitive support tool: identifying problems with grammar, tone and context while leaving the user responsible for deciding what to change, and how.',
         'The challenge became designing AI that supports better writing without replacing the writing process itself.'] },
       sections: [
         { title: 'Understanding communication problems', text: [
@@ -61,7 +61,7 @@ window.SITE = {
         { title: 'From many ideas to one interface', text: [
           'We moved from participatory ideas into Crazy 8 sketches, early wireframes and iterative Figma prototypes, using rapid exploration to compare different interaction patterns before refining the final interface.',
           'I took the lead on the Figma prototype, translating the research into a colour-coded feedback system:',
-          '- Red — grammar', '- Yellow — tone', '- Blue — context',
+          '- Red: grammar', '- Yellow: tone', '- Blue: context',
           'A fourth feature, requested in the Make-exercises, lets users tap a message they have received to get help interpreting it. Rather than interrupting the conversation with constant corrections, feedback can be explored when the user needs it.'],
           compare: [{"src": "media/bewrite/crazy8.webp", "cap": "Crazy 8 sketches", "w": 1600, "h": 752}, {"src": "media/bewrite/wireframes.webp", "cap": "Early wireframe concepts", "w": 1572, "h": 856}],
           visual: {"src": "media/bewrite/feedback-screens.webp", "cap": "The final feedback system: grammar in red, tone in yellow, context in blue, and interpretation of received messages", "w": 2000, "h": 1333, "cut": true} },
@@ -88,14 +88,14 @@ window.SITE = {
     { id: 'eggventures', title: 'Eggventures', tagline: 'Designing cooperation into play', year: 2022, kind: 'study', img: 'media/eggventures/card.webp', cardVideo: 'media/eggventures/card.mp4',
       inShort: [['Challenge', 'Turn “connecting people” into a game where players have to cooperate.'], ['My role', 'Visual identity, character animation and level design, across the full design and research process.'], ['Outcome', 'Published at ACM CHI PLAY \'22 and given the Out-of-Competition Jury Award.']],
       tags: ['games', 'interaction', 'research'], featured: true, order: 2, type: 'Game design · HCI research',
-      summary: 'A two-player platformer where an elastic rubber band ties the players together — published at CHI PLAY \'22 and given the Out-of-Competition Jury Award.',
+      summary: 'A two-player platformer where an elastic rubber band ties the players together. Published at CHI PLAY \'22 and given the Out-of-Competition Jury Award.',
       meta: [['Role', 'Interaction & Game Designer'], ['Year', '2022'], ['Type', 'Game Design · Interaction Design · HCI Research'],
              ['Tools', 'Unity · C# · Adobe Illustrator · 2D Animation · Level Design · User Testing · Statistical Analysis'], ['Team', '6 Interaction Design students · supervisor Henning Pohl'],
              ['Recognition', 'ACM CHI PLAY \'22 · Published & presented · Out-of-Competition Jury Award']],
       contribution: 'I worked across the full design, development and research process, with particular responsibility for the game\'s visual identity, character animation and level design. The project later developed into a published paper presented at CHI PLAY 2022 in Bremen.',
       heroVisual: { video: 'media/eggventures/gameplay.mp4', poster: 'media/eggventures/gameplay.webp', cap: 'Two players, one rubber band: gameplay from the final game', w: 2100, h: 900 },
       case: { heading: 'Can a game mechanic make people cooperate?', text: [
-        'Our starting theme was broad: Connecting People. Through ideation around different forms of connection, we became interested in something games already do well — bringing people together around a shared challenge.',
+        'Our starting theme was broad: Connecting People. Through ideation around different forms of connection, we became interested in something games already do well: bringing people together around a shared challenge.',
         'We decided to explore that idea by building a local two-player platform game in which progression depended on cooperation rather than simply placing two players in the same world.'] },
       sections: [
         { title: 'Turning “connection” into a game', text: [
@@ -125,7 +125,7 @@ window.SITE = {
         board: [{"src": "media/eggventures/paper.webp", "cap": "The published paper", "w": 935, "h": 1210, "natural": true}, {"src": "media/eggventures/poster.webp", "cap": "Our conference poster", "w": 1100, "h": 1556, "natural": true}, {"src": "media/eggventures/bremen.webp", "cap": "The team at the poster in Bremen", "w": 1600, "h": 1200, "fill": true}, {"src": "media/eggventures/award.webp", "cap": "The Out-of-Competition Jury Award", "w": 900, "h": 1327, "natural": true}],
         links: [['Read the paper (ACM)', 'https://doi.org/10.1145/3505270.3558326']] },
       takeaway: ['Eggventures taught me that interaction design can shape behaviour in ways that aren\'t always about making an experience easier.',
-                 'The rubber band deliberately makes movement more difficult — but that difficulty creates a reason for players to communicate. It showed me how constraints can become part of the experience rather than simply obstacles to remove.'] },
+                 'The rubber band deliberately makes movement more difficult, but that difficulty creates a reason for players to communicate. It showed me how constraints can become part of the experience rather than simply obstacles to remove.'] },
     { id: 'trekanten', title: 'Designing with Users at Trekanten', tagline: 'Designing with users, not just for them', year: 2021, kind: 'study', img: 'media/trekanten/hero.webp',
       inShort: [['Challenge', 'Help new visitors feel welcome at a cultural centre in Aalborg Øst.'], ['My role', 'Planned and facilitated the interviews and participatory workshops, and created the visual design of the final concept.'], ['Outcome', 'An interactive screen concept that leads visitors to people and places, not away from them.']],
       tags: ['interaction', 'research'], featured: true, order: 4, type: 'Participatory design · UX research',
@@ -135,9 +135,9 @@ window.SITE = {
       contribution: 'A highly collaborative project where I was involved throughout the design process and took a leading role in planning and facilitating interviews and participatory design activities. I also created the visual design of the final concept.',
       heroVisual: {"src": "media/trekanten/hero.webp", "cap": "Turning the workshop with staff into an affinity diagram", "w": 2000, "h": 1500},
       heroExtra: [{"src": "media/trekanten/top-down.webp", "cap": "Sketches and notes from the design phase", "w": 1000, "h": 750}, {"src": "media/trekanten/mockup.webp", "cap": "The concept mocked up in Orangeriet, pointing on to the café", "w": 615, "h": 786}],
-      case: { heading: 'Welcoming everyone — starting at the door', text: [
+      case: { heading: 'Welcoming everyone, starting at the door', text: [
         'Trekanten is a cultural centre in Aalborg Øst built around the idea that everyone should feel welcome to participate and create. Yet we discovered a disconnect between that ambition and the experience of arriving as a new visitor.',
-        'Our question became: How can we, by designing with users, develop an interactive concept that supports information sharing between Trekanten and new users — and helps newcomers feel welcome?'] },
+        'Our question became: How can we, by designing with users, develop an interactive concept that supports information sharing between Trekanten and new users, and helps newcomers feel welcome?'] },
       sections: [
         { title: 'Understanding Trekanten through its users', text: [
           'Rather than beginning with a predefined solution, we started by learning how Trekanten worked through the people who used it. Interviews with five volunteers showed that information sharing was the recurring problem: how information travelled through the building, and where new visitors could get lost.',
@@ -145,7 +145,7 @@ window.SITE = {
           visual: {"small": true, "src": "media/trekanten/early-sketch.webp", "cap": "Early notes: how do we get people in, and how do they find information once inside?", "w": 960, "h": 676} },
         { title: 'A workshop with the people who run the house', text: [
           'We then held a workshop with Trekanten\'s leader and the leader of its Makerspace. Together we built a map of the building and walked through five role-played visitor scenarios.',
-          'We transcribed the workshop and used thematic analysis and an affinity diagram to turn individual observations into larger patterns. Three themes stood out: chance encounters between visitors and employees, the café acting as the social heart of Trekanten, and Orangeriet, a large but relatively empty entrance space — described by staff as a “go away room”, with the corridor to the café “a mental desert walk”.'],
+          'We transcribed the workshop and used thematic analysis and an affinity diagram to turn individual observations into larger patterns. Three themes stood out: chance encounters between visitors and employees, the café acting as the social heart of Trekanten, and Orangeriet, a large but relatively empty entrance space, described by staff as a “go away room”, with the corridor to the café “a mental desert walk”.'],
           note: { label: 'Why this mattered', text: 'Much of what newcomers needed depended on chance encounters with staff. The staff were also clear that technology should not replace people: “I think it is transgressive to talk about the employee-less Trekanten.” So the design had to lead visitors to people, not away from them.' },
           visual: {"src": "media/trekanten/affinity.webp", "cap": "The affinity diagram", "w": 1800, "h": 1350} },
         { title: 'Designing together', text: [
@@ -155,12 +155,12 @@ window.SITE = {
           board: [{"src": "media/trekanten/setup.webp", "cap": "Setting up the workshop", "w": 1400, "h": 933}, {"src": "media/trekanten/map-workshop.webp", "cap": "Mapping ideas onto the building", "w": 730, "h": 1118}, {"src": "media/trekanten/cards.webp", "cap": "Ideas and interests sorted on cards", "w": 1600, "h": 1067}] },
         { title: 'From insights to interface', text: [
           'We combined insights from staff and new users with our own design explorations, moving from storyboards and life-size paper prototypes to an initial interactive prototype in Adobe XD.',
-          'The design centred on a wall-sized touch screen by the stairs in Orangeriet. It welcomes visitors — “touch me for info” — opens information wherever you touch, and lists activities by interest (for example 3D printing) rather than by room names like “Makerspace”. It also points visitors on to the café, where they can meet the staff.'],
+          'The design centred on a wall-sized touch screen by the stairs in Orangeriet. It welcomes visitors (“touch me for info”), opens information wherever you touch, and lists activities by interest (for example 3D printing) rather than by room names like “Makerspace”. It also points visitors on to the café, where they can meet the staff.'],
           compare: [{"src": "media/trekanten/storyboard.webp", "cap": "Storyboard", "w": 918, "h": 429}, {"src": "media/trekanten/paper-prototype.webp", "cap": "Paper prototype", "w": 1600, "h": 1067}, {"src": "media/trekanten/final-ui.webp", "cap": "The interface (visual design by me)", "w": 1042, "h": 1062}] }
       ],
       result: { heading: 'An information point that invites participation', text: [
         'The final concept was a large interactive screen that welcomes visitors, makes information about Trekanten easy to find, and points them towards the people and places inside.',
-        'Our research suggested that feeling welcome was not only about receiving information — it was also about feeling permitted to participate. The concept therefore combined wayfinding and information with an invitation to take part, reflecting Trekanten\'s own “We Create Together” philosophy.',
+        'Our research suggested that feeling welcome was not only about receiving information; it was also about feeling permitted to participate. The concept therefore combined wayfinding and information with an invitation to take part, reflecting Trekanten\'s own “We Create Together” philosophy.',
         'The project ended with an initial prototype. It was not yet tested with users, and ideas for letting visitors add to the screen themselves were left open for the next iteration.'] },
       takeaway: ['This project changed how I think about user involvement. The strongest insight was not something we had identified before entering the field: information and belonging were connected.',
                  'By involving people throughout the process, the brief itself evolved alongside the solution.'] },
@@ -174,17 +174,17 @@ window.SITE = {
       heroVisual: {"src": "media/rotatris/hero.webp", "cap": "The finished Rotatris cabinet", "w": 1200, "h": 1600, "natural": true},
       case: { heading: 'From mental rotation to physical rotation', text: [
         'Tetris asks players to mentally rotate shapes before placing them. Conventional controllers translate that spatial task into button presses. We wanted to challenge that relationship.',
-        'Could physically manipulating the seven tetrominoes create a different — and potentially more intuitive — way of playing Tetris?',
+        'Could physically manipulating the seven tetrominoes create a different, and potentially more intuitive, way of playing Tetris?',
         'Our aim was to build a custom controller using tangible and embodied interaction, adding physical spatial transformation to the mental rotation already central to the game.'] },
       sections: [
         { title: 'From buttons to objects', text: [
           'We began by researching existing versions of Tetris, conventional controllers, tangible interaction and the relationship between Tetris and spatial skills.',
-          'Early on, we tested the idea with lo-fi cardboard controllers and a small Wizard of Oz test before building anything electronic. This helped us set requirements for a controller where the interaction itself — not just the game on screen — would become part of the challenge.'],
+          'Early on, we tested the idea with lo-fi cardboard controllers and a small Wizard of Oz test before building anything electronic. This helped us set requirements for a controller where the interaction itself, not just the game on screen, would become part of the challenge.'],
           board: [{"src": "media/rotatris/lofi-pieces.webp", "cap": "Cardboard tetrominoes on a lo-fi controller", "w": 1400, "h": 1050}, {"src": "media/rotatris/lofi-blocks.webp", "cap": "Foam blocks cut for the first mock-ups", "w": 1400, "h": 1050}, {"src": "media/rotatris/lofi-slider.webp", "cap": "A paper slider for moving pieces sideways", "w": 1400, "h": 1050}, {"src": "media/rotatris/lofi-woz.webp", "cap": "Wizard of Oz: moving the pieces by hand", "w": 1400, "h": 1050}] },
         { title: 'Building the first Rotatris', text: [
           'Our first prototype turned each of Tetris\' seven tetrominoes into a physical controller on a rotary encoder, connected to an Arduino Mega.',
           'Instead of pressing a button to rotate a falling piece, players rotate its matching physical shape. The game ran on a home-made LED grid, and the cabinet was a hard-foam mock-up of an arcade machine.',
-          'Left/right movement wasn\'t built yet. In the first evaluation, we let five participants try simulated options — a joystick, a slider, a wheel and buttons — and co-design the layout of the controls with us.'],
+          'Left/right movement wasn\'t built yet. In the first evaluation, we let five participants try simulated options (a joystick, a slider, a wheel and buttons) and co-design the layout of the controls with us.'],
           board: [{"src": "media/rotatris/encoder-lit.webp", "cap": "A tetromino lit on its rotary encoder", "w": 1400, "h": 1050}, {"src": "media/rotatris/encoder-arduino.webp", "cap": "Rotary encoder wired to the Arduino Mega", "w": 1400, "h": 1050}, {"src": "media/rotatris/grid-cut.webp", "cap": "Cutting the LED grid", "w": 1400, "h": 1050}, {"src": "media/rotatris/grid-diffuser.webp", "cap": "The grid and its diffuser", "w": 1400, "h": 1050}, {"src": "media/rotatris/grid-solder.webp", "cap": "Fitting the LED strips into the grid", "w": 1400, "h": 1050}, {"src": "media/rotatris/grid-lit.webp", "cap": "The first lit cells", "w": 1400, "h": 1050}],
           board2: [{"src": "media/rotatris/first-led.webp", "cap": "The first LED grid running Tetris", "w": 398, "h": 600}, {"src": "media/rotatris/playtest-1.webp", "cap": "The first evaluation, with the hard-foam cabinet", "w": 1400, "h": 1050}] },
         { title: 'Test, rebuild, test again', text: [
@@ -202,16 +202,16 @@ window.SITE = {
       ],
       result: { heading: 'Tetris you can touch', text: [
         'The final Rotatris prototype consists of seven physical tetromino controllers, each corresponding to its digital counterpart, combined with a wheel for left/right movement and an LED game display inside a custom arcade cabinet.',
-        'Six students tested it in a common room at the university, and four of them mentioned the wheel without being asked. “It is actually quite intuitive … It was a lot of fun — more challenging, but that is also fun.”',
+        'Six students tested it in a common room at the university, and four of them mentioned the wheel without being asked. “It is actually quite intuitive … It was a lot of fun, more challenging, but that is also fun.”',
         'The prototype still had bugs, and the project did not establish whether the controls were objectively more intuitive or difficult than conventional ones.'],
-        feature: [{"video": "media/rotatris/arcade-play.mp4", "poster": "media/rotatris/arcade-play.webp", "cap": "Rotatris being played", "w": 540, "h": 960}, {"src": "media/rotatris/final-cabinet.webp", "cap": "The finished cabinet", "w": 1400, "h": 1050}, {"src": "media/rotatris/final-controls.webp", "cap": "The control panel: seven pieces, the wheel and pause", "w": 1400, "h": 1050}] },
+        feature: [{"video": "media/rotatris/arcade-play.mp4", "poster": "media/rotatris/arcade-play.webp", "cap": "Rotatris being played", "w": 540, "h": 960}, {"src": "media/rotatris/final-cabinet.webp", "cap": "The finished cabinet", "w": 1400, "h": 1050}, {"src": "media/rotatris/final-controls.webp?v=3", "cap": "The control panel: one controller for each of the seven pieces", "w": 1044, "h": 783}] },
       takeaway: ['Rotatris made interaction design very literal: the interface became something we had to cut, assemble, rotate, break, test and rebuild.',
                  'It reinforced the value of prototyping early with the actual interaction. Some questions about physical feedback, reach and spatial mapping simply couldn\'t be answered on a screen.'] },
-    { id: 'sana', title: 'SANA — The Wildlife Network', tagline: 'Developing a personal visual identity for an international wildlife network', year: 2021, kind: 'work',
+    { id: 'sana', title: 'SANA - The Wildlife Network', tagline: 'Developing a personal visual identity for an international wildlife network', year: 2021, kind: 'work',
       inShort: [['Challenge', 'Give a newly founded wildlife network a recognisable identity without losing its founder\'s hand-drawn mark.'], ['My role', 'Logo system, visual applications and business cards, plus advice on consistent naming online.'], ['Outcome', 'An identity built from the original drawing that SANA can use across its growing public presence.']],
       tags: ['graphic'], featured: true, order: 7, type: 'Visual identity · Client work', layout: 'collage', img: 'media/sana/hero.webp',
       summary: 'A visual identity built from the founder\'s own hand-drawn paw and handwriting, carried from screen to print.',
-      meta: [['Role', 'Visual Identity Designer'], ['Year', '2021'], ['Client', 'SANA — The Wildlife Network'],
+      meta: [['Role', 'Visual Identity Designer'], ['Year', '2021'], ['Client', 'SANA - The Wildlife Network'],
              ['Scope', 'Visual Identity · Logo Development · Brand Applications · Digital Presence']],
       heroVisual: {"src": "media/sana/hero.webp", "cap": "The finished SANA identity", "w": 1004, "h": 651},
       heroExtra: [{"src": "media/sana/badges.webp", "cap": "Circular badge versions", "w": 1200, "h": 1200}, {"src": "media/sana/printed-front.webp", "cap": "The printed business card", "w": 736, "h": 750}],
@@ -311,20 +311,20 @@ window.SITE = {
     { id: 'emojis', title: 'Emojis & Digital Communication', tagline: 'How one small symbol can change an entire message', year: 2020, kind: 'study', img: 'media/emojis/hero.webp',
       inShort: [['Challenge', 'Measure something as subjective as how a text message feels.'], ['My role', 'Designed and ran the experiment and analysed the data (individual project).'], ['Outcome', 'Two different emojis made a message 14 times more likely to be read as funny.']],
       tags: ['research'], featured: true, order: 8, type: 'Cognitive science · Experimental research', short: true,
-      summary: 'An experiment with 67 participants showing that emojis don\'t just decorate a message — they change how it is read.',
+      summary: 'An experiment with 67 participants showing that emojis don\'t just decorate a message, they change how it is read.',
       meta: [['Role', 'Researcher'], ['Year', '2020'], ['Type', 'Cognitive Science · Experimental Research · Digital Communication'],
              ['Methods', 'Online Experiment (PsychoPy) · Between-subjects Design · Statistical Modelling'], ['Team', 'Individual project']],
       heroVisual: {"src": "media/emojis/hero.webp", "cap": "The experiment: read a message, choose the emotion, rate its intensity", "w": 1481, "h": 341, "natural": true},
-      case: { heading: 'Do emojis decorate a message — or change it?', text: [
+      case: { heading: 'Do emojis decorate a message, or change it?', text: [
         'Text messages strip away many of the non-verbal signals we rely on face-to-face: facial expression, gestures and vocal tone.',
-        'Emojis have partly filled that gap — but I wanted to understand whether they simply decorate text or actually change how we interpret it.',
+        'Emojis have partly filled that gap, but I wanted to understand whether they simply decorate text or actually change how we interpret it.',
         'I designed an experiment investigating whether the presence, number and combination of emojis could change both the perceived emotional meaning and emotional intensity of otherwise written messages.'] },
       sections: [
         { title: 'Turning everyday communication into an experiment', text: [
           'The challenge was taking something as subjective as “what does this message feel like?” and making it measurable.',
           'I built an online experiment in PsychoPy in which participants read realistic iMessage screenshots, chose the emotion each message expressed (excited, funny, happy, sad or serious) and rated how intense it was on a 7-point scale.'] },
         { title: 'Manipulating the emojis', text: [
-          'Participants were split into two groups who saw the same 51 messages. One group saw them with emojis — one emoji, two identical emojis or two different ones — and the other saw them without any emoji at all.',
+          'Participants were split into two groups who saw the same 51 messages. One group saw them with emojis (one emoji, two identical emojis or two different ones) and the other saw them without any emoji at all.',
           'In total, 67 participants aged 14–49 took part, and the data were analysed using multinomial logistic and linear mixed models.'],
           messages: [{ label: 'No emoji', text: 'I hate you' }, { label: 'Two identical', text: 'I hate you 😂😂' }, { label: 'Two identical', text: 'Great 😐😐' }, { label: 'Two different', text: 'You won\'t believe what just happened 😱😍' }] },
         { title: 'Comparing interpretation', text: [
@@ -332,7 +332,7 @@ window.SITE = {
           'And it was.'] }
       ],
       result: { heading: 'Emojis don\'t just decorate a message. They can change its meaning.', text: [
-        'The clearest effect came from two different emojis: they made a message far more likely to be read as excited, funny, happy or sad rather than serious — 14 times more likely to be read as funny. A single emoji alone did not have that effect.',
+        'The clearest effect came from two different emojis: they made a message far more likely to be read as excited, funny, happy or sad rather than serious: 14 times more likely to be read as funny. A single emoji alone did not have that effect.',
         'Messages with two identical or two different emojis were also perceived as more emotionally intense. The effects were real but modest, which suggests the words still carry most of the meaning.',
         'The study therefore supported the idea that emojis function as more than visual additions to text: they provide cues that can actively shape how digital communication is understood.'],
         stat: ['67', 'participants · 51 messages'], visual: {"src": "media/emojis/figure.webp", "cap": "How participants labelled the messages in each condition", "w": 792, "h": 558, "small": true} },
@@ -341,7 +341,7 @@ window.SITE = {
 
     { id: 'tshirts', title: 'Sun & Moon T-shirts', tagline: 'T-shirt designs and the logo behind them', year: 2024, kind: 'work', placeholder: true,
       tags: ['graphic', 'clothing'], type: 'Print design & logo',
-      summary: 'A small T-shirt collection and the logo behind it. (Placeholder — replace with the real project.)',
+      summary: 'A small T-shirt collection and the logo behind it. (Placeholder: replace with the real project.)',
       meta: [['Role', 'Graphic Designer'], ['Year', '2024'], ['Type', 'Print design · Logo'], ['Tools', 'Procreate · Illustrator · Screen printing']],
       case: { heading: 'Placeholder case', text: ['Replace this text with the real T-shirt project.'] },
       sections: [{ title: 'The logo', id: 'logo', text: ['Placeholder: describe the logo here.'], visual: 'Logo and logo in use' }], takeaway: [] },
@@ -374,8 +374,8 @@ window.SITE = {
           { kind: 'mum', from: '2025-07', to: '2026-08', label: 'Maternity leave' }] },
       projects: ['bewrite', 'eggventures', 'trekanten', 'rotatris'] },
     { id: 'freelance', kind: 'work', role: 'Freelance Graphic Designer', place: 'Self-employed', start: '2020', end: 'now', tags: [], projects: ['breadbykaerup', 'sana'],
-      summary: 'Visual identities, logos, print and merchandise for small businesses and organisations: the BreadByKaerup logo and everything it ended up on, from signage and cups to two T-shirts, and the visual identity for SANA — The Wildlife Network. Open to new projects.',
-      cv: 'Logos, visual identities, print and merchandise for small clients: the BreadByKaerup logo, signage, takeaway cups and two T-shirt designs (2020–2024), and the visual identity and business cards for SANA — The Wildlife Network (2021). Open to new projects.' },
+      summary: 'Visual identities, logos, print and merchandise for small businesses and organisations: the BreadByKaerup logo and everything it ended up on, from signage and cups to two T-shirts, and the visual identity for SANA - The Wildlife Network. Open to new projects.',
+      cv: 'Logos, visual identities, print and merchandise for small clients: the BreadByKaerup logo, signage, takeaway cups and two T-shirt designs (2020–2024), and the visual identity and business cards for SANA - The Wildlife Network (2021). Open to new projects.' },
     { id: 'photography', kind: 'work', role: 'Photographer', place: 'Friends & family', start: 'Ongoing', tags: ['photo'],
       summary: 'Family portraits, weddings and events, and pregnancy shoots for friends and family. Unpaid, but every shoot runs from planning and directing on the day to editing the final pictures.',
       cv: 'Unpaid photography for friends and family: family portraits, weddings and events, and pregnancy shoots, from planning and directing to editing the final pictures.' },
@@ -409,6 +409,15 @@ window.SITE = {
     Making: ['Painting', 'Printmaking', 'Photography', 'Sewing', 'Crochet & knitting'],
     Languages: ['Danish (native)', 'English (fluent)']
   },
+  /* the contact page: a short chat on the red phone (hello -> pick a topic or just type -> name -> email -> the mail app opens) */
+  contact: {
+    hello: ['Hi, I\'m Freyja.', 'What brings you here?'],
+    topics: [
+      { label: 'I have a project', reply: ['Fun! Tell me a little about it.'], placeholder: 'What are you working on?', subject: 'A project' },
+      { label: 'Job or internship', reply: ['Oh, exciting!', 'What\'s the role, and where?'], placeholder: 'The role and the place', subject: 'A job or internship', face: 'surprised' },
+      { label: 'Just saying hi', reply: ['Hi back!', 'What\'s on your mind?'], placeholder: 'Write a message…', subject: 'Hi' }],
+    coda: 'Prefer coffee to email? I\'m in Aalborg.'
+  },
   /* the CV's "Recognition" list: [what, detail, link] */
   recognition: [['ACM CHI PLAY \'22, Bremen', 'Eggventures: paper published and presented, and given the Out-of-Competition Jury Award.', 'project.html?id=eggventures']],
 
@@ -416,50 +425,40 @@ window.SITE = {
     intro: 'Paintings, close-ups and moments from the middle of the process. Some are finished, some never quite will be. Click anything to see the painting it belongs to, from start to wherever it is now.',
     /* the wall: a grid of finished paintings, process moments, close-ups and clips.
        [painting, file, size, column, row] on a 4-column grid where a row is half a column tall.
-       sizes: big = 2 columns x 5 rows, tall = 1 x 4 (the clips), p = 1 x 3, s = 1 x 2, l = 2 x 3 */
+       sizes: big = 2 columns x 5 rows, tall = 1 x 4 (the clips), p = 1 x 3, s = 1 x 2, l = 2 x 3.
+       One main picture per painting plus a few chosen moments (the rest of each story opens in the big view).
+       Rows with no painting ('' + paper / clay / note) are plain breathing tiles, like the digital wall; they never touch each other.
+       Phones show the paintings two by two, with the note as the only plain tile */
     wall: [
       ['The Pink Man', 'pink-final', 'big', 1, 1],
-      ['Metanoia', 'meta-clip', 'tall', 3, 1],
-      ['The Woman in the Clouds', 'woman-5', 'p', 4, 1],
-      ['Nalle', 'nalle-final', 'p', 4, 4],
-      ['For baby B', 'baby-final', 'p', 3, 5],
-      ['Lille blob', 'blob-final', 'l', 1, 6],
-      ['The Orangutan', 'oran-clip', 'tall', 4, 7],
-      ['The Pink Man', 'pink-05', 'p', 3, 8],
-      ['Abstract II', 'abs2-d3', 's', 1, 9],
-      ['Metanoia', 'meta-d2', 's', 2, 9],
-      ['Metanoia', 'meta-4', 'p', 1, 11],
-      ['The Orangutan', 'oran-final', 'p', 2, 11],
-      ['Mama wolf', 'wolf-final', 'big', 3, 11],
-      ['Abstract II', 'abs2-d1', 's', 1, 14],
-      ['Abstract I', 'abs1-final', 'p', 2, 14],
-      ['The Tiger', 'tiger-d1', 'p', 1, 16],
-      ['Abstract II', 'abs2-final', 'l', 3, 16],
+      ['Abstract I', 'abs1-room', 'p', 3, 1],
+      ['Abstract II', 'abs2-d1', 's', 4, 1],
+      ['For baby B', 'baby-final', 'p', 4, 3],
+      ['Barnedåb', 'dab-final', 'p', 3, 4],
+      ['Metanoia', 'meta-4', 'p', 1, 6],
+      ['The Orangutan', 'oran-final', 'p', 2, 6],
+      ['', 'clay', 's', 4, 6],
+      ['Nalle', 'nalle-room-1', 'p', 3, 7],
+      ['The Orangutan', 'oran-clip', 'tall', 4, 8],
+      ['Abstract II', 'abs2-final', 'l', 1, 9],
+      ['', 'paper', 's', 3, 10],
+      ['Abstract I', 'abs1-final', 'p', 1, 12],
+      ['Metanoia', 'meta-d2', 's', 2, 12],
+      ['Nalle', 'nalle-final', 'l', 3, 12],
+      ['Lille blob', 'blob-cat', 'p', 2, 14],
+      ['The Woman in the Clouds', 'woman-5', 'p', 1, 15],
+      ['', 'paper', 's', 3, 15],
+      ['Abstract I', 'abs1-d1', 's', 4, 15],
       ['Nalle', 'nalle-d1', 's', 2, 17],
-      ['For baby B', 'baby-3', 's', 1, 19],
-      ['Mama wolf', 'wolf-d2', 's', 2, 19],
-      ['Abstract I', 'abs1-d1', 's', 3, 19],
-      ['Metanoia', 'meta-d4', 's', 4, 19],
-      ['Metanoia', 'meta-6', 'l', 1, 21],
-      ['The Pink Man', 'pink-02', 'p', 3, 21],
-      ['The Orangutan', 'oran-2', 's', 4, 21],
-      ['Mama wolf', 'wolf-3', 's', 4, 23],
-      ['The Woman in the Clouds', 'woman-final', 'p', 1, 24],
-      ['Barnedåb', 'dab-final', 'p', 2, 24],
-      ['Metanoia', 'meta-d1', 'p', 3, 24],
-      ['The Woman in the Clouds', 'woman-2', 's', 4, 25],
-      ['The Pink Man', 'pink-07', 'big', 1, 27],
-      ['Mama wolf', 'wolf-d1', 'p', 3, 27],
-      ['Abstract II', 'abs2-d2', 's', 4, 27],
-      ['Metanoia', 'meta-2', 'p', 4, 29],
-      ['The Woman in the Clouds', 'woman-6', 's', 3, 30],
-      ['Metanoia', 'meta-final', 'l', 1, 32],
-      ['The Tiger', 'tiger-final', 'p', 3, 32],
-      ['Lille blob', 'blob-cat', 'p', 4, 32],
-      ['Mama wolf', 'wolf-2', 's', 1, 35],
-      ['The Orangutan', 'oran-4', 's', 2, 35],
-      ['Abstract I', 'abs1-d2', 's', 3, 35],
-      ['The Woman in the Clouds', 'woman-4', 's', 4, 35]],
+      ['Mama wolf', 'wolf-final', 'big', 3, 17],
+      ['Metanoia', 'meta-clip', 'tall', 1, 18],
+      ['The Woman in the Clouds', 'woman-final', 'p', 2, 19],
+      ['Lille blob', 'blob-final', 'l', 1, 22],
+      ['', 'note', 'p', 3, 22],
+      ['The Pink Man', 'pink-05', 'p', 4, 22],
+      ['Mama wolf', 'wolf-d1', 'p', 1, 25],
+      ['The Tiger', 'tiger-final', 'p', 2, 25],
+      ['Metanoia', 'meta-final', 'l', 3, 25]],
     /* real paintings. Each opens large with its process underneath; medium and size to come */
     works: [
       { title: 'The Woman in the Clouds', year: 2022, img: 'media/art/woman-final.webp?v=2', ratio: 0.773,
@@ -476,7 +475,7 @@ window.SITE = {
       { title: 'The Tiger', year: 2023, status: 'In progress', img: 'media/art/tiger-final.webp?v=2', ratio: 0.76,
         process: [['media/art/tiger-1.webp', 'Tiger and colour shapes'], ['media/art/tiger-2.webp', 'The background comes together'], ['media/art/tiger-d1.webp', 'The face, close up'], ['media/art/tiger-final.webp?v=2', 'Where it is now']] },
       { title: 'Abstract I', year: 2025, img: 'media/art/abs1-final.webp?v=2', ratio: 0.667,
-        process: [['media/art/abs1-1.webp', 'First layers, flat on the table'], ['media/art/abs1-2.webp', 'Building the colour fields'], ['media/art/abs1-3.webp', 'Adding the dark speckles'], ['media/art/abs1-final.webp?v=2', 'Finished'], ['media/art/abs1-d1.webp', 'Detail'], ['media/art/abs1-d2.webp', 'Detail'], ['media/art/abs1-room.webp', 'In place']] },
+        process: [['media/art/abs1-1.webp', 'First layers, flat on the table'], ['media/art/abs1-2.webp', 'Building the colour fields'], ['media/art/abs1-3.webp', 'Adding the dark speckles'], ['media/art/abs1-final.webp?v=2', 'Finished'], ['media/art/abs1-d1.webp', 'Detail'], ['media/art/abs1-d2.webp', 'Detail'], ['media/art/abs1-room-2.webp', 'On the wall'], ['media/art/abs1-room-3.webp', 'On the wall, by the kitchen'], ['media/art/abs1-room.webp', 'Finished, down the hallway']] },
       { title: 'Abstract II', year: 2022, img: 'media/art/abs2-final.webp?v=2', ratio: 1.271,
         process: [['media/art/abs2-1.webp', 'Early layers'], ['media/art/abs2-final.webp?v=2', 'Finished'], ['media/art/abs2-d1.webp', 'Detail'], ['media/art/abs2-d2.webp', 'Detail'], ['media/art/abs2-d3.webp', 'Detail']] },
       { title: 'For baby B', year: 2025, img: 'media/art/baby-final.webp?v=2', ratio: 0.8,
@@ -487,9 +486,12 @@ window.SITE = {
         process: [['media/art/dab-1.webp', 'Pencil sketch on the canvas'], ['media/art/dab-2.webp', 'A wash of green'], ['media/art/dab-final.webp', 'Finished'], ['media/art/dab-d1.webp', 'Detail']] },
       { title: 'Lille blob', year: 2023, img: 'media/art/blob-final.webp', ratio: 1.456,
         process: [['media/art/blob-sketch-2.webp', 'A first pencil sketch'], ['media/art/blob-final.webp', 'The castle'], ['media/art/blob-sketch-1.webp', 'The cat, sketched in pencil'], ['media/art/blob-cat.webp?v=2', 'The cat']] },
-      { title: 'Nalle', year: 2021, img: 'media/art/nalle-final.webp', ratio: 0.7,
-        process: [['media/art/nalle-final.webp', 'Finished'], ['media/art/nalle-d1.webp', 'Detail']] }
+      { title: 'Nalle', year: 2021, img: 'media/art/nalle-final.webp?v=2', ratio: 1.4,
+        process: [['media/art/nalle-1.webp', 'Painted flat on the dining table'], ['media/art/nalle-final.webp?v=2', 'Finished'],
+                  ['media/art/nalle-d1.webp?v=2', 'Detail'], ['media/art/nalle-d2.webp', 'Detail'], ['media/art/nalle-d3.webp', 'Detail, signed in the corner'],
+                  ['media/art/nalle-d4.webp', 'Detail'], ['media/art/nalle-room-2.webp', 'On the wall'], ['media/art/nalle-room-1.webp', 'Finished, on the wall']] }
     ],
+    note: 'From the first layer to the last.',   /* the one line on the plain note tile */
     process: 'Here is one of them, from the first rough lines in my notebook to the finished painting. Click a stage to see it large.'
   },
 
@@ -536,11 +538,22 @@ window.SITE = {
       ['poster:bbktee', 2, 8, 1, 9], [0, 1, 4, 3, 9], ['poster:bbklogo', 1, 4, 4, 9], [2, 1, 4, 3, 13], ['black', 1, 4, 4, 13],
       ['poster:kaffe', 1, 4, 1, 17], ['note', 1, 4, 2, 17], [7, 1, 4, 3, 17], ['poster:poop', 1, 4, 4, 17],
       [5, 2, 8, 1, 21], [6, 1, 4, 3, 21], ['poster:kram', 1, 4, 4, 21], [8, 1, 4, 3, 25], ['navy', 1, 4, 4, 25],
-      ['poster:kfood', 1, 4, 1, 29], ['navy', 1, 4, 2, 29], [4, 2, 8, 3, 29], ['poster:pixel', 1, 4, 1, 33], ['poster:ansvar', 1, 4, 2, 33]],
+      ['poster:kfood', 1, 4, 1, 29], ['poster:mono', 1, 4, 2, 29], [4, 2, 8, 3, 29], ['poster:pixel', 1, 4, 1, 33], ['poster:ansvar', 1, 4, 2, 33],
+      ['poster:sana', 2, 4, 1, 37], ['poster:sanabadge', 1, 4, 3, 37], ['black', 1, 4, 4, 37]],
+    /* phones (2 columns): the same tiles in this order, filled row by row. Wide tiles take a whole row, the others pair up,
+       and no two plain tiles ever share an edge (they only meet corner to corner). A plain tile listed twice = its 1st and 2nd use */
+    gridMobile: [3, 'poster:dream', 1, 'poster:blast', 0, 'poster:bbklogo', 'poster:bbktee', 2, 'black', 'note', 'poster:kaffe', 7, 'poster:poop',
+      5, 6, 'poster:kram', 8, 'navy', 'poster:mono', 'poster:kfood', 4, 'poster:pixel', 'poster:ansvar', 'poster:sana', 'poster:sanabadge', 'black'],
     /* posters. Several colourways of one design share a tile and slowly change from one to the next */
     posters: {
       dream: { title: 'Dream Team', medium: 'Poster, four colourways', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: [1, 2, 3, 4].map(n => `media/digital/posters/dream-${n}.webp?v=2`) },
       poop: { title: 'Full of Beans', medium: 'Poster, four colourways', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: [1, 2, 3, 4].map(n => `media/digital/posters/poop-${n}.webp?v=2`) },
+      sana: { title: 'One name, everywhere', from: 'SANA - The Wildlife Network', href: 'project.html?id=sana', medium: 'Business card idea', imgs: ['media/sana/naming.webp'], fit: 'contain',
+        story: 'An idea for SANA\'s card: one name that works as website, email and social media. Not the one she chose, but still a favourite of mine.' },
+      sanabadge: { title: 'SANA badges', from: 'SANA - The Wildlife Network', href: 'project.html?id=sana', medium: 'Logo badges', imgs: ['media/sana/badges.webp'], fit: 'contain' },
+      mono: { title: 'Wedding monogram', medium: 'Monogram', story: 'The couple\'s initials, D and N, drawn by hand in pencil and then made digital.', still: true,
+        imgs: ['media/digital/posters/mono-final.webp', 'media/digital/posters/mono-sketch-1.webp', 'media/digital/posters/mono-sketch-2.webp'],
+        caps: ['The finished monogram', 'Trying out the letters', 'The pencil sketch'] },
       pixel: { title: 'Pixel Bean', medium: 'Poster', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: ['media/digital/posters/pixel.webp'] },
       blast: { title: 'Mosaic Blast', medium: 'Poster', imgs: ['media/digital/posters/blast.webp'], fit: 'contain' },
       ansvar: { title: 'Det er dit ansvar!', medium: 'Campaign poster for UngAalborg, six colourways', story: 'Made for week 6, when young people learn about healthy relationships, boundaries and sex.', year: 2023, imgs: [1, 2, 3, 4, 5, 6].map(n => `media/digital/posters/ansvar-${n}.webp`), fit: 'contain' },
@@ -567,32 +580,49 @@ window.SITE = {
   },
 
   photo: {
-    intro: 'I take photos of people, places and small details — and I have worked with photo, video and social media professionally.',
+    intro: 'I take photos of people, places and small details, and I have worked with photo, video and social media professionally.',
+    photosHeading: 'Travel',
+    /* travel photos: [title, picture]. Each has a small version for the grid (-sm) and a big one for the large view */
     photos: [
-      { title: 'Harbour morning', ratio: 1.5 }, { title: 'Market hands', ratio: 0.8 }, { title: 'Red door', ratio: 0.67 },
-      { title: 'Summer field', ratio: 1.5 }, { title: 'Studio light', ratio: 1 }, { title: 'Grandma\'s kitchen', ratio: 0.8 },
-      { title: 'Bike in rain', ratio: 1.5 }, { title: 'Blue hour', ratio: 0.67 }, { title: 'Ceramics', ratio: 1 },
-      { title: 'Coastline', ratio: 1.78 }, { title: 'Friends', ratio: 0.8 }, { title: 'Window plants', ratio: 1 }
-    ],
-    social: [
-      { title: 'Behind the scenes reel', note: 'Short video, 30 s' },
-      { title: 'Product feature', note: 'Photo carousel' },
-      { title: 'Event recap', note: 'Story series' }
+      { title: 'Rice fields', img: 'media/photo/travel-03171.webp', thumb: 'media/photo/travel-03171-sm.webp', ratio: 1.5 },
+      { title: 'Borobudur at sunrise, Indonesia', img: 'media/photo/travel-03406.webp', thumb: 'media/photo/travel-03406-sm.webp', ratio: 1.5 },
+      { title: 'Borobudur, Indonesia', img: 'media/photo/travel-03497.webp', thumb: 'media/photo/travel-03497-sm.webp', ratio: 1.5 },
+      { title: 'Elephant', img: 'media/photo/travel-03616.webp', thumb: 'media/photo/travel-03616-sm.webp', ratio: 1.5 },
+      { title: 'Out in the open', img: 'media/photo/travel-03685.webp', thumb: 'media/photo/travel-03685-sm.webp', ratio: 1.5 },
+      { title: 'Temple faces, Angkor, Cambodia', img: 'media/photo/travel-04020.webp', thumb: 'media/photo/travel-04020-sm.webp', ratio: 1.5 },
+      { title: 'Angkor, Cambodia', img: 'media/photo/travel-04025.webp', thumb: 'media/photo/travel-04025-sm.webp', ratio: 1.5 },
+      { title: 'A temple in the forest, Cambodia', img: 'media/photo/travel-04087.webp', thumb: 'media/photo/travel-04087-sm.webp', ratio: 1.5 },
+      { title: 'Light over the mountains', img: 'media/photo/travel-04391.webp', thumb: 'media/photo/travel-04391-sm.webp', ratio: 1.5 },
+      { title: 'Stone guardians', img: 'media/photo/travel-04576.webp', thumb: 'media/photo/travel-04576-sm.webp', ratio: 1.5 },
+      { title: 'A city by the sea', img: 'media/photo/travel-04749.webp', thumb: 'media/photo/travel-04749-sm.webp', ratio: 1.5 },
+      { title: 'Rice terraces, the Philippines', img: 'media/photo/travel-04854.webp', thumb: 'media/photo/travel-04854-sm.webp', ratio: 0.667 },
+      { title: 'Clouds in the valley', img: 'media/photo/travel-04857.webp', thumb: 'media/photo/travel-04857-sm.webp', ratio: 0.667 },
+      { title: 'A small village school', img: 'media/photo/travel-04894.webp', thumb: 'media/photo/travel-04894-sm.webp', ratio: 1.5 },
+      { title: 'Terraces up the hillside, the Philippines', img: 'media/photo/travel-04896.webp', thumb: 'media/photo/travel-04896-sm.webp', ratio: 0.667 },
+      { title: 'Into the jungle', img: 'media/photo/travel-04901.webp', thumb: 'media/photo/travel-04901-sm.webp', ratio: 0.667 },
+      { title: 'Rice terraces from above, the Philippines', img: 'media/photo/travel-04919.webp', thumb: 'media/photo/travel-04919-sm.webp', ratio: 0.667 },
+      { title: 'A pond between the terraces, the Philippines', img: 'media/photo/travel-04948.webp', thumb: 'media/photo/travel-04948-sm.webp', ratio: 1.5 },
+      { title: 'A waterfall in the hills, the Philippines', img: 'media/photo/travel-04954.webp', thumb: 'media/photo/travel-04954-sm.webp', ratio: 0.667 },
+      { title: 'Rice terraces, the Philippines', img: 'media/photo/travel-05016.webp', thumb: 'media/photo/travel-05016-sm.webp', ratio: 1.5 }
     ]
   },
 
-  /* Notebook pages. Each page holds a few items: drawing | poem | note | polaroid | tape-photo */
+  /* Notebook pages, made as a scrapbook (perf/scrap.py builds them): each item is placed by x, y, w in % of the page width, r = tilt.
+     t = photo (taped picture) | pol (polaroid) | note | title | star | arrow. href + link = a link to the finished piece */
   sketchbook: [
-    { items: [{ type: 'title', text: 'Notebook' }, { type: 'note', text: 'Drawings, poems, half-ideas and thoughts. Turn the page →' }] },
-    { items: [{ type: 'drawing', label: 'Cat, sleeping', seed: 3 }, { type: 'note', text: 'Draw the same cat every day for a week.' }] },
-    { items: [{ type: 'poem', text: 'the lamp hums\nthe tea goes cold\nI keep drawing\nthe same moon' }] },
-    { items: [{ type: 'polaroid', label: 'Studio, May', seed: 8 }, { type: 'polaroid', label: 'Sketch walk', seed: 11 }] },
-    { items: [{ type: 'drawing', label: 'Hands study', seed: 5 }, { type: 'note', text: 'Unfinished. Come back to the left hand.' }] },
-    { items: [{ type: 'note', text: 'Idea: a game where colours are sounds.' }, { type: 'drawing', label: 'Level sketch', seed: 9 }] },
-    { items: [{ type: 'poem', text: 'small rooms\nhold big weather' }, { type: 'polaroid', label: 'Window', seed: 14 }] },
-    { items: [{ type: 'drawing', label: 'Plant, again', seed: 21 }] },
-    { items: [{ type: 'note', text: 'Things I want to learn: risograph, ceramics, Blender.' }, { type: 'polaroid', label: 'Clay', seed: 17 }] },
-    { items: [{ type: 'title', text: 'to be continued …' }] }
+    { collage: true, items: [{"t": "title", "text": "Notebook", "x": 8, "y": 28, "w": 84}, {"t": "note", "text": "Drawings, sketches and half-ideas. Turn the page →", "x": 12, "y": 50, "w": 76}, {"t": "photo", "img": "media/notebook/nb-faces.webp", "x": 54, "y": 78, "w": 38, "r": 6}, {"t": "star", "x": 12, "y": 86, "w": 14, "r": -10}, {"t": "star", "x": 32, "y": 108, "w": 8, "r": 14}] },
+    { collage: true, items: [{"t": "photo", "img": "media/notebook/nb-sleep.webp", "cap": "Asleep, pencil", "x": 7, "y": 6, "w": 84, "r": -2}, {"t": "star", "x": 78, "y": 118, "w": 10, "r": 8}] },
+    { collage: true, items: [{"t": "photo", "img": "media/notebook/nb-faces.webp", "cap": "Two faces", "x": 5, "y": 5, "w": 42, "r": -4}, {"t": "photo", "img": "media/notebook/nb-child.webp", "cap": "Sleeping, pencil", "x": 48, "y": 44, "w": 48, "r": 3}, {"t": "note", "text": "Pencil on paper", "x": 8, "y": 84, "w": 34, "r": -3}, {"t": "star", "x": 16, "y": 104, "w": 11, "r": -6}] },
+    { collage: true, items: [{"t": "note", "text": "First semester at university, 2020: redesigning a snack vending machine.", "x": 8, "y": 4, "w": 84}, {"t": "photo", "img": "media/notebook/nb-vending-sketch.webp", "cap": "The first sketch", "x": 6, "y": 20, "w": 76, "r": -2}, {"t": "photo", "img": "media/notebook/nb-vending.webp", "cap": "The redesign, with art on the sides", "x": 28, "y": 84, "w": 64, "r": 2}] },
+    { collage: true, items: [{"t": "photo", "img": "media/notebook/nb-balloon.webp", "cap": "Concept sketch: hot-air balloons", "x": 6, "y": 5, "w": 86, "r": -2}, {"t": "note", "text": "ideas first, details later", "x": 6, "y": 84, "w": 24, "r": -4}, {"t": "photo", "img": "media/notebook/nb-shaker.webp", "cap": "Technical drawing: a shaker bottle", "x": 30, "y": 86, "w": 64, "r": 3}] },
+    { collage: true, items: [{"t": "title", "text": "Before they were finished", "x": 8, "y": 16, "w": 84}, {"t": "note", "text": "Sketches for paintings, posters and logos. Each one links to what it became.", "x": 10, "y": 44, "w": 80}, {"t": "pol", "img": "media/art/dab-1.webp", "cap": "Barnedåb, sketched on the canvas", "href": "paintings.html", "link": "The painting", "x": 48, "y": 76, "w": 48, "r": 5}, {"t": "arrow", "x": 12, "y": 86, "w": 30, "r": -10}] },
+    { collage: true, items: [{"t": "photo", "img": "media/art/pink-01.webp", "cap": "A first rough sketch", "x": 5, "y": 5, "w": 48, "r": -4}, {"t": "photo", "img": "media/art/pink-02.webp", "cap": "Inked in my notebook", "x": 54, "y": 24, "w": 42, "r": 3}, {"t": "pol", "img": "media/art/pink-final.webp", "cap": "The Pink Man", "href": "paintings.html", "link": "The painting", "x": 8, "y": 82, "w": 44, "r": -3}] },
+    { collage: true, items: [{"t": "photo", "img": "media/art/blob-sketch-2.webp", "cap": "Lille blob: a first sketch", "x": 5, "y": 5, "w": 72, "r": -2}, {"t": "photo", "img": "media/art/blob-sketch-1.webp", "cap": "The cat", "x": 56, "y": 62, "w": 40, "r": 4}, {"t": "pol", "img": "media/art/blob-final.webp", "cap": "Lille blob", "href": "paintings.html", "link": "The painting", "x": 6, "y": 78, "w": 48, "r": -3}] },
+    { collage: true, items: [{"t": "photo", "img": "media/breadbykaerup/sketch-first.webp", "cap": "A first idea", "x": 5, "y": 5, "w": 42, "r": -3}, {"t": "photo", "img": "media/breadbykaerup/sketch-final.webp", "cap": "The logo, in pencil", "x": 52, "y": 12, "w": 42, "r": 3}, {"t": "photo", "img": "media/breadbykaerup/motif-sketch.webp", "cap": "A coffee-pot motif", "href": "clothing.html", "link": "The T-shirt", "x": 8, "y": 78, "w": 36, "r": 2}, {"t": "pol", "img": "media/breadbykaerup/logo-circle.webp", "cap": "BreadByKaerup", "href": "project.html?id=breadbykaerup", "link": "The finished logo", "x": 56, "y": 86, "w": 40, "r": -4}] },
+    { collage: true, items: [{"t": "photo", "img": "media/kaffebaren/sketch.webp", "cap": "A poster sketch for Kaffebaren", "x": 5, "y": 5, "w": 44, "r": -3}, {"t": "photo", "img": "media/kaffebaren/poster-0.webp", "cap": "The poster", "href": "project.html?id=kaffebaren", "link": "All the posters", "x": 54, "y": 8, "w": 40, "r": 4}, {"t": "photo", "img": "media/eggventures/logo-sketches-r.webp", "cap": "Eggventures logo ideas", "x": 6, "y": 84, "w": 36, "r": 2}, {"t": "pol", "img": "media/eggventures/hero.webp", "cap": "Eggventures", "href": "project.html?id=eggventures", "link": "The game", "x": 52, "y": 84, "w": 42, "r": -3}] },
+    { collage: true, items: [{"t": "photo", "img": "media/rotatris/sketch-1.webp", "cap": "Sketching the Rotatris cabinet", "x": 5, "y": 5, "w": 72, "r": -2}, {"t": "photo", "img": "media/rotatris/sketch-2.webp", "cap": "Another take", "x": 44, "y": 76, "w": 52, "r": 3}, {"t": "pol", "img": "media/rotatris/final-cabinet.webp", "cap": "Rotatris", "href": "project.html?id=rotatris", "link": "The finished cabinet", "x": 6, "y": 84, "w": 40, "r": -3}] },
+    { collage: true, items: [{"t": "photo", "img": "media/digital/posters/mono-sketch-1.webp", "cap": "Trying out the letters", "x": 5, "y": 5, "w": 52, "r": -3}, {"t": "photo", "img": "media/digital/posters/mono-sketch-2.webp", "cap": "The pencil sketch", "x": 56, "y": 22, "w": 40, "r": 3}, {"t": "pol", "img": "media/digital/posters/mono-final.webp", "cap": "The wedding monogram", "href": "digital.html", "link": "The monogram", "x": 10, "y": 84, "w": 42, "r": -3}, {"t": "note", "text": "D and N, for a wedding", "x": 56, "y": 100, "w": 36, "r": -3}, {"t": "star", "x": 78, "y": 118, "w": 10, "r": 10}] },
+    { collage: true, items: [{"t": "title", "text": "to be continued …", "x": 8, "y": 56, "w": 84}, {"t": "star", "x": 20, "y": 34, "w": 12, "r": -8}, {"t": "star", "x": 70, "y": 96, "w": 15, "r": 12}, {"t": "star", "x": 52, "y": 24, "w": 7, "r": 4}] }
   ],
 
   clothing: {
@@ -670,9 +700,9 @@ window.SITE = {
       /* a curated wall of my own work: linked pieces first, then a few objects */
       wall: [
         { src: 'media/about/tiger-home.webp', cap: 'The Tiger, at home among the plants', w: 825, h: 1100, href: 'paintings.html' },
-        { src: 'media/breadbykaerup/motif-sketch.webp', cap: 'Hand-drawn motif, later a logo', w: 900, h: 1200, href: 'project.html?id=breadbykaerup' },
-        { src: 'media/digital/line-5.webp', cap: 'Digital illustration', w: 900, h: 1200, href: 'digital.html' },
-        { src: 'media/kaffebaren/sketch.webp', cap: 'Poster sketch, 2021', w: 900, h: 1248, href: 'project.html?id=kaffebaren' },
+        { src: 'media/breadbykaerup/sign.webp', cap: 'My logo for BreadByKaerup, out on the street', w: 900, h: 1600, href: 'project.html?id=breadbykaerup' },
+        { src: 'media/digital/posters/dream-1.webp?v=2', cap: 'A poster for my sister', w: 1300, h: 1734, href: 'digital.html' },
+        { src: 'media/kaffebaren/poster-0.webp', cap: 'A café poster for Kaffebaren', w: 800, h: 1120, href: 'project.html?id=kaffebaren' },
         { src: 'media/about/mobile.webp', cap: 'Papier-mâché and crochet mobile', w: 1012, h: 1100 },
         { src: 'media/about/jacket.webp', cap: 'A hand-painted leather jacket', w: 825, h: 1100, href: 'clothing.html' },
         { src: 'media/about/mug-butterflies.webp', cap: 'Ceramics', w: 825, h: 1100 },
@@ -738,7 +768,7 @@ window.SITE = {
       { title: 'Around the site', items: [
         { id: 'logo', title: 'The logo', hint: 'Say hi to her.', how: 'Hover over the portrait in the top-left corner, or tap it on a phone, and she winks and sticks her tongue out.' },
         { id: 'arcade', title: 'The arcade', hint: 'Insert coin.', how: 'On the games page the game hides behind INSERT COIN. And the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes the cabinet glow in rainbow colours.', href: 'games.html' },
-        { id: 'phone', title: 'The phone', hint: 'She is watching the send button.', how: 'On the contact page her face winks when you are about to send a message, and blows a kiss once it is sent.', href: 'contact.html' },
+        { id: 'phone', title: 'The phone', hint: 'She is watching the send button.', how: 'On the contact page her face winks when you are about to send, and blows a kiss once your message is ready.', href: 'contact.html' },
         { id: 'camera', title: 'The camera', hint: 'Say cheese.', how: 'Open a photo on the Photo & video page and the camera flashes.', href: 'photo.html' },
         { id: 'notebook', title: 'The notebook', hint: 'Look closely at the pages.', how: 'There is a coffee ring on one page, and a doodle that draws itself in the margin of another.', href: 'sketchbook.html' }] }]
   },

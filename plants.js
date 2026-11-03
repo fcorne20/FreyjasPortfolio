@@ -20,7 +20,8 @@ const PLANTS = {"pothos": {"x": 200, "y": 480, "w": 1400, "h": 2820, "hit": "dat
         th: 0, om: 0, k: 70 + Math.random() * 50 })) };
     P.holes.onload = P.atlas.onload = () => { if (++P.n === 2) prep(P); };
     const setSrc = () => { const d = document.documentElement.classList.contains('day'); P.n = 0;
-      P.holes.src = d ? `anim/day/plants/${name}_holes.webp` : m.holes; P.atlas.src = d ? `anim/day/plants/${name}_atlas.webp` : m.atlas; };
+      const h = window.__roomHalf ? 'half/' : '', v = h ? '?v=20261103a' : ''; P.mul = h ? 2 : 1;   // half-size pictures: every atlas position is in full-size pixels, so scale twice as much
+      P.holes.src = (d ? 'anim/day/plants/' : 'anim/plants/') + h + `${name}_holes.webp` + v; P.atlas.src = (d ? 'anim/day/plants/' : 'anim/plants/') + h + `${name}_atlas.webp` + v; };
     P.load = setSrc; document.addEventListener('roomday', () => { if (P.started) setSrc(); });
     const hi = new Image(); hi.onload = () => {
       const c = document.createElement('canvas'); c.width = P.hw = hi.width; c.height = P.hh = hi.height;
@@ -34,7 +35,7 @@ const PLANTS = {"pothos": {"x": 200, "y": 480, "w": 1400, "h": 2820, "hit": "dat
   const shrink = (img, k) => createImageBitmap(img, { resizeWidth: Math.max(1, Math.round(img.naturalWidth * k)),
     resizeHeight: Math.max(1, Math.round(img.naturalHeight * k)), resizeQuality: 'high', premultiplyAlpha: 'premultiply' });
   async function prep(P) { if (P.n < 2 || !P.s) return; const k = P.s;
-    const [a, b] = await Promise.all([shrink(P.holes, k), shrink(P.atlas, k)]);
+    const [a, b] = await Promise.all([shrink(P.holes, k * (P.mul || 1)), shrink(P.atlas, k * (P.mul || 1))]);
     if (k !== P.s) return;                       // resized again meanwhile
     P.sHoles = a; P.sAtlas = b; P.sk = k; }
   const fit = () => { const d = devicePixelRatio || 1;

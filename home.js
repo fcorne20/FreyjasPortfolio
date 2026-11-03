@@ -94,7 +94,7 @@
   ];
   const crate = $('#music-crate'), rpHit = $('#rp-hit');
   crate.innerHTML = `<p class="crate-title">Pick a record</p>${TRACKS.map((t, i) => `<button class="sleeve" data-i="${i}" style="--c:${t.col}"><span class="disc"></span><b>${esc(t.name)}</b><small>${esc(t.sub)}</small></button>`).join('')}
-    <button class="stop" hidden>Stop the music</button><p class="crate-note">Made in your browser — no copyright, just vibes.</p>`;
+    <button class="stop" hidden>Stop the music</button><p class="crate-note">Made in your browser. No copyright, just vibes.</p>`;
   let audio = null;
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function play(i) {
@@ -136,7 +136,8 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !crate.hidden) { crateOpen(false); rpHit.focus(); } });
 
   /* ---------- pin your drawing: it leaves the room and follows you around the site (site.js) ---------- */
-  const paperImg = new Image(); paperImg.src = 'img/paper.jpg?v=1';   // the pinned copy keeps the paper texture
+  const paperImg = new Image();   // the pinned copy keeps the paper texture; fetched the first time a marker is picked up
+  $$('.pen-hit').forEach(b => b.addEventListener('pointerdown', () => { if (!paperImg.getAttribute('src')) paperImg.src = 'img/paper.jpg?v=1'; scene.classList.add('paper-ready'); }));
   $('#pen-tools').addEventListener('click', e => {
     if (!e.target.dataset || e.target.dataset.act !== 'pin') return;
     const ink = $('#ink'); if (!window.__pen || !window.__pen.strokes.length) { e.target.textContent = 'Draw something first'; setTimeout(() => e.target.textContent = 'Pin it', 1400); return; }
@@ -207,18 +208,27 @@
     const nightBg = { src: bg.dataset.src, srcset: bg.dataset.srcset };
     const dayBg = { src: nightBg.src.replace('Portfolio_4k-2_transparent', 'Portfolio_day_transparent'), srcset: nightBg.srcset.replace(/Portfolio_4k-2_transparent/g, 'Portfolio_day_transparent') };
     const imgs = $$('img[data-src]', scene).filter(i => i !== bg);
-    imgs.forEach(i => { i.dataset.night = i.dataset.src; i.dataset.day = 'anim/day/' + i.dataset.src.match(/([^/?]+)\.webp/)[1] + '.webp'; });
+    imgs.forEach(i => { i.dataset.night = window.roomSrc(i.dataset.src, false); i.dataset.day = window.roomSrc(i.dataset.src, true); });   // same size choice as the first load
     const apply = on => {
       const b = on ? dayBg : nightBg; if (bg.getAttribute('srcset') !== b.srcset) { bg.setAttribute('srcset', b.srcset); bg.setAttribute('src', b.src); }
       imgs.forEach(i => { const v = on ? i.dataset.day : i.dataset.night; if (i.getAttribute('src') !== v) i.setAttribute('src', v); });
       mb.setAttribute('aria-pressed', on);
     };
     if (html.classList.contains('day')) apply(true);
-    mb.addEventListener('click', e => { e.preventDefault(); e.stopPropagation();
-      const on = !html.classList.contains('day');
-      // a short soft fade over the room while the pictures swap
-      scene.classList.add('daynight'); setTimeout(() => { html.classList.toggle('day', on); apply(on);
-        try { sessionStorage.setItem('room-day', on ? '1' : ''); } catch (er) {}
-        document.dispatchEvent(new CustomEvent('roomday', { detail: on }));
-        setTimeout(() => scene.classList.remove('daynight'), 60); }, 280); }); })();
+    // Fetch and decode every picture of the other version BEFORE swapping, then swap them all in the same frame.
+    // (Swapping first let each picture pop in on its own as it arrived: on a phone that showed a patchwork of day and night.)
+    const ready = src => new Promise(res => { const i = new Image(); i.decoding = 'async';
+      if (src.srcset) { i.sizes = bg.getAttribute('sizes'); i.srcset = src.srcset; } i.src = src.src || src;
+      (i.decode ? i.decode() : new Promise((ok, no) => { i.onload = ok; i.onerror = no; })).then(res, res); });
+    const extras = on => (on ? ['anim/day/haand.webp', 'anim/day/arm.webp', 'anim/day/arm_patch.webp'] : [$('#hand').dataset.src, 'anim/arm.webp', 'anim/arm_patch.webp']);   // drawn by room.js
+    let busy = false;
+    mb.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (busy) return; busy = true;
+      const on = !html.classList.contains('day'), t0 = performance.now();
+      scene.classList.add('daynight');   // a short soft fade over the room while the other pictures load
+      const all = [ready(on ? dayBg : nightBg), ...imgs.map(i => ready(on ? i.dataset.day : i.dataset.night)), ...extras(on).map(ready)];
+      Promise.race([Promise.all(all), new Promise(r => setTimeout(r, 6000))]).then(() => {
+        setTimeout(() => { html.classList.toggle('day', on); apply(on);
+          try { sessionStorage.setItem('room-day', on ? '1' : ''); } catch (er) {}
+          document.dispatchEvent(new CustomEvent('roomday', { detail: on }));
+          setTimeout(() => { scene.classList.remove('daynight'); busy = false; }, 60); }, Math.max(0, 280 - (performance.now() - t0))); }); }); })();
 })();

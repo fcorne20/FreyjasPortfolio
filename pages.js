@@ -10,7 +10,7 @@
     <h1>${title}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</header>`;
   const years = j => `${esc(j.start)}${j.end && j.end !== j.start ? '–' + esc(j.end) : ''}`;
   const tiles = (list, kind, opts = {}) => list.map((w, i) => `<button class="tile" data-i="${i}">
-      <div class="frame"><img src="${imgOf(w, kind, w.ratio)}" alt="${esc(w.title)}" loading="lazy" style="aspect-ratio:${w.ratio || 1}">${w.video ? fakeVideo(w.title) : ''}${w.process ? '<span class="has-process">Process</span>' : ''}</div>
+      <div class="frame"><img src="${w.thumb || imgOf(w, kind, w.ratio)}" alt="${esc(w.title)}" loading="lazy" decoding="async" style="aspect-ratio:${w.ratio || 1}">${w.video ? fakeVideo(w.title) : ''}${w.process ? '<span class="has-process">Process</span>' : ''}</div>
       <div class="cap"><b>${esc(w.title)}</b>${opts.cap ? ' · ' + esc(opts.cap(w)) : ''}</div></button>`).join('');
   const bindLightbox = (root, list, kind, cap) => $$('.tile', root).forEach(t => t.addEventListener('click', () =>
     lightbox(list.map(w => ({ src: imgOf(w, kind, w.ratio), title: w.title, caption: cap ? cap(w) : '', video: w.video, videoSrc: w.videoFile, steps: w.process })), +t.dataset.i)));
@@ -21,9 +21,9 @@
   const R = {
     /* ---------- red binder: projects overview ---------- */
     projects() {
-      document.title = 'Projects — ' + P.short;
+      document.title = 'Projects | ' + P.short;
       const f0 = param('filter') || 'all';
-      set(`${head('The red binder', 'Projects', 'Interaction design, graphic design, research and games — from an AI writing tool and a co-op game to a bakery\'s identity, café posters and a wildlife network\'s logo. Pick a tab to filter.', back)}
+      set(`${head('The red binder', 'Projects', 'Interaction design, graphic design, research and games: from an AI writing tool and a co-op game to a bakery\'s identity, café posters and a wildlife network\'s logo. Pick a tab to filter.', back)}
         <div class="wrap"><div class="binder">
           <div class="rings" aria-hidden="true"></div>
           <div class="stack" role="toolbar" aria-label="Filter projects">
@@ -53,7 +53,7 @@
     /* ---------- one project (case study) ---------- */
     project(meta) {
       // meta: a page that borrows the case-study layout without being one of the projects (Behind the portfolio)
-      const list = S.projects, p = meta || projectById(param('id')) || list[0]; document.title = p.title + ' — ' + P.short;
+      const list = S.projects, p = meta || projectById(param('id')) || list[0]; document.title = p.title + ' | ' + P.short;
       const ordered = [...list.filter(x => x.featured).sort((a, b) => a.order - b.order), ...(p.featured ? [] : [p])];
       const i = Math.max(0, ordered.indexOf(p)), prev = ordered[(i - 1 + ordered.length) % ordered.length], next = ordered[(i + 1) % ordered.length];
       const parent = p.parentJob && jobById(p.parentJob);
@@ -72,7 +72,7 @@
           if (label.video) return `<figure class="slot real clip"><div class="slot-img" style="aspect-ratio:${label.w / label.h}"><video poster="${label.poster || ''}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(label.cap || 'video')}"><source src="${label.video.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${label.video}" type="video/mp4"></video></div>
             ${label.cap ? `<figcaption>${esc(label.cap)}</figcaption>` : ''}</figure>`;
           const r = label.tile ? 1 : label.natural || label.cut ? label.w / label.h : ratio;
-          return `<figure class="slot real${label.cut ? ' cutout' : ''}${label.tile ? ' tile' : ''}${label.fill ? ' fill' : ''}${label.natural ? ' nat' : ''}${label.show === 'whole' ? ' whole' : ''}${label.small ? ' small' : ''}"><button class="slot-img" type="button" style="aspect-ratio:${r}" data-src="${label.src}" data-cap="${esc(label.cap || '')}" aria-label="Enlarge: ${esc(label.cap || 'image')}">
+          return `<figure class="slot real${label.cut ? ' cutout' : ''}${label.tile ? ' tile' : ''}${label.fill ? ' fill' : ''}${label.natural ? ' nat' : ''}${label.show === 'whole' ? ' whole' : ''}${label.dark ? ' dark' : ''}${label.small ? ' small' : ''}"><button class="slot-img" type="button" style="aspect-ratio:${r}" data-src="${label.src}" data-cap="${esc(label.cap || '')}" aria-label="Enlarge: ${esc(label.cap || 'image')}">
             <img src="${label.src}" alt="${esc(label.alt || label.cap || '')}" loading="lazy" width="${label.w}" height="${label.h}"${label.pos ? ` style="object-position:${label.pos}"` : ''}></button>
             ${label.cap ? `<figcaption>${esc(label.cap)}</figcaption>` : ''}</figure>`;
         }
@@ -96,7 +96,7 @@
       // even rows: 4 pictures side by side, 6 as two rows of 3
       function cols(a) { const n = a.length; return n === 4 ? '--cols:4' : n === 6 ? '--cols:3' : n === 2 ? '--cols:2' : n === 5 ? '--cols:6' : n === 3 ? '--cols:3' : ''; }   // 5 = three on top, two below
       // a quote from a client: chat bubble for a message, editorial quote for a recommendation
-      function testi(t) { return `<figure class="cs-testimonial${t.style === 'letter' ? ' letter' : ''}"><blockquote><p>${esc(t.text)}</p></blockquote><figcaption>— ${esc(t.by)}</figcaption></figure>`; }
+      function testi(t) { return `<figure class="cs-testimonial${t.style === 'letter' ? ' letter' : ''}"><blockquote><p>${esc(t.text)}</p></blockquote><figcaption>${esc(t.by)}</figcaption></figure>`; }
       const r = p.result;
       // each case study gets its own picture rhythm, so they don't all read the same
       const L = p.layout || ({ bewrite: 'split', eggventures: 'bleed', trekanten: 'collage', rotatris: 'split', breadbykaerup: 'collage', emojis: 'classic' })[p.id] || 'classic';
@@ -157,8 +157,8 @@
             return `<${tag} class="jp ${s.kind}" style="${st}" ${s.href ? `href="${s.href}"` : 'tabindex="0"'} aria-label="${esc(s.label)}"><span class="jp-tip">${esc(s.label)}</span>${s.kind === 'mum' ? '<i aria-hidden="true">♥</i>' : ''}</${tag}>`; }).join('')}</div>
           <div class="journey-years" aria-hidden="true">${years.map(y => `<span style="left:${pc(y * 12)}">${y}</span>`).join('')}</div>
           <div class="journey-key" aria-hidden="true"><span class="study">Studying</span><span class="work">Work leave</span><span class="mum">Maternity leave</span></div></figure>`; };
-      document.title = 'Study & work — ' + P.short; document.documentElement.style.setProperty('--accent', 'var(--green)');
-      set(`${head('The green binder', 'Study &amp; work', 'Where I have studied, worked and taught — newest first.', back)}
+      document.title = 'Study & work | ' + P.short; document.documentElement.style.setProperty('--accent', 'var(--green)');
+      set(`${head('The green binder', 'Study &amp; work', 'Where I have studied, worked and taught, newest first.', back)}
         <div class="wrap"><ol class="timeline">${S.experience.map(j => `<li class="${j.kind === 'education' ? 'edu' : ''} reveal">
           <div class="when">${years(j)}</div><div><h3>${esc(j.role)}<span class="kind-badge">${j.kind === 'education' ? 'Study' : 'Work'}</span></h3>
           <div class="place">${esc(j.place)}</div><p>${esc(j.summary)}</p>${j.journey ? journey(j.journey) : ''}
@@ -171,14 +171,14 @@
     },
 
     job() {
-      const j = jobById(param('id')) || S.experience.find(x => x.page); document.title = j.place + ' — ' + P.short;
+      const j = jobById(param('id')) || S.experience.find(x => x.page); document.title = j.place + ' | ' + P.short;
       document.documentElement.style.setProperty('--accent', 'var(--green)');
       const words = ((S.about || {}).words || []).filter(w => (w.role || '').split(' · ').pop() === j.place);   // recommendations from people I worked with there
       const subs = S.projects.filter(p => p.parentJob === j.id).concat((j.projects || []).map(projectById).filter(p => p && p.parentJob !== j.id));
       set(`<header class="page-head wrap">${crumbs([['Study & work', 'experience.html'], [j.place]])}<div class="eyebrow">${years(j)}</div>
-          <h1>${esc(j.role)}</h1><p class="lead">${esc(j.place)} — ${esc(j.summary)}</p></header>
+          <h1>${esc(j.role)}</h1><p class="lead">${esc(j.place)}: ${esc(j.summary)}</p></header>
         <div class="wrap">${j.photos ? `<div class="media-row job-photos">${j.photos.map(src => `<button type="button" class="ph"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>`
-          : `<div class="media-row">${[1, 2, 3].map(k => `<div class="ph"><img src="${ph(j.id + k, k === 2 ? 'photo' : 'art', 4 / 3)}" alt="" loading="lazy"></div>`).join('')}</div>`}
+          : ''}   <!-- no photos for this job: no row of pictures (no placeholders) -->
           ${j.made ? `<section class="p-section"><div><h2>Made here</h2></div><div class="job-made">${j.made.map(m => `<a class="job-made-item" href="${m.href}"><img src="${m.img}" alt="" loading="lazy"><span><small>${esc(m.meta)}</small><b>${esc(m.title)}</b><span>${esc(m.text)}</span><em>See it in Digital art →</em></span></a>`).join('')}</div></section>` : ''}
           ${words.length ? `<section class="p-section"><div><h2>In their words</h2></div><div class="words job-words">${words.map(w => `<figure><blockquote><p>“${esc(w.text)}”</p></blockquote>
             <figcaption><b>${esc(w.name)}</b><span>${esc(w.role)}</span>${w.translated ? '<span>Translated from Danish</span>' : ''}
@@ -192,7 +192,7 @@
 
     /* ---------- art: the way into everything made by hand ---------- */
     art() {
-      document.title = 'Art — ' + P.short; document.body.classList.add('gallery'); document.documentElement.style.setProperty('--accent', 'var(--orange)');
+      document.title = 'Art | ' + P.short; document.body.classList.add('gallery'); document.documentElement.style.setProperty('--accent', 'var(--orange)');
       const A = S.artIndex, n = { paintings: S.art.works.length, digital: S.digital.works.length + Object.keys(S.digital.posters || {}).length };
       set(`${head(A.eyebrow, 'Art', A.intro, back)}
         <div class="wrap"><div class="art-doors">${A.doors.map(d => `<a class="door door-${d.id}" href="${d.href}">
@@ -211,15 +211,18 @@
 
     /* ---------- canvas: the paintings ---------- */
     paintings() {
-      document.title = 'Paintings — ' + P.short; document.body.classList.add('gallery'); document.documentElement.style.setProperty('--accent', 'var(--orange)');
+      document.title = 'Paintings | ' + P.short; document.body.classList.add('gallery'); document.documentElement.style.setProperty('--accent', 'var(--orange)');
       const works = S.art.works;
       // every piece on the wall points back to a painting and to the moment in its process
       const SIZE = { big: [2, 5], tall: [1, 4], p: [1, 3], s: [1, 2], l: [2, 3] };
-      const items = (S.art.wall || []).map(([title, file, size = 'p', col, row]) => { const w = works.find(x => x.title === title); if (!w) return null;
+      const items = (S.art.wall || []).map(([title, file, size = 'p', col, row]) => {
+        if (!title) return { blank: file, size, span: SIZE[size] || SIZE.p, col, row };   // a plain breathing tile
+        const w = works.find(x => x.title === title); if (!w) return null;
         const k = w.process.findIndex(s => s[0].split('/').pop().split('?')[0].replace(/\.(webp|mp4)$/, '') === file);
         return k < 0 ? null : { w, k, src: w.process[k][0], label: w.process[k][1], size, span: SIZE[size] || SIZE.p, col, row }; }).filter(Boolean)
         .sort((a, b) => (a.row || 0) - (b.row || 0) || (a.col || 0) - (b.col || 0));   // reading order, which is also the order on phones
-      const piece = (it, i) => { const clip = /\.mp4$/.test(it.src), last = it.k === it.w.process.length - 1;
+      const piece = (it, i) => { if (it.blank) return `<div class="wall-rest is-${it.blank}" style="--w:${it.span[0]};--h:${it.span[1]};--c:${it.col};--r:${it.row}" aria-hidden="true">${it.blank === 'note' ? `<p>${esc(S.art.note || '')}</p>` : ''}</div>`;
+        const clip = /\.mp4$/.test(it.src), last = it.k === it.w.process.length - 1;
         const what = clip ? 'Clip' : last ? (it.w.status || 'Finished') : /^Detail|close up/i.test(it.label) ? 'Detail' : 'Process';
         return `<button type="button" class="piece${clip ? ' clip' : ''} is-${it.size}" data-i="${i}" aria-label="${esc(it.w.title + ', ' + it.label)}"
           style="--w:${it.span[0]};--h:${it.span[1]}${it.col ? `;--c:${it.col};--r:${it.row}` : ''}">
@@ -228,16 +231,14 @@
           <span class="piece-cap"><b>${esc(it.w.title)}</b><small>${esc(what)}${it.w.year ? ' · ' + it.w.year : ''}</small></span></button>`; };
       set(`${head('The canvas', 'Paintings', S.art.intro, back)}
         <div class="wrap"><div class="art-grid-box"><div class="art-grid">${items.map(piece).join('')}</div></div>
-          <section class="p-section art-index"><div><h2>The paintings</h2></div><ol class="art-list">${works.map((w, i) => `<li><button type="button" data-w="${i}"><span>${esc(w.title)}</span><small>${[w.year, w.status].filter(Boolean).join(' · ')}</small></button></li>`).join('')}</ol></section>
           ${artExits('paintings')}</div>`);
       // open the painting in the big view, at the moment that was clicked
       const lbList = works.map(w => ({ src: w.img, title: w.title, caption: ' ' + [w.year, w.status, w.medium, w.size].filter(Boolean).join(' · '), steps: w.process }));
       const open = (wi, k) => { lightbox(lbList, wi); if (k != null) requestAnimationFrame(() => { const s = document.querySelector('.lb-steps-row button[data-k="' + k + '"]'); s && s.click(); }); };
       $$('.piece', app).forEach(b => b.addEventListener('click', () => { const it = items[+b.dataset.i]; open(works.indexOf(it.w), it.k); }));
-      $$('.art-list button', app).forEach(b => b.addEventListener('click', () => open(+b.dataset.w)));
       // phones: two columns, no stretching. Single-column pieces go in pairs of the same height (the two clips pair up),
       // and a wide piece only comes in when the row above is level
-      const packPhone = () => { const g = $('.art-grid', app); if (!g) return; const ps = [...g.querySelectorAll('.piece')];
+      const packPhone = () => { const g = $('.art-grid', app); if (!g) return; const ps = [...g.querySelectorAll('.piece, .wall-rest.is-note')];   // the note pairs up like a painting; other plain tiles are left out
         if (!matchMedia('(max-width: 700px)').matches) { ps.forEach(e => { e.style.gridColumn = e.style.gridRow = ''; e.hidden = false; }); return; }
         let row = 1, single = null, clip = null; const wide = [];
         const place = (e, col, w, h) => { e.hidden = false; e.style.gridColumn = `${col} / span ${w}`; e.style.gridRow = `${row} / span ${h}`; };
@@ -258,17 +259,20 @@
 
     /* ---------- poster: digital art ---------- */
     digital() {
-      document.title = 'Digital art — ' + P.short; const daylight = document.documentElement.classList.contains('day'); document.body.classList.add(daylight ? 'daysky' : 'dark');
+      document.title = 'Digital art | ' + P.short; const daylight = document.documentElement.classList.contains('day'); document.body.classList.add(daylight ? 'daysky' : 'dark');
       set(`<div class="stars" aria-hidden="true"></div><canvas class="star-canvas" aria-hidden="true"></canvas>
         ${head('The poster', 'Digital art', S.digital.intro, back)}
-        <div class="wrap"><div class="art-grid-box"><div class="line-grid">${(S.digital.grid || S.digital.works.map((w, i) => [i, 1, 4])).map(([what, w, h, c, r]) => {
-          const pos = `--w:${w};--h:${h}${c ? `;--c:${c};--r:${r}` : ''}`;
+        <div class="wrap"><div class="art-grid-box"><div class="line-grid">${(S.digital.grid || S.digital.works.map((w, i) => [i, 1, 4])).map(([what, w, h, c, r], n, all) => {
+          // place on phones: the position of this tile in gridMobile (counting repeats of the same plain tile in order)
+          const mob = S.digital.gridMobile || [], seenBefore = all.slice(0, n).filter(x => x[0] === what).length;
+          let o = -1; for (let k = 0, hit = 0; k < mob.length; k++) if (mob[k] === what && hit++ === seenBefore) { o = k; break; }
+          const pos = `--w:${w};--h:${h}${c ? `;--c:${c};--r:${r}` : ''};--o:${o < 0 ? 999 : o}`;
           if (typeof what === 'string' && what.startsWith('poster:')) { const id = what.slice(7), ps = (S.digital.posters || {})[id]; if (!ps) return '';
             const tag = ps.href ? 'a' : 'button', open = ps.href ? `a href="${ps.href}" data-cursor="See the project"` : 'button type="button"';
-            return `<${open} class="piece poster-piece${ps.href ? ' is-link' : ''}${ps.fit === 'contain' ? ' fit-contain' : ''}${ps.imgs.length > 1 ? ' cycles' : ''}" data-poster="${id}" aria-label="${esc(ps.title + (ps.from ? ', from the ' + ps.from + ' project' : ''))}" style="${pos}">
-              ${ps.imgs.map((src, k) => `<img src="${src}" alt="" loading="lazy"${k ? '' : ' class="on"'}>`).join('')}
-              ${ps.imgs.length > 1 ? `<span class="cw-dots" aria-hidden="true">${ps.imgs.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}
-              <span class="piece-cap"><b>${esc(ps.title)}</b><small>${ps.from ? esc(ps.from) + ' · See the project →' : ps.imgs.length > 1 ? ps.imgs.length + ' colourways' : 'Poster'}</small></span></${tag}>`; }
+            return `<${open} class="piece poster-piece${ps.href ? ' is-link' : ''}${ps.fit === 'contain' ? ' fit-contain' : ''}${ps.imgs.length > 1 && !ps.still ? ' cycles' : ''}" data-poster="${id}" aria-label="${esc(ps.title + (ps.from ? ', from the ' + ps.from + ' project' : ''))}" style="${pos}">
+              ${(ps.still ? ps.imgs.slice(0, 1) : ps.imgs).map((src, k) => `<img src="${src}" alt="" loading="lazy"${k ? '' : ' class="on"'}>`).join('')}
+              ${ps.imgs.length > 1 && !ps.still ? `<span class="cw-dots" aria-hidden="true">${ps.imgs.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}
+              <span class="piece-cap"><b>${esc(ps.title)}</b><small>${ps.from ? esc(ps.from) + ' · See the project →' : ps.still ? esc(ps.medium || '') : ps.imgs.length > 1 ? ps.imgs.length + ' colourways' : 'Poster'}</small></span></${tag}>`; }
           if (typeof what === 'string') return `<div class="line-rest is-${what}" style="${pos}" aria-hidden="true">${what === 'note' ? `<p>${esc(S.digital.note || '')}</p>` : ''}</div>`;
           const wk = S.digital.works[what]; if (!wk) return '';
           return `<button type="button" class="piece line-piece" data-i="${what}" aria-label="${esc(wk.title)}" style="${pos}">
@@ -279,7 +283,7 @@
       // posters: the big view shows every colourway, starting with the one on screen
       $$('.poster-piece:not(.is-link)', app).forEach(b => b.addEventListener('click', () => { const ps = S.digital.posters[b.dataset.poster], n = ps.imgs.length;
         const k = Math.max(0, [...b.querySelectorAll('img')].findIndex(i => i.classList.contains('on')));
-        lightbox(ps.imgs.map((src, j) => ({ src, title: ps.title, caption: ' ' + [ps.year, ps.medium, n > 1 ? `colourway ${j + 1} of ${n}` : ''].filter(Boolean).join(' · ') + (ps.story ? ' — ' + ps.story : '') })), k); }));
+        lightbox(ps.imgs.map((src, j) => ({ src, title: ps.title, caption: ' ' + (ps.caps ? ps.caps[j] : [ps.year, ps.medium, n > 1 ? `colourway ${j + 1} of ${n}` : ''].filter(Boolean).join(' · ')) + (ps.story ? '. ' + ps.story : '') })), k); }));
       // colourways change slowly, one tile at a time, only while on screen
       if (!reduce) { const cyc = $$('.poster-piece.cycles', app), seen = new Set();
         if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { threshold: .4 }); cyc.forEach(c => io.observe(c)); }
@@ -320,22 +324,39 @@
 
     /* ---------- notebook: page-turning scrapbook ---------- */
     sketchbook() {
-      document.title = 'Notebook — ' + P.short;
+      document.title = 'Notebook | ' + P.short;
       const pages = S.sketchbook;
       const item = (it, pi) => {
         if (it.type === 'title') return `<p class="nb-title">${esc(it.text)}</p>`;
         if (it.type === 'note') return `<p class="nb-note">${esc(it.text)}</p>`;
         if (it.type === 'poem') return `<p class="nb-poem">${esc(it.text)}</p>`;
-        if (it.type === 'drawing') return `<figure class="nb-drawing"><img src="${it.img || ph(it.seed || pi, 'sketch', 4 / 3)}" alt="${esc(it.label)}"><figcaption>${esc(it.label)}</figcaption></figure>`;
-        if (it.type === 'polaroid') return `<figure class="polaroid"><img src="${it.img || ph(it.seed || pi, 'photo', 1)}" alt="${esc(it.label)}"><figcaption>${esc(it.label)}</figcaption></figure>`;
+        // a sketch can link to the finished piece it became
+        const link = it.href ? ` <a class="nb-link" href="${it.href}">${esc(it.link || 'See the finished piece')} →</a>` : '';
+        if (it.type === 'drawing') return `<figure class="nb-drawing"><img src="${it.img || ph(it.seed || pi, 'sketch', 4 / 3)}" alt="${esc(it.label)}" loading="lazy"><figcaption>${esc(it.label)}${link}</figcaption></figure>`;
+        if (it.type === 'polaroid') return `<figure class="polaroid"><img src="${it.img || ph(it.seed || pi, 'photo', 1)}" alt="${esc(it.label)}" loading="lazy"><figcaption>${esc(it.label)}${link}</figcaption></figure>`;
         return '';
       };
+      // scrapbook pages: every item is placed by x / y / w in % of the page width (cqw), tilted by r degrees
+      const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z"/></svg>';
+      const ARROW = '<svg viewBox="0 0 100 50" aria-hidden="true"><path d="M4 38 C30 8 62 6 90 24" fill="none" stroke="#c23a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M78 14 L92 25 L76 32" fill="none" stroke="#c23a2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const piece = (it, k) => {
+        const pos = `left:${it.x}%;top:${(it.y * .71).toFixed(2)}%;width:${it.w}%;--r:${it.r || 0}deg;z-index:${k + 1}`;   // the page is .71 as wide as it is tall
+        const link = it.href ? `<a class="nb-link" href="${it.href}">${esc(it.link || 'See the finished piece')} →</a>` : '';
+        const cap = it.cap || link ? `<figcaption>${esc(it.cap || '')}${link}</figcaption>` : '';
+        if (it.t === 'photo') return `<figure class="sb sb-photo" style="${pos}"><img src="${it.img}" alt="${esc(it.cap || '')}" loading="lazy" decoding="async">${cap}</figure>`;
+        if (it.t === 'pol') return `<figure class="sb sb-pol" style="${pos}"><img src="${it.img}" alt="${esc(it.cap || '')}" loading="lazy" decoding="async">${cap}</figure>`;
+        if (it.t === 'note') return `<p class="sb sb-note" style="${pos}">${esc(it.text)}</p>`;
+        if (it.t === 'title') return `<p class="sb sb-title" style="${pos}">${esc(it.text)}</p>`;
+        if (it.t === 'star') return `<span class="sb sb-star" style="${pos}">${STAR}</span>`;
+        if (it.t === 'arrow') return `<span class="sb sb-arrow" style="${pos}">${ARROW}</span>`;
+        return ''; };
+      const content = (pg, pi) => pg.collage ? pg.items.map(piece).join('') : pg.items.map(it => item(it, pi)).join('');
       // SURPRISE: a coffee ring on one page and a tiny doodle that draws itself in the margin of another
       const extra = pi => pi === 4 ? '<span class="coffee-ring" aria-hidden="true"></span>' : pi === 6
         ? `<svg class="doodle" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 60 C20 20 40 20 46 50 S70 70 78 36 C82 20 100 18 110 34" fill="none" stroke="#c23a2b" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="34" r="4" fill="#c23a2b"/></svg>` : '';
       const pageHtml = (pi, side) => pi < 0 || pi >= pages.length ? `<div class="page ${side} blank"></div>`
-        : `<div class="page ${side}" data-p="${pi}">${pages[pi].items.map(it => item(it, pi)).join('')}${extra(pi)}<span class="pno hand">${pi + 1}</span></div>`;
-      set(`${head('The notebook', 'Drawings, poems &amp; half-ideas', 'A scrapbook of unfinished things. Turn the pages — click the corners, use the arrows or swipe.', back)}
+        : `<div class="page ${side}${pages[pi].collage ? ' collage' : ''}" data-p="${pi}">${content(pages[pi], pi)}${extra(pi)}<span class="pno hand">${pi + 1}</span></div>`;
+      set(`${head('The notebook', 'Drawings, sketches &amp; half-ideas', 'A scrapbook of unfinished things. Turn the pages: click the corners, use the arrows or swipe.', back)}
         <div class="wrap"><p style="text-align:right"><button class="chip" id="nb-all" aria-pressed="false">View all pages</button></p>
           <div class="book-wrap"><div class="book" id="book"></div></div>
           <div class="book-ctrl"><button id="nb-prev" aria-label="Previous pages">←</button><span class="count" id="nb-count"></span><button id="nb-next" aria-label="Next pages">→</button></div>
@@ -375,7 +396,7 @@
 
     /* ---------- arcade: the two game projects ---------- */
     games() {
-      document.title = 'Games — ' + P.short; document.body.classList.add('arcade');
+      document.title = 'Games | ' + P.short; document.body.classList.add('arcade');
       const games = S.projects.filter(p => p.tags.includes('games'));
       set(`<div class="wrap" style="padding-top:clamp(28px,5vw,64px)">${crumbs([['Projects', 'projects.html'], ['Games']])}
         <div class="cabinet">
@@ -384,7 +405,7 @@
             <div class="label">${p.cardVideo ? `<video class="card-clip" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"><source src="${p.cardVideo.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${p.cardVideo}" type="video/mp4"></video>` : `<img src="${imgOf(p, 'art', 4 / 3)}" alt="">`}</div><h2>${esc(p.title.toUpperCase())}</h2><p>${esc(p.summary)}</p></a>`).join('')}</div>
           <p class="pixel blink" style="text-align:center;margin-top:44px;color:#ffd36b;font-size:13px"><button id="coin" class="pixel" style="all:unset;cursor:pointer" aria-expanded="false" aria-controls="tt-section">INSERT COIN</button></p>
           <section class="tt-section" id="tt-section" aria-labelledby="tt-h" hidden><h1 id="tt-h">PLAY A ROUND</h1>
-            <p class="tt-intro">The game that started <a href="project.html?id=rotatris">Rotatris</a> — here you rotate with a key instead of a giant controller.</p>
+            <p class="tt-intro">The game that started <a href="project.html?id=rotatris">Rotatris</a>, but here you rotate with a key instead of a giant controller.</p>
             <div class="tt" id="tetris"></div></section></div>
           <p style="margin-top:24px">${back} <a class="chip" href="projects.html">All projects</a></p></div>`);
       // SURPRISE: the Konami code (↑↑↓↓←→←→ B A) makes the cabinet glow in rainbow colours
@@ -402,7 +423,7 @@
 
     /* ---------- clothes rack ---------- */
     clothing() {
-      document.title = 'Clothing — ' + P.short;
+      document.title = 'Clothing | ' + P.short;
       const C = S.clothing, fig = (it, si, k) => `<figure><button type="button" class="costume-open" data-s="${si}" data-k="${k}" aria-label="${esc(it.cap)}">${it.clip
           ? `<video muted loop playsinline preload="none" poster="${it.src}"><source src="${it.clip.replace(/\.mp4(\?|$)/, '.webm$1')}" type="video/webm"><source src="${it.clip}" type="video/mp4"></video>`
           : `<img src="${it.src}" alt="${esc(it.cap)}" loading="lazy">`}</button><figcaption>${esc(it.cap)}</figcaption></figure>`;
@@ -423,16 +444,14 @@
 
     /* ---------- camera ---------- */
     photo() {
-      document.title = 'Photo & video — ' + P.short;
+      document.title = 'Photo & video | ' + P.short;
       const work = S.experience.filter(j => j.tags.includes('photo'));
       set(`${head('The camera', 'Photo &amp; video', S.photo.intro, back)}
-        <div class="wrap"><div class="masonry">${tiles(S.photo.photos, 'photo')}</div>
+        <div class="wrap">${S.photo.photosHeading ? `<h2 class="photo-h">${esc(S.photo.photosHeading)}</h2>` : ''}<div class="masonry">${tiles(S.photo.photos, 'photo')}</div>
           <section class="p-section"><div><h2>Photo, video &amp; social media at work</h2></div><div>
-            ${work.map(j => `<h3>${esc(j.role)} — ${esc(j.place)}</h3><p>${esc(j.summary)}</p>${j.bullets ? `<ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+            ${work.map(j => `<h3>${esc(j.role)}, ${esc(j.place)}</h3><p>${esc(j.summary)}</p>${j.bullets ? `<ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
               ${j.page ? `<p><a href="job.html?id=${j.id}" style="font-weight:800">More about this job →</a></p>` : ''}`).join('')}
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${S.photo.social.map((s, i) => `<div class="phone-frame" style="padding:8px;border-radius:26px;width:100%">
-              <div class="screen" style="min-height:0;border-radius:20px;position:relative"><img src="${ph('social' + i, 'photo', 9 / 16)}" alt="" style="aspect-ratio:9/16;object-fit:cover">${fakeVideo('s' + i)}</div>
-              <p style="color:#fff;margin:8px 4px 2px;font-size:14px"><b>${esc(s.title)}</b><br>${esc(s.note)}</p></div>`).join('')}</div></div></section></div>
+            </div></section></div>
         <div class="flash" aria-hidden="true"></div>`);
       bindLightbox(app, S.photo.photos, 'photo');
       // SURPRISE: a camera-flash every time a photo is opened
@@ -441,17 +460,17 @@
 
     /* ---------- business card: CV ---------- */
     cv() {
-      document.title = 'CV — ' + P.short;
+      document.title = 'CV | ' + P.short;
       const work = S.experience.filter(j => j.kind === 'work'), edu = S.experience.filter(j => j.kind === 'education');
       set(`<header class="page-head wrap no-print">${back}<div class="eyebrow" style="margin-top:28px">The business card</div><h1>CV</h1>
-          <p class="chips"><a class="btn" ${P.cvPdf ? `href="${esc(P.cvPdf)}" download` : 'aria-disabled="true"'}>Download CV (PDF)${P.cvPdf ? '' : ' — soon'}</a>
+          <p class="chips"><a class="btn" ${P.cvPdf ? `href="${esc(P.cvPdf)}" download` : 'aria-disabled="true"'}>Download CV (PDF)${P.cvPdf ? '' : ' (soon)'}</a>
           <a class="btn ghost" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn ghost" href="mailto:${esc(P.email)}">Email me</a>
           <button class="btn ghost" onclick="print()">Print</button></p></header>
         <div class="wrap"><article class="cv flip-in"><div class="cv-grid">
           <aside><h1 style="font-size:40px">${esc(P.name)}</h1><p class="hand" style="font-size:24px;margin-top:-6px">${esc(P.titles.join(' · '))}</p>
             <p>${esc(P.intro)}</p><p><b>Contact</b><br><a href="mailto:${esc(P.email)}">${esc(P.email)}</a><br>${esc(P.location)}</p>
             ${Object.entries(S.skills).map(([k, v]) => `<h2>${esc(k)}</h2><p class="chips">${v.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</p>`).join('')}</aside>
-          <div><h2>Experience</h2>${work.map(j => `<div class="item"><b>${esc(j.place)} — ${esc(j.role)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
+          <div><h2>Experience</h2>${work.map(j => `<div class="item"><b>${esc(j.place)}, ${esc(j.role)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
             <h2>Education</h2>${edu.map(j => `<div class="item"><b>${esc(j.role)}, ${esc(j.place)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
             ${(S.recognition || []).length ? `<h2>Recognition</h2>${S.recognition.map(([t, d, u]) => `<div class="item"><b>${u ? `<a href="${u}">${esc(t)}</a>` : esc(t)}</b><p style="margin:4px 0 0">${esc(d)}</p></div>`).join('')}` : ''}
             <h2>Selected projects</h2>${S.projects.filter(p => p.featured && !p.placeholder).sort((a, b) => a.order - b.order).map(p => { const out = (p.inShort || []).find(x => x[0] === 'Outcome');
@@ -461,38 +480,130 @@
 
     /* ---------- phone: contact ---------- */
     contact() {
-      document.title = 'Contact — ' + P.short;
-      set(`${head('The phone', 'Say hi', 'Questions, projects, collaborations or just a nice word — I read everything.', back)}
-        <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start">
-          <div class="phone-frame"><div class="screen"><div class="phone-top"><span class="avatar me-face"><img src="img/me/neutral.webp" alt="Freyja" width="40" height="40"></span><div><b>${esc(P.short)}</b><br><small style="color:var(--ink-soft)">usually answers within a couple of days</small></div></div>
-            <div class="chat" id="chat" aria-live="polite"><div class="bubble them">Hi! Write me a message here, or use one of the links.</div></div>
-            <form class="form" id="cform"><label for="cn">Your name</label><input id="cn" name="name" required autocomplete="name">
-              <label for="ce">Your email</label><input id="ce" name="email" type="email" required autocomplete="email">
-              <label for="cm">Message</label><textarea id="cm" name="message" required></textarea><button class="btn" type="submit">Send</button></form></div></div>
-          <div><h2>Or find me here</h2><p class="chips" style="flex-direction:column;align-items:flex-start;gap:14px">
-            <a class="btn ghost" href="mailto:${esc(P.email)}">✉ ${esc(P.email)}</a><a class="btn ghost" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn ghost" href="${esc(P.instagram)}" target="_blank" rel="noopener">Instagram ↗</a><a class="btn ghost" href="cv.html">My CV →</a></p></div></div>`);
-      $('.bubble.them').textContent = 'Hi! Write me a message here, or use one of the links.';
-      // SURPRISE: her face reacts. A wink when you're about to send, a kiss once it's sent
-      const face = $('.me-face img'), FACE = n => 'img/me/' + n + '.webp', send = $('#cform button[type=submit]'); let kissT;
-      ['smile-wink', 'kiss'].forEach(n => { new Image().src = FACE(n); });
-      const look = n => { if (!kissT) face.src = FACE(n); };
-      send.addEventListener('pointerenter', () => look('smile-wink')); send.addEventListener('focus', () => look('smile-wink'));
-      send.addEventListener('pointerleave', () => look('neutral')); send.addEventListener('blur', () => look('neutral'));
-      // Sends through the visitor's own mail app (no server needed). Swap for a form service later if wanted.
-      $('#cform').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target), chat = $('#chat');
-        const me = document.createElement('div'); me.className = 'bubble me'; me.textContent = f.get('message'); chat.append(me);
-        // SURPRISE: Freyja "types" a reply
-        face.src = FACE('kiss'); clearTimeout(kissT); kissT = setTimeout(() => { kissT = 0; face.src = FACE('neutral'); }, 3200);
-        const t = document.createElement('div'); t.className = 'bubble them typing'; t.innerHTML = '<span></span><span></span><span></span>'; chat.append(t);
-        setTimeout(() => { t.classList.remove('typing'); t.textContent = `Thanks ${f.get('name').split(' ')[0]}! Your mail app opens now — just press send there.`;
-          location.href = `mailto:${P.email}?subject=${encodeURIComponent('Hello from ' + f.get('name'))}&body=${encodeURIComponent(f.get('message') + '\n\n— ' + f.get('name') + ' (' + f.get('email') + ')')}`; }, 1400);
-        e.target.reset(); });
+      document.title = 'Contact | ' + P.short;
+      const C = S.contact || {}, now = ((S.about || {}).now || {}).items || [];
+      const openTo = (now.find(x => x[0] === 'Open to') || [])[1] || '';
+      const icon = {
+        mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg>',
+        in: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-3.4c0-1.6 1-2.6 2.3-2.6s2.2 1 2.2 2.6v3.4M11.5 10.5v6"/></svg>',
+        ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.1"/></svg>',
+        cv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5M9.5 12.5h5M9.5 16h5"/></svg>',
+        pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+        open: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.3"/></svg>' };
+      const cvLink = P.cvPdf ? `<a href="${esc(P.cvPdf)}" download>Download my CV (PDF)</a>` : `<a href="cv.html">Read my CV</a>`;
+      set(`${head('The phone', 'Say hi', 'Questions, projects, collaborations or just a nice word. I read everything.', back)}
+        <div class="wrap"><div class="contact-desk">
+          <div class="phone-obj">
+            <div class="phone-body">
+              <div class="phone-screen">
+                <div class="phone-status" aria-hidden="true"><span class="ps-time">9:41</span><span class="ps-cam"></span>
+                  <span class="ps-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+                    <svg viewBox="0 0 26 12"><rect x=".75" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="13" height="6" rx="1.4"/><rect x="23" y="4" width="2" height="4" rx="1"/></svg></span></div>
+                <div class="phone-top"><span class="me-wrap"><span class="avatar me-face"><img src="img/me/neutral.webp" alt="" width="58" height="58"></span><i class="online" aria-hidden="true"></i></span>
+                  <div><b>${esc(P.short)}</b><small>online · replies within a few days</small></div></div>
+                <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation with ${esc(P.short)}"></div>
+                <div class="quick" id="quick" hidden></div>
+                <form class="composer" id="composer" novalidate>
+                  <label class="sr-only" for="cmsg">Your message</label>
+                  <textarea id="cmsg" rows="1" placeholder="Write a message…" autocomplete="off"></textarea>
+                  <button type="submit" id="csend" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                </form>
+                <div class="home-bar" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-obj">
+            <div class="bizcard">
+              <div class="bc-name"><b>${esc(P.short)}</b><span>creative human</span></div>
+              <ul class="bc-rows">
+                <li>${icon.mail}<a href="mailto:${esc(P.email)}">${esc(P.email)}</a><button type="button" class="bc-copy" data-copy="${esc(P.email)}">Copy</button></li>
+                <li>${icon.in}<a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                <li>${icon.ig}<a href="${esc(P.instagram)}" target="_blank" rel="noopener">Instagram ↗</a></li>
+                <li>${icon.cv}${cvLink}</li>
+                <li>${icon.pin}<span>Based in ${esc(P.location || '')}</span></li>
+                ${openTo ? `<li>${icon.open}<span>Open to ${esc(openTo.charAt(0).toLowerCase() + openTo.slice(1))}</span></li>` : ''}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="contact-coda">${esc(C.coda || '')} <a href="index.html" data-room>Back to the room →</a></p></div>`);
+
+      // ---- the status bar shows the visitor's own time
+      const tm = $('.ps-time'), tick = () => { const d = new Date(); tm.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+      tick(); setInterval(tick, 20000);
+
+      // ---- copy the email address
+      $$('.bc-copy', app).forEach(b => b.addEventListener('click', () => {
+        const done = () => { b.textContent = 'Copied!'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800); };
+        (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(done, () => {
+          const t = document.createElement('textarea'); t.value = b.dataset.copy; document.body.append(t); t.select();
+          try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }); }));
+
+      // ---- the chat: a short conversation instead of a form. Topic (a tap or typed) -> message -> name -> email -> the mail app opens
+      const chat = $('#chat'), quick = $('#quick'), form = $('#composer'), box = $('#cmsg'), send = $('#csend');
+      const face = $('.me-face img'), FACE = n => 'img/me/' + n + '.webp'; let faceT;
+      ['smile-wink', 'kiss', 'surprised'].forEach(n => { new Image().src = FACE(n); });
+      const showFace = (n, ms) => { clearTimeout(faceT); face.src = FACE(n); if (ms) faceT = setTimeout(() => { face.src = FACE('neutral'); }, ms); };
+      const fast = reduce;
+      const scrollDown = () => { chat.scrollTop = chat.scrollHeight; };
+      const bubble = (who, text) => { const b = document.createElement('div'); b.className = 'bubble ' + who; b.textContent = text; chat.append(b); scrollDown(); return b; };
+      // Freyja "types" each line before it appears
+      const say = lines => lines.reduce((p, line) => p.then(() => new Promise(res => {
+        const t = document.createElement('div'); t.className = 'bubble them typing'; t.setAttribute('aria-label', P.short + ' is typing');
+        t.innerHTML = '<span></span><span></span><span></span>'; chat.append(t); scrollDown();
+        setTimeout(() => { t.remove(); bubble('them', line); res(); }, fast ? 60 : Math.min(1500, 450 + line.length * 18));
+      })), Promise.resolve());
+      const T = C.topics || [];
+      let step = 'topic', topic = null, msg = '', name = '', email = '';
+      const setInput = (ph, type) => { box.placeholder = ph; box.dataset.kind = type || 'text';
+        box.setAttribute('inputmode', type === 'email' ? 'email' : 'text'); box.setAttribute('autocomplete', type === 'email' ? 'email' : type === 'name' ? 'name' : 'off'); };
+      const chips = list => { quick.innerHTML = list.map((c, i) => `<button type="button" data-i="${i}">${esc(c.label)}</button>`).join(''); quick.hidden = !list.length; scrollDown(); };   // the chips take room from the chat: keep the last line in view
+      const busy = on => { form.classList.toggle('wait', on); box.disabled = on; send.disabled = on; };
+      const mailto = () => {
+        const subject = (topic && topic.subject ? topic.subject + ' ' : 'Hello ') + 'from ' + name;
+        return `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg + '\n\n' + name + (email ? ' (' + email + ')' : ''))}`; };
+      const finish = () => { step = 'done'; showFace('kiss', 3200); window.gemFound && gemFound('phone');
+        say([`Thanks, ${name.split(' ')[0]}! Your mail app opens now with everything filled in. Just press send there.`]).then(() => {
+          location.href = mailto();
+          setInput('Write a message…');
+          chips([{ label: 'Open my mail app again', act: 'again' }, { label: 'Start over', act: 'over' }]); busy(false); }); };
+      const next = text => {
+        if (step === 'done') { step = 'topic'; topic = null; msg = name = email = ''; chips([]); }   // typing after the end starts a new message
+        if (step === 'topic') {
+          topic = T.find(t => t.label.toLowerCase() === text.toLowerCase()) || null;
+          if (!topic) { msg = text; step = 'name'; chips([]); busy(true); return say(['Lovely, thank you.', 'And who am I talking to?']).then(() => { setInput('Your name', 'name'); busy(false); box.focus(); }); }
+          step = 'msg'; chips([]); busy(true); if (topic.face) showFace(topic.face, 2400);
+          return say(topic.reply).then(() => { setInput(topic.placeholder || 'Write a message…'); busy(false); box.focus(); }); }
+        if (step === 'msg') { msg = text; step = 'name'; busy(true); return say(['Lovely, thank you.', 'And who am I talking to?']).then(() => { setInput('Your name', 'name'); busy(false); box.focus(); }); }
+        if (step === 'name') { name = text; step = 'email'; busy(true);
+          return say([`Nice to meet you, ${name.split(' ')[0]}!`, 'Where can I write you back?']).then(() => { setInput('Your email', 'email'); busy(false); box.focus(); }); }
+        if (step === 'email') {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) { busy(true); return say(['Hmm, that doesn\'t look like an email address. Try again?']).then(() => { busy(false); box.focus(); }); }
+          email = text; busy(true); return finish(); }
+      };
+      quick.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || form.classList.contains('wait')) return;
+        if (step === 'done') { const act = ['again', 'over'][+b.dataset.i];
+          if (act === 'again') location.href = mailto();
+          else { chat.innerHTML = ''; step = 'topic'; topic = null; msg = name = email = ''; chips([]); busy(true); say(C.hello || []).then(() => { chips(T); setInput('Or write a message…'); busy(false); }); }
+          return; }
+        const t = T[+b.dataset.i]; bubble('me', t.label); next(t.label); });
+      form.addEventListener('submit', e => { e.preventDefault(); const v = box.value.trim(); if (!v || box.disabled) return;
+        bubble('me', v); box.value = ''; grow(); next(v); });
+      // Enter sends, Shift+Enter makes a new line; the box grows with the text
+      const grow = () => { box.style.height = 'auto'; box.style.height = Math.min(120, box.scrollHeight) + 'px'; };
+      box.addEventListener('input', grow);
+      box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); } });
+      // SURPRISE (hidden gem): she winks when you are about to send
+      const wink = on => { if (step === 'done') return; if (on) showFace('smile-wink'); else showFace('neutral'); };
+      send.addEventListener('pointerenter', () => wink(true)); send.addEventListener('focus', () => wink(true));
+      send.addEventListener('pointerleave', () => wink(false)); send.addEventListener('blur', () => wink(false));
+      // start: she says hi, then offers three ways in
+      busy(true); setTimeout(() => say(C.hello || []).then(() => { chips(T); setInput('Or write a message…'); busy(false); }), fast ? 0 : 500);
     },
 
     /* ---------- Freyja: about ---------- */
     about() {
-      document.title = 'About — ' + P.short;
+      document.title = 'About | ' + P.short;
       const A = S.about, para = arr => arr.map(t => `<p>${esc(t)}</p>`).join('');
       const cols = [['#f2c46b', 'var(--ink)'], ['#3a5fa0', '#fffaf0'], ['#e07a3a', '#fffaf0'], ['#efdcb6', 'var(--ink)'], ['#2f6b4f', '#fffaf0'], ['#c23a2b', '#fffaf0']];   // room colours: moon, shirt, sky, desk, window frame, binder
       // the wall: real pieces where I have them, honest labelled gaps where I don't (yet)
