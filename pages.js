@@ -322,76 +322,149 @@
       requestAnimationFrame(go);
     },
 
-    /* ---------- notebook: page-turning scrapbook ---------- */
+    /* ---------- notebook: a drawn spiral notebook with real sketches taped in ----------
+       Move the prints around, lift the ones taped at the top (a quote is written under each), and turn pages by clicking or
+       dragging a page edge: the page folds over along a moving crease. Phones get the pages one under the other. */
     sketchbook() {
       document.title = 'Notebook | ' + P.short;
-      const pages = S.sketchbook;
-      const item = (it, pi) => {
-        if (it.type === 'title') return `<p class="nb-title">${esc(it.text)}</p>`;
-        if (it.type === 'note') return `<p class="nb-note">${esc(it.text)}</p>`;
-        if (it.type === 'poem') return `<p class="nb-poem">${esc(it.text)}</p>`;
-        // a sketch can link to the finished piece it became
-        const link = it.href ? ` <a class="nb-link" href="${it.href}">${esc(it.link || 'See the finished piece')} →</a>` : '';
-        if (it.type === 'drawing') return `<figure class="nb-drawing"><img src="${it.img || ph(it.seed || pi, 'sketch', 4 / 3)}" alt="${esc(it.label)}" loading="lazy"><figcaption>${esc(it.label)}${link}</figcaption></figure>`;
-        if (it.type === 'polaroid') return `<figure class="polaroid"><img src="${it.img || ph(it.seed || pi, 'photo', 1)}" alt="${esc(it.label)}" loading="lazy"><figcaption>${esc(it.label)}${link}</figcaption></figure>`;
-        return '';
-      };
-      // scrapbook pages: every item is placed by x / y / w in % of the page width (cqw), tilted by r degrees
-      const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z"/></svg>';
-      const ARROW = '<svg viewBox="0 0 100 50" aria-hidden="true"><path d="M4 38 C30 8 62 6 90 24" fill="none" stroke="#c23a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M78 14 L92 25 L76 32" fill="none" stroke="#c23a2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      const piece = (it, k) => {
-        const pos = `left:${it.x}%;top:${(it.y * .71).toFixed(2)}%;width:${it.w}%;--r:${it.r || 0}deg;z-index:${k + 1}`;   // the page is .71 as wide as it is tall
-        const link = it.href ? `<a class="nb-link" href="${it.href}">${esc(it.link || 'See the finished piece')} →</a>` : '';
-        const cap = it.cap || link ? `<figcaption>${esc(it.cap || '')}${link}</figcaption>` : '';
-        if (it.t === 'photo') return `<figure class="sb sb-photo" style="${pos}"><img src="${it.img}" alt="${esc(it.cap || '')}" loading="lazy" decoding="async">${cap}</figure>`;
-        if (it.t === 'pol') return `<figure class="sb sb-pol" style="${pos}"><img src="${it.img}" alt="${esc(it.cap || '')}" loading="lazy" decoding="async">${cap}</figure>`;
-        if (it.t === 'note') return `<p class="sb sb-note" style="${pos}">${esc(it.text)}</p>`;
-        if (it.t === 'title') return `<p class="sb sb-title" style="${pos}">${esc(it.text)}</p>`;
-        if (it.t === 'star') return `<span class="sb sb-star" style="${pos}">${STAR}</span>`;
-        if (it.t === 'arrow') return `<span class="sb sb-arrow" style="${pos}">${ARROW}</span>`;
+      const SP = S.sketchbook, W = 520, H = 680, TOP = 40, LX = 20, RX = 550, NHID = SP.reduce((n, s) => n + ['L', 'R'].filter(k => s[k].some(i => i.t === 'flap')).length, 0);
+      set(`${head('The notebook', 'Drawings, sketches &amp; half-ideas', 'A scrapbook of sketches and unfinished things, and the finished pieces they turned into.', back)}
+        <div class="wrap"><div class="nbk-fit" id="nbkFit"><div class="nbk-stage" id="nbk">
+          <div class="nbk-shadow"></div><div class="nbk-cover"></div><div class="nbk-edge L"></div><div class="nbk-edge R"></div>
+          <div class="nbk-page L" id="pL"></div><div class="nbk-page R" id="pR"></div>
+          <svg class="nbk-rings" viewBox="0 0 60 656" aria-hidden="true"></svg><canvas class="nbk-shade" width="1100" height="760" aria-hidden="true"></canvas>
+        </div></div>
+        <div class="nbk-pages" id="nbkPages"></div>
+        <p class="nbk-count" aria-live="polite"><span id="nbkCount"></span><span id="nbkFound"></span></p>
+        <p class="sr-only">Use the left and right arrow keys to turn the pages.</p></div>`);
+      const stage = $('#nbk'), fitBox = $('#nbkFit'), mob = matchMedia('(max-width: 760px)');
+      // the spiral
+      $('.nbk-rings', stage).innerHTML = Array.from({ length: 17 }, (_, i) => { const y = 14 + i * 38.5;
+        return `<ellipse cx="30" cy="${y + 4}" rx="27" ry="7" fill="none" stroke="rgba(60,40,20,.25)" stroke-width="5"/>
+          <path d="M6 ${y + 4} C6 ${y - 6} 54 ${y - 6} 54 ${y + 4}" fill="none" stroke="#2a2b30" stroke-width="5" stroke-linecap="round"/>
+          <path d="M10 ${y} C14 ${y - 4} 26 ${y - 5} 34 ${y - 4}" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="6" cy="${y + 5}" r="3.4" fill="#cdbf9f"/><circle cx="54" cy="${y + 5}" r="3.4" fill="#cdbf9f"/>`; }).join('');
+      const fit = () => { const k = fitBox.clientWidth / 1100; stage.style.transform = `scale(${k})`; stage.k = k;
+        $$('.nbk-pages .nbk-sheet', app).forEach(s => { const kk = s.parentElement.clientWidth / W; s.style.transform = `scale(${kk})`; s.parentElement.style.height = H * kk + 'px'; }); };
+      // washi tape with torn ends (the same tear every visit)
+      const tape = (t, seed) => { const r = rng(hash('tape' + seed)), j = () => (r() * 6).toFixed(1), z = [0, 1, 2, 3, 4, 5, 6].map(i => i / 6);
+        const pts = [...z.map(f => `${j()}px ${f * 100}%`), ...z.slice().reverse().map(f => `calc(100% - ${j()}px) ${f * 100}%`)];
+        return `<i class="nbk-tape ${t.c}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;transform:rotate(${t.r}deg);clip-path:polygon(${pts.join(',')})"></i>`; };
+      const item = (it, i, key) => {
+        const pos = `left:${it.x}px;top:${it.y}px;width:${it.w}px;--r:${it.r || 0}deg${it.z ? `;z-index:${it.z}` : ''}`;
+        if (it.t === 'note') return `<p class="nbk-note" style="${pos}">${esc(it.text)}</p>`;
+        if (it.t === 'title') return `<p class="nbk-note nbk-title" style="${pos}">${esc(it.text)}</p>`;
+        if (it.t === 'link') return `<p class="nbk-note" style="${pos}"><a href="${it.href}">${esc(it.text)}</a></p>`;
+        if (it.t === 'pic') return `<div class="nbk-it nbk-pic" data-i="${i}" style="${pos}"><div class="nbk-print"><img src="${it.src}" alt="" loading="lazy" decoding="async"></div>${(it.tapes || []).map((t, k) => tape(t, key + i + k)).join('')}</div>`;
+        if (it.t === 'pol') return `<figure class="nbk-it nbk-pic nbk-pol" data-i="${i}" style="${pos}"><img src="${it.src}" alt="${esc(it.cap)}" loading="lazy" decoding="async"><figcaption>${esc(it.cap)}</figcaption>${(it.tapes || []).map((t, k) => tape(t, key + i + k)).join('')}</figure>`;
+        if (it.t === 'flap') return `<div class="nbk-flapwrap" data-i="${i}" style="left:${it.x}px;top:${it.y}px;width:${it.w}px;transform:rotate(${it.r || 0}deg)">
+            <p class="nbk-under">${esc(it.hide)}</p><div class="nbk-lift"></div>
+            <button type="button" class="nbk-flap" aria-label="Lift the drawing: something is written underneath" aria-expanded="false"><span class="nbk-print"><img src="${it.src}" alt="" loading="lazy" decoding="async"></span><span class="nbk-back"></span></button>
+            ${tape(it.tape, key + i)}</div>`;
         return ''; };
-      const content = (pg, pi) => pg.collage ? pg.items.map(piece).join('') : pg.items.map(it => item(it, pi)).join('');
-      // SURPRISE: a coffee ring on one page and a tiny doodle that draws itself in the margin of another
-      const extra = pi => pi === 4 ? '<span class="coffee-ring" aria-hidden="true"></span>' : pi === 6
-        ? `<svg class="doodle" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 60 C20 20 40 20 46 50 S70 70 78 36 C82 20 100 18 110 34" fill="none" stroke="#c23a2b" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="34" r="4" fill="#c23a2b"/></svg>` : '';
-      const pageHtml = (pi, side) => pi < 0 || pi >= pages.length ? `<div class="page ${side} blank"></div>`
-        : `<div class="page ${side}${pages[pi].collage ? ' collage' : ''}" data-p="${pi}">${content(pages[pi], pi)}${extra(pi)}<span class="pno hand">${pi + 1}</span></div>`;
-      set(`${head('The notebook', 'Drawings, sketches &amp; half-ideas', 'A scrapbook of unfinished things. Turn the pages: click the corners, use the arrows or swipe.', back)}
-        <div class="wrap"><p style="text-align:right"><button class="chip" id="nb-all" aria-pressed="false">View all pages</button></p>
-          <div class="book-wrap"><div class="book" id="book"></div></div>
-          <div class="book-ctrl"><button id="nb-prev" aria-label="Previous pages">←</button><span class="count" id="nb-count"></span><button id="nb-next" aria-label="Next pages">→</button></div>
-          <div class="book-grid">${pages.map((_, pi) => pageHtml(pi, 'right')).join('')}</div></div>`);
-      const book = $('#book'), mobile = matchMedia('(max-width: 760px)');
-      let s = 0;   // index of the left page of the open spread (-1 = cover: only page 0 on the right)
-      s = -1;
-      const render = () => {
-        if (mobile.matches) { book.innerHTML = pages.map((_, pi) => pageHtml(pi, 'right')).join(''); return; }
-        book.innerHTML = pageHtml(s, 'left') + pageHtml(s + 1, 'right')
-          + (s + 2 < pages.length ? '<button class="corner next" aria-label="Turn page"></button>' : '')
-          + (s >= 0 ? '<button class="corner prev" aria-label="Turn back"></button>' : '');
-        $('#nb-count').textContent = s < 0 ? 'cover' : `${s + 1}–${Math.min(s + 2, pages.length)}`;
-        $('#nb-prev').disabled = s < 0; $('#nb-next').disabled = s + 2 >= pages.length;
-        $('.corner.next', book)?.addEventListener('click', () => turn(1)); $('.corner.prev', book)?.addEventListener('click', () => turn(-1));
-        if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { window.gemFound && gemFound('notebook'); io.disconnect(); } }), { threshold: .9 });
-          $$('.coffee-ring, .doodle', book).forEach(x => io.observe(x)); }
-      };
-      let busy = false;
-      const turn = d => {
-        if (busy || (d > 0 && s + 2 >= pages.length) || (d < 0 && s < 0)) return;
-        if (reduce) { s += 2 * d; render(); return; }
-        busy = true; const leaf = document.createElement('div'); leaf.className = 'leaf' + (d < 0 ? ' back-turn' : '');
-        leaf.innerHTML = d > 0 ? pageHtml(s + 1, 'front') + pageHtml(s + 2, 'back') : pageHtml(s, 'front') + pageHtml(s - 1, 'back');
-        // under the leaf: the pages that will be revealed
-        if (d > 0) $('.page.right', book).outerHTML = pageHtml(s + 3, 'right'); else $('.page.left', book).outerHTML = pageHtml(s - 2, 'left');
-        book.append(leaf); requestAnimationFrame(() => requestAnimationFrame(() => leaf.classList.add('turned')));
-        leaf.addEventListener('transitionend', () => { s += 2 * d; busy = false; render(); }, { once: true });
-      };
-      $('#nb-prev').onclick = () => turn(-1); $('#nb-next').onclick = () => turn(1);
-      addEventListener('keydown', e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
-      let x0 = null; book.addEventListener('pointerdown', e => { x0 = e.clientX; });
-      book.addEventListener('pointerup', e => { if (x0 != null && Math.abs(e.clientX - x0) > 60) turn(e.clientX < x0 ? 1 : -1); x0 = null; });
-      $('#nb-all').onclick = e => { const on = document.body.classList.toggle('nb-all'); e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Back to the book' : 'View all pages'; };
-      mobile.addEventListener('change', render); render();
+      const pageHTML = (s, side) => SP[s] ? '<div class="nbk-grain"></div>' + SP[s][side].map((it, i) => item(it, i, s + side)).join('') + `<span class="nbk-pno">${s * 2 + (side === 'L' ? 1 : 2)}</span>` : '';
+      let cur = 0, zTop = 25; const found = new Set();
+      const count = () => { $('#nbkCount').textContent = mob.matches ? '' : `${cur + 1} / ${SP.length}`;
+        $('#nbkFound').textContent = found.size ? ` · ${found.size} of ${NHID} hidden notes found` : ''; };
+      // ---- move the prints; lift the taped ones ----
+      const local = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / stage.k, (e.clientY - r.top) / stage.k]; };
+      function bind(page, s, side, k) {
+        page.querySelectorAll('.nbk-pic').forEach(el => { const it = SP[s][side][+el.dataset.i];
+          el.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId);
+            el.classList.add('lift'); const sx = e.clientX, sy = e.clientY, ox = it.x, oy = it.y, kk = k();
+            const ew = el.offsetWidth, eh = el.offsetHeight, x0 = side === 'R' ? 44 : 14, x1 = W - ew - (side === 'L' ? 44 : 14);   // stays on its page, clear of the spiral
+            const mv = ev => { it.x = Math.max(x0, Math.min(x1, ox + (ev.clientX - sx) / kk)); it.y = Math.max(16, Math.min(H - eh - 16, oy + (ev.clientY - sy) / kk)); el.style.left = it.x + 'px'; el.style.top = it.y + 'px'; };
+            const up = () => { el.classList.remove('lift'); it.r = Math.round((Math.random() * 8 - 4) * 10) / 10; el.style.setProperty('--r', it.r + 'deg');   // lands with a slight tilt
+              it.z = ++zTop; el.style.zIndex = it.z; el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); };
+            el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); }); });
+        page.querySelectorAll('.nbk-flapwrap').forEach(el => { const b = $('.nbk-flap', el), key = s + side;
+          b.addEventListener('pointerdown', e => e.stopPropagation());
+          b.addEventListener('click', () => { const open = el.classList.toggle('open'); b.setAttribute('aria-expanded', open);
+            b.setAttribute('aria-label', open ? 'Put the drawing back down' : 'Lift the drawing: something is written underneath');
+            if (open) { el.style.zIndex = ++zTop; if (!found.has(key)) { found.add(key); window.gemFound && gemFound('notebook'); count(); } }
+            else setTimeout(() => { if (!el.classList.contains('open')) el.style.zIndex = ''; }, 800); }); });
+      }
+      function render() { $('#pL').innerHTML = pageHTML(cur, 'L'); $('#pR').innerHTML = pageHTML(cur, 'R');
+        bind($('#pL'), cur, 'L', () => stage.k); bind($('#pR'), cur, 'R', () => stage.k); count(); }
+      // phones: every page, one under the other
+      function renderPhone() { $('#nbkPages').innerHTML = SP.map((_, s) => ['L', 'R'].map(side => `<div class="nbk-solo"><div class="nbk-sheet nbk-page" data-s="${s}" data-side="${side}">${pageHTML(s, side)}</div></div>`).join('')).join('');
+        $$('#nbkPages .nbk-sheet', app).forEach(p => bind(p, +p.dataset.s, p.dataset.side, () => p.getBoundingClientRect().width / W)); fit(); count(); }
+      // ---- turn the page: the outer part folds over along a crease that follows the pointer ----
+      const shade = $('.nbk-shade', stage), sx = shade.getContext('2d');
+      const mul = (A, B) => [A[0]*B[0]+A[2]*B[1], A[1]*B[0]+A[3]*B[1], A[0]*B[2]+A[2]*B[3], A[1]*B[2]+A[3]*B[3], A[0]*B[4]+A[2]*B[5]+A[4], A[1]*B[4]+A[3]*B[5]+A[5]];
+      const ap = (A, [x, y]) => [A[0]*x + A[2]*y + A[4], A[1]*x + A[3]*y + A[5]];
+      const clipHalf = (poly, M, n, keepPos) => { const f = p => ((p[0]-M[0])*n[0] + (p[1]-M[1])*n[1]) * (keepPos ? 1 : -1), out = [];
+        for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i+1) % poly.length], fa = f(a), fb = f(b);
+          if (fa >= 0) out.push(a); if ((fa >= 0) !== (fb >= 0)) { const t = fa / (fa - fb); out.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t]); } }
+        return out; };
+      let T = null, peek = null;
+      function startTurn(dir) {
+        const to = cur + dir; if (!SP[to]) return null;
+        const side = dir > 0 ? 'R' : 'L', other = dir > 0 ? 'L' : 'R', page = $('#p' + side);
+        const under = document.createElement('div'); under.className = 'nbk-page nbk-under-page ' + side; under.innerHTML = pageHTML(to, side); under.style.zIndex = 0; page.before(under); page.style.zIndex = 1;   // own layers, so nothing on the next page shows through
+        const flap = document.createElement('div'); flap.className = 'nbk-page nbk-turning ' + other; flap.innerHTML = pageHTML(to, other); stage.append(flap);
+        T = { dir, to, page, under, flap, L2S: dir > 0 ? [1, 0, 0, 1, RX, TOP] : [-1, 0, 0, 1, LX + W, TOP], C2L: dir > 0 ? [-1, 0, 0, 1, W, 0] : [1, 0, 0, 1, 0, 0], C: [W, H], P: [W, H] };
+        return T; }
+      function setFold([px, py]) {
+        const t = T, C = t.C;
+        for (const sy of [0, H, C[1]]) { const r = Math.hypot(C[0], C[1] - sy), dd = Math.hypot(px, py - sy); if (dd > r) { px = px * r / dd; py = sy + (py - sy) * r / dd; } }   // the sheet stays on its spine
+        t.P = [px, py];
+        const d = [C[0] - px, C[1] - py], len = Math.hypot(...d), rect = [[0, 0], [W, 0], [W, H], [0, H]];
+        sx.clearRect(0, 0, 1100, 760);
+        if (len < .5) { t.page.style.clipPath = ''; t.flap.style.clipPath = 'polygon(0 0,0 0,0 0)'; return; }
+        const n = [d[0] / len, d[1] / len], M = [(C[0] + px) / 2, (C[1] + py) / 2];
+        const front = clipHalf(rect, M, n, false), folded = clipHalf(rect, M, n, true);
+        t.page.style.clipPath = `polygon(${front.map(p => t.dir > 0 ? p : [W - p[0], p[1]]).map(p => `${p[0]}px ${p[1]}px`).join(',')})`;
+        const R = [1 - 2*n[0]*n[0], -2*n[0]*n[1], -2*n[0]*n[1], 1 - 2*n[1]*n[1]], Rf = [R[0], R[1], R[2], R[3], M[0] - (R[0]*M[0] + R[2]*M[1]), M[1] - (R[1]*M[0] + R[3]*M[1])];
+        t.flap.style.transform = `matrix(${mul(t.L2S, mul(Rf, t.C2L)).map(v => +v.toFixed(5)).join(',')})`;
+        t.flap.style.clipPath = `polygon(${folded.map(p => ap(t.C2L, p)).map(p => `${p[0]}px ${p[1]}px`).join(',')})`;
+        const flapS = folded.map(p => ap(t.L2S, ap(Rf, p))), foldA = ap(t.L2S, M), nS = [n[0] * (t.dir > 0 ? 1 : -1), n[1]];
+        const g = sx.createLinearGradient(foldA[0], foldA[1], foldA[0] - nS[0] * len * .5, foldA[1] - nS[1] * len * .5);
+        g.addColorStop(0, 'rgba(60,40,20,.28)'); g.addColorStop(.25, 'rgba(255,255,255,.18)'); g.addColorStop(1, 'rgba(60,40,20,.06)');
+        sx.beginPath(); flapS.forEach((p, i) => i ? sx.lineTo(...p) : sx.moveTo(...p)); sx.closePath(); sx.fillStyle = g; sx.fill();
+        const back = folded.map(p => ap(t.L2S, p)), g2 = sx.createLinearGradient(foldA[0], foldA[1], foldA[0] + nS[0] * 40, foldA[1] + nS[1] * 40);
+        g2.addColorStop(0, 'rgba(60,40,20,.32)'); g2.addColorStop(1, 'rgba(60,40,20,0)');
+        sx.beginPath(); back.forEach((p, i) => i ? sx.lineTo(...p) : sx.moveTo(...p)); sx.closePath(); sx.fillStyle = g2; sx.fill(); }
+      function endTurn(done) { const t = T; T = null; sx.clearRect(0, 0, 1100, 760); t.under.remove(); t.flap.remove(); t.page.style.clipPath = ''; t.page.style.zIndex = '';
+        if (done) { cur = t.to; render(); } }
+      function animateTo(target, ms, done) { const from = T.P.slice(), t0 = performance.now();
+        if (reduce) { endTurn(done); return; }
+        const step = now => { const q = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - q, 3), lift = Math.sin(Math.PI * e) * (done ? 110 : 30);
+          setFold([from[0] + (target[0] - from[0]) * e, from[1] + (target[1] - from[1]) * e - lift]);
+          if (q < 1) requestAnimationFrame(step); else endTurn(done); };
+        requestAnimationFrame(step); }
+      const EDGE = 26;
+      function edgeAt(e) { const [x, y] = local(e);
+        for (const dir of [1, -1]) { if (!SP[cur + dir]) continue;
+          const lx = dir > 0 ? x - RX : LX + W - x, ly = y - TOP;
+          if (lx < W * .35 || lx > W + 10 || ly < -10 || ly > H + 10) continue;
+          if (lx > W - EDGE) return { dir, C: [W, Math.max(0, Math.min(H, ly))] };
+          if (ly < EDGE) return { dir, C: [lx, 0] };
+          if (ly > H - EDGE) return { dir, C: [lx, H] }; }
+        return null; }
+      const toLocal = (ev, dir) => { const [x, y] = local(ev); return dir > 0 ? [x - RX, y - TOP] : [LX + W - x, y - TOP]; };
+      stage.addEventListener('pointermove', e => {   // near an edge the paper lifts a little, inviting you to grab it
+        if (e.buttons || mob.matches) return; const h = edgeAt(e); stage.style.cursor = h ? 'grab' : '';
+        if (T && !peek) return;
+        if (h && (!peek || peek.dir !== h.dir)) { if (peek) endTurn(false); startTurn(h.dir); peek = h; }
+        if (!h && peek) { endTurn(false); peek = null; return; }
+        if (peek) { T.C = h.C; const p = [h.C[0] - (h.C[0] >= W - 1 ? 22 : 8), h.C[1] + (h.C[1] <= 0 ? 22 : h.C[1] >= H ? -22 : 0)]; setFold(p); } });
+      stage.addEventListener('pointerleave', () => { if (peek) { endTurn(false); peek = null; } });
+      stage.addEventListener('pointerdown', e => {   // a click turns the page; a drag holds it, and turns it if you let go past halfway
+        if (e.button) return; const h = edgeAt(e); if (!h) return;
+        if (peek) { endTurn(false); peek = null; } else if (T) return;
+        e.preventDefault(); stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing';
+        startTurn(h.dir); T.C = h.C;
+        const x0 = e.clientX, y0 = e.clientY, t0 = performance.now(); let moved = false;
+        const mv = ev => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 6) moved = true; setFold(toLocal(ev, h.dir)); }; mv(e);
+        const up = () => { stage.removeEventListener('pointermove', mv); stage.removeEventListener('pointerup', up); stage.style.cursor = '';
+          const click = !moved && performance.now() - t0 < 500, done = click || T.P[0] < T.C[0] * .45;
+          animateTo(done ? [-T.C[0], T.C[1]] : T.C.slice(), click ? 650 : done ? 460 : 260, done); };
+        stage.addEventListener('pointermove', mv); stage.addEventListener('pointerup', up); });
+      const turn = dir => { if (mob.matches) return; if (T && peek) { endTurn(false); peek = null; } if (T || !startTurn(dir)) return; setFold([W - 2, H - 2]); animateTo([-W, H], 700, true); };
+      addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+      const layout = () => { if (mob.matches) { $('#nbkPages').innerHTML || renderPhone(); } else { $('#nbkPages').innerHTML = ''; render(); } fit(); };
+      mob.addEventListener('change', layout); new ResizeObserver(fit).observe(app); layout();
     },
 
     /* ---------- arcade: the two game projects ---------- */
