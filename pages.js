@@ -92,6 +92,7 @@
           ? `<div class="cs-board pairs" style="--cols:2">${s.board2.map((b, k) => slot('d' + n + k, b, 3 / 4)).join('')}</div>`
           : `<div class="cs-board" style="${cols(s.board2)}">${s.board2.map((b, k) => slot('d' + n + k, b, 4 / 3)).join('')}</div>`) : ''}
         ${s.textEnd ? `<div class="cs-body cs-after">${paras(s.textEnd)}</div>` : ''}
+        ${s.progress ? s.progress.map((r, j) => `<div class="cs-prog"><h4>${esc(r.title)}</h4>${r.text ? `<p>${esc(r.text)}</p>` : ''}<div class="cs-compare">${r.steps.map((b, k) => slot('p' + n + j + k, b, 4 / 3).replace('<figure ', `<figure style="flex:${(b.w / b.h).toFixed(3)} 1 0" `)).join('<span class="cs-arrow" aria-hidden="true">→</span>')}</div></div>`).join('') : ''}
         ${s.board3 ? `${s.board3Label ? `<p class="cs-mini">${esc(s.board3Label)}</p>` : ''}<div class="cs-masonry">${s.board3.map((b, k) => slot('m' + n + k, b, 4 / 3)).join('')}</div>` : ''}</section>`;
       // even rows: 4 pictures side by side, 6 as two rows of 3
       function cols(a) { const n = a.length; return n === 4 ? '--cols:4' : n === 6 ? '--cols:3' : n === 2 ? '--cols:2' : n === 5 ? '--cols:6' : n === 3 ? '--cols:3' : ''; }   // 5 = three on top, two below
@@ -572,14 +573,17 @@
                 <div class="phone-status" aria-hidden="true"><span class="ps-time">9:41</span><span class="ps-cam"></span>
                   <span class="ps-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
                     <svg viewBox="0 0 26 12"><rect x=".75" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="13" height="6" rx="1.4"/><rect x="23" y="4" width="2" height="4" rx="1"/></svg></span></div>
-                <div class="phone-top"><span class="me-wrap"><span class="avatar me-face"><img src="img/me/neutral.webp" alt="" width="58" height="58"></span><i class="online" aria-hidden="true"></i></span>
-                  <div><b>${esc(P.short)}</b><small>online · replies within a few days</small></div></div>
-                <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation with ${esc(P.short)}"></div>
-                <div class="quick" id="quick" hidden></div>
-                <form class="composer" id="composer" novalidate>
-                  <label class="sr-only" for="cmsg">Your message</label>
-                  <textarea id="cmsg" rows="1" placeholder="Write a message…" autocomplete="off"></textarea>
-                  <button type="submit" id="csend" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+                <form class="pm" id="pm" novalidate>
+                  <div class="pm-to"><span class="avatar me-face"><img src="img/me/neutral.webp" alt="" width="58" height="58"></span>
+                    <div><small>To</small><b>${esc(P.short)}</b></div></div>
+                  <fieldset class="pm-about"><legend>What's it about?</legend>
+                    ${(C.topics || []).map((t, i) => `<label><input type="radio" name="about" value="${i}"${i ? '' : ' checked'}><span>${esc(t.label)}</span></label>`).join('')}</fieldset>
+                  <label class="sr-only" for="pm-msg">Your message</label>
+                  <textarea id="pm-msg" placeholder="${esc(((C.topics || [])[0] || {}).placeholder || 'Write a message…')}"></textarea>
+                  <div class="pm-from"><label class="sr-only" for="pm-name">Your name</label><input id="pm-name" type="text" autocomplete="name" placeholder="Your name">
+                    <label class="sr-only" for="pm-mail">Your email</label><input id="pm-mail" type="email" autocomplete="email" inputmode="email" placeholder="Your email"></div>
+                  <p class="pm-note" id="pm-note" aria-live="polite"></p>
+                  <button type="submit" class="pm-send" id="pm-send">Send <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
                 </form>
                 <div class="home-bar" aria-hidden="true"></div>
               </div>
@@ -612,66 +616,26 @@
           const t = document.createElement('textarea'); t.value = b.dataset.copy; document.body.append(t); t.select();
           try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }); }));
 
-      // ---- the chat: a short conversation instead of a form. Topic (a tap or typed) -> message -> name -> email -> the mail app opens
-      const chat = $('#chat'), quick = $('#quick'), form = $('#composer'), box = $('#cmsg'), send = $('#csend');
+      // ---- the phone: a short message that opens in the visitor's own mail app, everything filled in
+      const form = $('#pm'), msgBox = $('#pm-msg'), nameBox = $('#pm-name'), mailBox = $('#pm-mail'), note = $('#pm-note'), send = $('#pm-send');
       const face = $('.me-face img'), FACE = n => 'img/me/' + n + '.webp'; let faceT;
       ['smile-wink', 'kiss', 'surprised'].forEach(n => { new Image().src = FACE(n); });
       const showFace = (n, ms) => { clearTimeout(faceT); face.src = FACE(n); if (ms) faceT = setTimeout(() => { face.src = FACE('neutral'); }, ms); };
-      const fast = reduce;
-      const scrollDown = () => { chat.scrollTop = chat.scrollHeight; };
-      const bubble = (who, text) => { const b = document.createElement('div'); b.className = 'bubble ' + who; b.textContent = text; chat.append(b); scrollDown(); return b; };
-      // Freyja "types" each line before it appears
-      const say = lines => lines.reduce((p, line) => p.then(() => new Promise(res => {
-        const t = document.createElement('div'); t.className = 'bubble them typing'; t.setAttribute('aria-label', P.short + ' is typing');
-        t.innerHTML = '<span></span><span></span><span></span>'; chat.append(t); scrollDown();
-        setTimeout(() => { t.remove(); bubble('them', line); res(); }, fast ? 60 : Math.min(1500, 450 + line.length * 18));
-      })), Promise.resolve());
-      const T = C.topics || [];
-      let step = 'topic', topic = null, msg = '', name = '', email = '';
-      const setInput = (ph, type) => { box.placeholder = ph; box.dataset.kind = type || 'text';
-        box.setAttribute('inputmode', type === 'email' ? 'email' : 'text'); box.setAttribute('autocomplete', type === 'email' ? 'email' : type === 'name' ? 'name' : 'off'); };
-      const chips = list => { quick.innerHTML = list.map((c, i) => `<button type="button" data-i="${i}">${esc(c.label)}</button>`).join(''); quick.hidden = !list.length; scrollDown(); };   // the chips take room from the chat: keep the last line in view
-      const busy = on => { form.classList.toggle('wait', on); box.disabled = on; send.disabled = on; };
-      const mailto = () => {
-        const subject = (topic && topic.subject ? topic.subject + ' ' : 'Hello ') + 'from ' + name;
-        return `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg + '\n\n' + name + (email ? ' (' + email + ')' : ''))}`; };
-      const finish = () => { step = 'done'; showFace('kiss', 3200); window.gemFound && gemFound('phone');
-        say([`Thanks, ${name.split(' ')[0]}! Your mail app opens now with everything filled in. Just press send there.`]).then(() => {
-          location.href = mailto();
-          setInput('Write a message…');
-          chips([{ label: 'Open my mail app again', act: 'again' }, { label: 'Start over', act: 'over' }]); busy(false); }); };
-      const next = text => {
-        if (step === 'done') { step = 'topic'; topic = null; msg = name = email = ''; chips([]); }   // typing after the end starts a new message
-        if (step === 'topic') {
-          topic = T.find(t => t.label.toLowerCase() === text.toLowerCase()) || null;
-          if (!topic) { msg = text; step = 'name'; chips([]); busy(true); return say(['Lovely, thank you.', 'And who am I talking to?']).then(() => { setInput('Your name', 'name'); busy(false); box.focus(); }); }
-          step = 'msg'; chips([]); busy(true); if (topic.face) showFace(topic.face, 2400);
-          return say(topic.reply).then(() => { setInput(topic.placeholder || 'Write a message…'); busy(false); box.focus(); }); }
-        if (step === 'msg') { msg = text; step = 'name'; busy(true); return say(['Lovely, thank you.', 'And who am I talking to?']).then(() => { setInput('Your name', 'name'); busy(false); box.focus(); }); }
-        if (step === 'name') { name = text; step = 'email'; busy(true);
-          return say([`Nice to meet you, ${name.split(' ')[0]}!`, 'Where can I write you back?']).then(() => { setInput('Your email', 'email'); busy(false); box.focus(); }); }
-        if (step === 'email') {
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) { busy(true); return say(['Hmm, that doesn\'t look like an email address. Try again?']).then(() => { busy(false); box.focus(); }); }
-          email = text; busy(true); return finish(); }
-      };
-      quick.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || form.classList.contains('wait')) return;
-        if (step === 'done') { const act = ['again', 'over'][+b.dataset.i];
-          if (act === 'again') location.href = mailto();
-          else { chat.innerHTML = ''; step = 'topic'; topic = null; msg = name = email = ''; chips([]); busy(true); say(C.hello || []).then(() => { chips(T); setInput('Or write a message…'); busy(false); }); }
-          return; }
-        const t = T[+b.dataset.i]; bubble('me', t.label); next(t.label); });
-      form.addEventListener('submit', e => { e.preventDefault(); const v = box.value.trim(); if (!v || box.disabled) return;
-        bubble('me', v); box.value = ''; grow(); next(v); });
-      // Enter sends, Shift+Enter makes a new line; the box grows with the text
-      const grow = () => { box.style.height = 'auto'; box.style.height = Math.min(120, box.scrollHeight) + 'px'; };
-      box.addEventListener('input', grow);
-      box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); } });
+      const T = C.topics || [], topic = () => T[+((form.querySelector('input[name=about]:checked') || {}).value || 0)] || {};
+      form.addEventListener('change', e => { if (e.target.name !== 'about') return; const t = topic();
+        msgBox.placeholder = t.placeholder || 'Write a message…'; if (t.face) showFace(t.face, 1800); });
+      form.addEventListener('submit', e => { e.preventDefault();
+        const msg = msgBox.value.trim(), name = nameBox.value.trim(), email = mailBox.value.trim();
+        if (!msg) { note.textContent = 'Write a few words first.'; msgBox.focus(); return; }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'That email doesn\'t look quite right.'; mailBox.focus(); return; }
+        const t = topic(), subject = (t.subject || 'Hello') + (name ? ' from ' + name : '');
+        note.textContent = 'Your mail app opens with everything filled in. Just press send there.';
+        showFace('kiss', 3200); window.gemFound && gemFound('phone');
+        location.href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg + (name || email ? '\n\n' + name + (email ? ' (' + email + ')' : '') : ''))}`; });
       // SURPRISE (hidden gem): she winks when you are about to send
-      const wink = on => { if (step === 'done') return; if (on) showFace('smile-wink'); else showFace('neutral'); };
+      const wink = on => { if (face.src.includes('kiss')) return; showFace(on ? 'smile-wink' : 'neutral'); };
       send.addEventListener('pointerenter', () => wink(true)); send.addEventListener('focus', () => wink(true));
       send.addEventListener('pointerleave', () => wink(false)); send.addEventListener('blur', () => wink(false));
-      // start: she says hi, then offers three ways in
-      busy(true); setTimeout(() => say(C.hello || []).then(() => { chips(T); setInput('Or write a message…'); busy(false); }), fast ? 0 : 500);
     },
 
     /* ---------- Freyja: about ---------- */
@@ -722,16 +686,16 @@
     behind() { R.project(S.behind);
       // SPOILERS: where the hidden gems are, at the end of the story. Each answer stays covered until asked for
       const G = S.gems, ex = $('.cs-exits', app); if (!G || !ex) return; let n = 0;
-      ex.insertAdjacentHTML('beforebegin', `<section class="cs-block gems" id="spoilers"><div class="eyebrow">Spoilers</div><h2>The hidden gems</h2><p>${esc(G.intro)}</p>
-        ${G.groups.map(g => `<h3 class="gems-sub">${esc(g.title)}</h3><div class="gem-grid">${g.items.map(it => { n++;
-          return `<article class="gem${(window.gemsFound ? gemsFound() : []).includes(it.id) ? ' found' : ''}"><small>Gem ${n}${(window.gemsFound ? gemsFound() : []).includes(it.id) ? ' · found it ✓' : ''}</small><h3>${esc(it.title)}</h3><p class="gem-hint">${esc(it.hint)}</p>
-            <button type="button" class="gem-show" aria-expanded="false">Show me</button>
-            <div class="gem-how" hidden><p>${esc(it.how)}</p>${it.href ? `<a href="${it.href}"${it.href === 'index.html' ? ' data-room' : ''}>Go and try it →</a>` : ''}</div></article>`; }).join('')}</div>`).join('')}
-        <p style="margin-top:24px"><button type="button" class="chip" id="gems-all">Show all the answers</button></p></section>`);
-      const open = (b, on) => { b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; b.textContent = on ? 'Hide it again' : 'Show me'; b.closest('.gem').classList.toggle('open', on); };
+      const got = window.gemsFound ? gemsFound() : [];
+      ex.insertAdjacentHTML('beforebegin', `<section class="cs-block gems" id="spoilers"><div class="eyebrow">Hidden gems</div><h2>Little things to find</h2><p>${esc(G.intro)}</p>
+        <p class="gems-count">${got.length ? `You have found ${got.length} of ${G.groups.reduce((n, g) => n + g.items.length, 0)}.` : 'You haven\'t found any yet.'}</p>
+        ${G.groups.map(g => `<h3 class="gems-sub">${esc(g.title)}</h3><div class="gem-grid">${g.items.map(it => { n++; const f = got.includes(it.id);
+          return `<article class="gem${f ? ' found' : ''}"><small>${f ? 'Found ✓' : 'Gem ' + n}</small><h3>${f ? esc(it.title) : '?'}</h3><p class="gem-hint">${esc(it.hint)}</p>
+            ${f ? `<div class="gem-why">${[['Why it\'s here', it.idea], ['How it was made', it.made], ['How it looks', it.look]].filter(x => x[1]).map(([h, t]) => `<p><b>${h}</b>${esc(t)}</p>`).join('')}</div>`
+              : `<button type="button" class="gem-show" aria-expanded="false">I give up, where is it?</button>
+            <div class="gem-how" hidden><p>${esc(it.how)}</p>${it.href ? `<a href="${it.href}"${it.href === 'index.html' ? ' data-room' : ''}>Go and try it →</a>` : ''}</div>`}</article>`; }).join('')}</div>`).join('')}</section>`);
+      const open = (b, on) => { b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; b.textContent = on ? 'Hide it again' : 'I give up, where is it?'; b.closest('.gem').classList.toggle('open', on); };
       $$('.gem-show', app).forEach(b => b.addEventListener('click', () => open(b, b.getAttribute('aria-expanded') !== 'true')));
-      $('#gems-all').addEventListener('click', e => { const all = $$('.gem-show', app), on = all.some(b => b.getAttribute('aria-expanded') !== 'true');
-        all.forEach(b => open(b, on)); e.target.textContent = on ? 'Cover them up again' : 'Show all the answers'; });
       if (location.hash === '#spoilers') setTimeout(() => $('#spoilers').scrollIntoView(), 60);
     }
   };

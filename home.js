@@ -31,8 +31,10 @@
     e.preventDefault();
     if (touch && armed !== a) {                    // first tap on a touch screen: glow + label, second tap opens
       armed && armed.classList.remove('armed'); armed = a; a.classList.add('armed');
-      const r = a.getBoundingClientRect(); tag.textContent = a.dataset.label + ' · tap again'; tag.classList.add('on');
-      tag.style.transform = `translate(${r.left + r.width / 2 - 40}px, ${r.top + r.height / 2}px)`; return;
+      // the label is pinned to the object (it scrolls with the page) and kept inside the screen
+      const r = a.getBoundingClientRect(); tag.textContent = a.dataset.label + ' · tap again'; tag.classList.add('on', 'pinned');
+      const w = tag.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+      tag.style.transform = `translate(${x + scrollX}px, ${r.top + r.height / 2 + scrollY}px)`; return;
     }
     go(a);
   });
@@ -175,7 +177,8 @@
     stars.innerHTML = Array.from({ length: 70 }, () => { const sparkle = rnd() < .3, s = sparkle ? 9 + rnd() * 9 : 2 + rnd() * 2.5, edge = rnd() < .6;   // mostly tiny dots, some sparkles
       const x = edge ? (rnd() < .5 ? rnd() * 9 : 91 + rnd() * 8) : 10 + rnd() * 80;
       return `<svg viewBox="0 0 24 24" style="left:${x}%;top:${rnd() * 99}%;width:${s}px;height:${s}px;opacity:${.6 + rnd() * .4};--t:${4 + rnd() * 5}s;--dl:${-rnd() * 8}s">${sparkle ? STAR : DOT}</svg>`; }).join(''); }
-  const sky = () => document.body.classList.toggle('night', plain.getBoundingClientRect().top < innerHeight * .55);
+  const roomEl = $('.room');   // night only once the room has (mostly) scrolled away, so the sky never shows around the room on a phone
+  const sky = () => document.body.classList.toggle('night', plain.getBoundingClientRect().top < innerHeight * .55 && (!roomEl || roomEl.getBoundingClientRect().bottom < innerHeight * .4));
   /* a shooting star, like the ones in the window, crosses the gap above "Off the clock" as it scrolls into view */
   const row = $('.sky-row', plain), cv = $('.shooting', row), cx = cv.getContext('2d');
   let flying = false;

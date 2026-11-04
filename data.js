@@ -358,9 +358,9 @@ window.SITE = {
      'teaching' -> Art page, 'photo' -> Photo page, 'textiles' -> Clothing page. page: true gets its own page. */
   experience: [
     /* work: summary = the longer text on the site, cv = the tighter version on the CV page */
-    { id: 'msc', kind: 'education', role: 'MSc in Interaction Design', place: 'Aalborg University', start: '2026', end: '2028', tags: [],
-      summary: 'Master\'s degree (kandidat) in Interaction Design, continuing from my bachelor\'s. Expected to finish in 2028.',
-      cv: 'Master\'s degree (kandidat) in Interaction Design, starting September 2026. Expected to finish in 2028.' },
+    { id: 'msc', kind: 'education', role: 'MSc in Interaction Design', place: 'Aalborg University', start: '2026', end: 'now', tags: [],
+      summary: 'Master\'s degree (kandidat) in Interaction Design, continuing from my bachelor\'s.',
+      cv: 'Master\'s degree (kandidat) in Interaction Design, since September 2026.' },
     { id: 'ba', kind: 'education', role: 'BA in Interaction Design', place: 'Aalborg University', start: '2020', end: '2025', tags: [],
       summary: 'Bachelor\'s degree in Interaction Design.',
       cv: 'Bachelor\'s degree in Interaction Design. Project work in AI interaction, game design, tangible interaction and participatory design, including a paper published at ACM CHI PLAY \'22. Included one year\'s leave to work at UngAalborg and two periods of maternity leave.',
@@ -377,8 +377,8 @@ window.SITE = {
       summary: 'Visual identities, logos, print and merchandise for small businesses and organisations: the BreadByKaerup logo and everything it ended up on, from signage and cups to two T-shirts, and the visual identity for SANA - The Wildlife Network. Open to new projects.',
       cv: 'Logos, visual identities, print and merchandise for small clients: the BreadByKaerup logo, signage, takeaway cups and two T-shirt designs (2020–2024), and the visual identity and business cards for SANA - The Wildlife Network (2021). Open to new projects.' },
     { id: 'photography', kind: 'work', role: 'Photographer', place: 'Friends & family', start: 'Ongoing', tags: ['photo'],
-      summary: 'Family portraits, weddings and events, and pregnancy shoots for friends and family. Unpaid, but every shoot runs from planning and directing on the day to editing the final pictures.',
-      cv: 'Unpaid photography for friends and family: family portraits, weddings and events, and pregnancy shoots, from planning and directing to editing the final pictures.' },
+      summary: 'Family portraits, weddings and events, and pregnancy shoots for friends and family. Every shoot runs from planning and directing on the day to editing the final pictures.',
+      cv: 'Photography for friends and family: family portraits, weddings and events, and pregnancy shoots, from planning and directing to editing the final pictures.' },
     { id: 'ungaalborg', kind: 'work', role: 'Creative Project Coordinator', place: 'UngAalborg', start: '2022', end: '2024', page: true, tags: ['teaching'],
       cover: 'media/ungaalborg/flowers.webp', photos: ['flowers', 'normal-life', 'records', 'squiggles', 'shapes', 'hama'].map(n => 'media/ungaalborg/' + n + '.webp'),
       /* things I designed while I was there */
@@ -513,17 +513,6 @@ window.SITE = {
     eyebrow: 'Made by hand',
     intro: 'Next to the design work I paint and draw, on canvas and on the iPad. Pick a door.',
     also: [['Photography', 'photo.html'], ['The notebook', 'sketchbook.html']],
-    /* signs and cards for other people's big days */
-    lettering: {
-      heading: 'Lettering & gifts',
-      text: 'Hand-lettered signs and cards for friends\' and family\'s big days.',
-      items: [
-        { src: 'media/art/dab-final.webp', cap: 'Baptism sign, 2026' },
-        { src: 'media/about/sign-wedding.webp', cap: 'Wedding welcome sign, 2026' },
-        { src: 'media/about/heart-sketch.webp', cap: 'A 25th anniversary: the sketch' },
-        { src: 'media/about/heart.webp', cap: '…and the finished heart, 2022' },
-        { src: 'media/about/card-rk.webp', cap: 'A card for R & K, 2025' }]
-    },
     doors: [
       { id: 'paintings', href: 'paintings.html', title: 'Paintings', unit: 'paintings', text: 'Canvases big and small, from The Pink Man to abstract pours. Click any piece to follow it from the first sketch to the finished painting (or not quite).', img: 'media/art/pink-final.webp?v=3' },
       { id: 'digital', href: 'digital.html', title: 'Digital art', unit: 'pieces', text: 'One-line drawings that draw themselves, posters that shift between colourways, and work made for Kaffebaren and BreadByKaerup.', clip: 'media/digital/line-5.mp4', bg: '#fff' }
@@ -533,17 +522,19 @@ window.SITE = {
   digital: {
     intro: 'Posters and one-line drawings. The drawings are made in Procreate as a single line, without lifting the pen, and sped up so each takes about half a minute to appear. Posters that come in several colourways slowly change from one to the next.',
     /* the grid: 4 columns, a row is a third of a column, so a 1 x 4 tile is exactly the drawings' 3:4.
-       [work number in the list below | 'navy' | 'black' | 'note', columns, rows, column, row]. The plain tiles are breathing room */
+       [work number in the list below | 'poster:id' | plain tile 'navy' | 'black' | 'clay' | 'moss' | 'note', columns, rows, column, row]. The plain tiles are breathing room */
     grid: [[3, 2, 8, 1, 1], ['poster:dream', 1, 4, 3, 1], [1, 1, 4, 4, 1], ['poster:blast', 2, 4, 3, 5],
-      ['poster:bbktee', 2, 8, 1, 9], [0, 1, 4, 3, 9], ['poster:bbklogo', 1, 4, 4, 9], [2, 1, 4, 3, 13], ['black', 1, 4, 4, 13],
+      ['poster:tee23', 1, 4, 1, 9], ['poster:bbklogo', 1, 4, 2, 9], ['clay', 1, 4, 1, 13], [0, 1, 4, 2, 13], [5, 2, 8, 3, 9],
       ['poster:kaffe', 1, 4, 1, 17], ['note', 1, 4, 2, 17], [7, 1, 4, 3, 17], ['poster:poop', 1, 4, 4, 17],
-      [5, 2, 8, 1, 21], [6, 1, 4, 3, 21], ['poster:kram', 1, 4, 4, 21], [8, 1, 4, 3, 25], ['navy', 1, 4, 4, 25],
-      ['poster:kfood', 1, 4, 1, 29], ['poster:mono', 1, 4, 2, 29], [4, 2, 8, 3, 29], ['poster:pixel', 1, 4, 1, 33], ['poster:ansvar', 1, 4, 2, 33],
-      ['poster:sana', 2, 4, 1, 37], ['poster:sanabadge', 1, 4, 3, 37], ['black', 1, 4, 4, 37]],
+      ['poster:sana', 2, 4, 1, 21], [6, 1, 4, 3, 21], ['poster:kram', 1, 4, 4, 21],
+      [8, 1, 4, 1, 25], ['navy', 1, 4, 2, 25], ['poster:teexmas', 1, 4, 1, 29], ['poster:mono', 1, 4, 2, 29], [4, 2, 8, 3, 25],
+      ['poster:kfood', 1, 4, 1, 33], ['moss', 1, 4, 2, 33], [2, 1, 4, 3, 33], ['poster:pixel', 1, 4, 4, 33],
+      ['black', 1, 4, 1, 37], ['poster:ansvar', 1, 4, 2, 37], ['poster:sanabadge', 1, 4, 3, 37], ['clay', 1, 4, 4, 37]],
     /* phones (2 columns): the same tiles in this order, filled row by row. Wide tiles take a whole row, the others pair up,
-       and no two plain tiles ever share an edge (they only meet corner to corner). A plain tile listed twice = its 1st and 2nd use */
-    gridMobile: [3, 'poster:dream', 1, 'poster:blast', 0, 'poster:bbklogo', 'poster:bbktee', 2, 'black', 'note', 'poster:kaffe', 7, 'poster:poop',
-      5, 6, 'poster:kram', 8, 'navy', 'poster:mono', 'poster:kfood', 4, 'poster:pixel', 'poster:ansvar', 'poster:sana', 'poster:sanabadge', 'black'],
+       and no two plain tiles ever share an edge (they only meet corner to corner). A plain tile listed twice = its 1st and 2nd use.
+       The two T-shirts and the two SANA pieces are kept far apart */
+    gridMobile: [3, 'poster:dream', 1, 'poster:blast', 'poster:tee23', 'poster:bbklogo', 5, 'clay', 0, 'poster:kaffe', 7, 'poster:poop', 'note',
+      'poster:sana', 6, 'poster:kram', 8, 'navy', 'poster:teexmas', 'poster:mono', 4, 'poster:kfood', 'moss', 2, 'poster:pixel', 'black', 'poster:ansvar', 'poster:sanabadge', 'clay'],
     /* posters. Several colourways of one design share a tile and slowly change from one to the next */
     posters: {
       dream: { title: 'Dream Team', medium: 'Poster, four colourways', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: [1, 2, 3, 4].map(n => `media/digital/posters/dream-${n}.webp?v=2`) },
@@ -561,7 +552,8 @@ window.SITE = {
       kaffe: { title: 'Meget mere end bare kaffe', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: [0, 3, 5, 8].map(n => `media/kaffebaren/poster-${n}.webp`) },
       kram: { title: 'Kaffe er som et kram', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: ['media/kaffebaren/poster-2.webp'] },
       kfood: { title: 'Lad dig friste', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: ['media/kaffebaren/poster-7.webp'] },
-      bbktee: { title: 'T-shirt prints', medium: 'For BreadByKaerup', from: 'BreadByKaerup', href: 'project.html?id=breadbykaerup', imgs: ['media/breadbykaerup/tee-2023.webp', 'media/breadbykaerup/tee-xmas.webp'] },
+      tee23: { title: 'T-shirt print', medium: 'For BreadByKaerup', from: 'BreadByKaerup', href: 'project.html?id=breadbykaerup', imgs: ['media/breadbykaerup/tee-2023.webp'] },
+      teexmas: { title: 'Christmas T-shirt', medium: 'For BreadByKaerup', from: 'BreadByKaerup', href: 'project.html?id=breadbykaerup', imgs: ['media/breadbykaerup/tee-xmas.webp'] },
       bbklogo: { title: 'The logo', medium: 'For BreadByKaerup', from: 'BreadByKaerup', href: 'project.html?id=breadbykaerup', imgs: ['media/breadbykaerup/logo-circle.webp'], fit: 'contain' }
     },
     note: 'One line. No lifting the pen.',
@@ -681,7 +673,7 @@ window.SITE = {
   about: {
     hello: 'Interaction designer who can\'t stop exploring, ideating and making things.',
     /* practical facts for whoever is skimming */
-    now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–2028)'], ['Open to', 'Student jobs, internships and freelance projects'], ['Based in', 'Aalborg, Denmark']],
+    now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–now)'], ['Open to', 'Student jobs, internships, freelance projects, and a full-time job if it\'s exciting enough'], ['Based in', 'Aalborg, Denmark']],
       links: [['See my CV', 'cv.html'], ['Get in touch', 'contact.html']] },
     /* portrait: { src: 'media/about/your-photo.webp', cap: 'that\'s me' },   <- add when the new photo is in */
     made: {
@@ -750,24 +742,24 @@ window.SITE = {
         pdf: 'files/recommendation-freyja-cornelius.pdf' }]
   },
 
-  /* SPOILERS: the hidden gems, behind a reveal each. Reached from the footer. */
+  /* the hidden gems: hints only, until one is found. Then: idea (why it is there), made (how), look (the visuals). how = where it hides, for anyone who gives up */
   gems: {
-    intro: 'The site is full of little things that only happen if you poke at them. Here is where they hide. Each answer stays covered until you ask for it, so you can still go looking yourself.',
+    intro: 'The site is full of little things that only happen if you poke at them. Below are the hints. Once you find one, you can read why it is there and how it was made.',
     groups: [
       { title: 'In the room', items: [
-        { id: 'moon', title: 'Day and night', hint: 'Something in the sky can be clicked.', how: 'The room follows the clock on your device: day in the daytime, night in the evening. Click the moon (or, in daylight, the sun) to switch, and the rest of the site follows.', href: 'index.html' },
-        { id: 'lava', title: 'The lava lamp', hint: 'Not everything that glows is only glowing.', how: 'Click the lava lamp and the lava changes colour.', href: 'index.html' },
-        { id: 'shelf', title: 'The shelf lamp', hint: 'It is a bit dark in that corner.', how: 'Click the little lamp on the shelf to switch it on and off.', href: 'index.html' },
-        { id: 'record', title: 'The record player', hint: 'Put something on.', how: 'Click the record player and pick a record. The music is made right there in your browser.', href: 'index.html' },
-        { id: 'markers', title: 'The markers', hint: 'She is drawing. You can too.', how: 'Pick up one of the markers on the desk and draw on the room. Pin your drawing, and it follows you around the site.', href: 'index.html' },
-        { id: 'plants', title: 'The plants', hint: 'Brush past them.', how: 'Move the cursor through the plants and the leaves rustle.', href: 'index.html' },
-        { id: 'stars', title: 'Shooting stars', hint: 'Keep an eye on the night sky.', how: 'Now and then a shooting star crosses the window. There are more in the night sky on the Digital art page.', href: 'index.html' }] },
+        { id: 'moon', title: 'Day and night', hint: 'Something in the sky can be clicked.', idea: 'A room feels more like a room when it knows what time it is.', made: 'There are two full versions of the illustration, night and day, plus every moving piece in both. The new set loads and is swapped in all at once, so nothing flickers.', look: 'The same room and colours, just in different light: a pale blue sky, softer shadows, and the rest of the site turns lighter too.', how: 'The room follows the clock on your device: day in the daytime, night in the evening. Click the moon (or, in daylight, the sun) to switch, and the rest of the site follows.', href: 'index.html' },
+        { id: 'lava', title: 'The lava lamp', hint: 'Not everything that glows is only glowing.', idea: 'A lava lamp that only sits there felt like a waste, so it had to work.', made: 'The wax isn\'t a video. It\'s worked out live, pixel by pixel, inside the shape of the glass, and each click blends to the next colour.', look: 'Every colour is taken from the room itself: the red wax, the sky, the sunflower, the plants.', how: 'Click the lava lamp and the lava changes colour.', href: 'index.html' },
+        { id: 'shelf', title: 'The shelf lamp', hint: 'It is a bit dark in that corner.', idea: 'A small reward for the curious: a corner that is a bit darker than the rest.', made: 'A separate layer of warm light is laid over the shelf and only blends in while the lamp is on.', look: 'The light spills onto the books and the plant, the way a real lamp would.', how: 'Click the little lamp on the shelf to switch it on and off.', href: 'index.html' },
+        { id: 'record', title: 'The record player', hint: 'Put something on.', idea: 'A record player you can\'t play felt wrong.', made: 'The tunes are made in your browser while they play, from simple sound waves, so there are no music files to load. The record spins and the tonearm bobs along.', look: 'Little music notes float up from the player when you hover over it.', how: 'Click the record player and pick a record. The music is made right there in your browser.', href: 'index.html' },
+        { id: 'markers', title: 'The markers', hint: 'She is drawing. You can too.', idea: 'She is drawing, so you should be able to draw too.', made: 'The paper slides up when you pick up a marker, the cap pops off and lands on the desk, and your lines are smoothed as you draw. A pinned drawing is kept while you look around the site.', look: 'The marker colours match the ones on the desk, and a pinned drawing is held up with washi tape, like in the notebook.', how: 'Pick up one of the markers on the desk and draw on the room. Pin your drawing, and it follows you around the site.', href: 'index.html' },
+        { id: 'plants', title: 'The plants', hint: 'Brush past them.', idea: 'I wanted the room to feel alive, even when nothing is clicked.', made: 'Every leaf is cut out on its own and gets pushed aside in the direction the cursor moves.', look: 'The leaves move a little and then settle, so the picture never looks broken.', how: 'Move the cursor through the plants and the leaves rustle.', href: 'index.html' },
+        { id: 'stars', title: 'Shooting stars', hint: 'Keep an eye on the night sky.', idea: 'A small surprise for the people who look closely.', made: 'Each shooting star is drawn on the spot, with a tail that fades out behind it.', look: 'Same warm white as the stars in the illustration, so it looks like part of the picture.', how: 'Now and then a shooting star crosses the window. There are more in the night sky on the Digital art page.', href: 'index.html' }] },
       { title: 'Around the site', items: [
-        { id: 'logo', title: 'The logo', hint: 'Say hi to her.', how: 'Hover over the portrait in the top-left corner, or tap it on a phone, and she winks and sticks her tongue out.' },
-        { id: 'arcade', title: 'The arcade', hint: 'Insert coin.', how: 'On the games page the game hides behind INSERT COIN. And the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes the cabinet glow in rainbow colours.', href: 'games.html' },
-        { id: 'phone', title: 'The phone', hint: 'She is watching the send button.', how: 'On the contact page her face winks when you are about to send, and blows a kiss once your message is ready.', href: 'contact.html' },
-        { id: 'camera', title: 'The camera', hint: 'Say cheese.', how: 'Open a photo on the Photo & video page and the camera flashes.', href: 'photo.html' },
-        { id: 'notebook', title: 'The notebook', hint: 'Some drawings are only taped at the top.', how: 'In the notebook, a few drawings are taped along the top edge only. Click one and it flips up: there is a quote written underneath.', href: 'sketchbook.html' }] }]
+        { id: 'logo', title: 'The logo', hint: 'Say hi to her.', idea: 'A logo of me should be able to react like me.', made: 'A drawing of my face, with a few extra expressions drawn for it: a wink and a tongue sticking out.', look: 'Drawn to look like the character in the room, simplified so it still reads at a small size.', how: 'Hover over the portrait in the top-left corner, or tap it on a phone, and she winks and sticks her tongue out.' },
+        { id: 'arcade', title: 'The arcade', hint: 'Insert coin.', idea: 'Games are made to be played, not just looked at.', made: 'The game waits behind INSERT COIN, like a real cabinet. The Konami code is a nod to a classic cheat.', look: 'Pixel type and the colours of the arcade in the room.', how: 'On the games page the game hides behind INSERT COIN. And the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes the cabinet glow in rainbow colours.', href: 'games.html' },
+        { id: 'phone', title: 'The phone', hint: 'She is watching the send button.', idea: 'Writing to a stranger can feel a bit formal. A face on the other end makes it friendlier.', made: 'I drew my face in a few expressions, and they change as you write: a wink before you send, a kiss once it\'s ready.', look: 'The phone is the red one from the desk, drawn in the same soft style as the room.', how: 'On the contact page her face winks when you are about to send, and blows a kiss once your message is ready.', href: 'contact.html' },
+        { id: 'camera', title: 'The camera', hint: 'Say cheese.', idea: 'Photos should feel like they were just taken.', made: 'Opening a photo fires a quick white flash over the page.', look: 'Short and soft, so it surprises you without blinding you.', how: 'Open a photo on the Photo & video page and the camera flashes.', href: 'photo.html' },
+        { id: 'notebook', title: 'The notebook', hint: 'Some drawings are only taped at the top.', idea: 'Notebooks always hide a few things between the pages.', made: 'Some drawings are only taped along the top, so they flip up and lie flat over the tape, with a quote written underneath.', look: 'Drawn tape and real sketches, cleaned up so they sit on the page like paper.', how: 'In the notebook, a few drawings are taped along the top edge only. Click one and it flips up: there is a quote written underneath.', href: 'sketchbook.html' }] }]
   },
 
   /* BEHIND THE PORTFOLIO: not project 09. A small behind-the-scenes story, reached from the room, the footer and the About page. */
@@ -806,7 +798,7 @@ window.SITE = {
           { src: 'media/behind/explore-6.webp', cap: '…compared detail by detail before choosing', w: 1400, h: 1050, natural: true }] },
       { title: 'Making it move', text: [
         'A static illustration wasn\'t enough. I wanted the room to respond.',
-        'I brought the image into Claude and used it as a coding partner while developing the interactive experience. Again, the process was a mixture of prompting, testing, correcting and manual work.',
+        'I brought the image into Claude and used it as a coding tool while developing the interactive experience. Again, the process was a mixture of prompting, testing, correcting and manual work.',
         'When elements needed to move independently, I sometimes had to separate and prepare parts of the illustration myself. When an interaction didn\'t behave the way I wanted, I iterated on the implementation or changed it.'],
         board: [
           { src: 'media/behind/part-hair.webp', cap: 'Hair', w: 700, h: 661, tile: true, cut: true },
@@ -827,18 +819,34 @@ window.SITE = {
         board3: [
           { src: 'media/behind/iter-arcade.webp', cap: 'The arcade hover, version after version, on an earlier room', w: 1600, h: 483, natural: true },
           { src: 'media/behind/iter-hand-edge.webp', cap: 'Several tries at a clean edge around the hand', w: 616, h: 820, natural: true },
-          { src: 'media/behind/iter-lava.webp', cap: 'Colours for the lava', w: 1200, h: 544, natural: true },
           { src: 'media/behind/iter-leaves.webp', cap: 'Leaves at rest and moving', w: 900, h: 700, natural: true },
-          { src: 'media/behind/iter-backgrounds.webp', cap: 'The room against different page colours', w: 1600, h: 350, natural: true },
-          { src: 'media/behind/iter-front.webp', cap: 'Two takes on the front page', w: 1600, h: 446, natural: true }] }
+] },
+      { title: 'First tries', text: [
+        'Not everything worked the first time. These are the parts that changed the most along the way, from the first attempt to what is on the site now.'],
+        progress: [
+          { title: 'The lava lamp', text: 'The first moving wax worked, but it was only red. Later a click changed the colour, but red to orange was hard to notice. Now every click gives a clearly different colour, all taken from the room.',
+            steps: [{ src: 'media/behind/prog-lava-1.webp', cap: 'First try: moving wax, on an earlier version of the room', w: 495, h: 696, natural: true },
+                    { src: 'media/behind/prog-lava-2.webp', cap: 'Now: six colours, one click at a time', w: 1140, h: 468, natural: true }] },
+          { title: 'The logo', text: 'It started as initials and a name. Then the logo became a little lava lamp: wax drifting inside a bubble, gathering into my name when you hovered over it. In the end it became a portrait, drawn to look like the character in the room.',
+            steps: [{ src: 'media/behind/prog-logo-1.webp', cap: 'First: initials and a serif name', w: 484, h: 188, natural: true },
+                    { video: 'media/behind/prog-logo-2.mp4', poster: 'media/behind/prog-logo-2-poster.webp', cap: 'Then: a lava lamp that turned into my name', w: 720, h: 480 },
+                    { src: 'media/behind/prog-logo-3.webp', cap: 'Now: a portrait that winks back', w: 284, h: 192, natural: true }] },
+          { title: 'The front page', text: 'The first front page used a serif typeface on white. A dark blue version came next. Now the type is cleaner and the room gets more space.',
+            steps: [{ src: 'media/behind/prog-front-1.webp', cap: 'First: serif type on white', w: 1400, h: 875, natural: true },
+                    { src: 'media/behind/prog-front-2.webp', cap: 'Then: everything on dark blue', w: 1400, h: 875, natural: true },
+                    { src: 'media/behind/prog-front-3.webp', cap: 'Now', w: 1400, h: 875, natural: true }] },
+          { title: 'The notebook', text: 'The first notebook was lined pages with placeholder pictures. A test with pressed flowers and a pen looked too much like clip art next to the rest of the site, so I ended up somewhere in between.',
+            steps: [{ src: 'media/behind/prog-nb-1.webp', cap: 'First: lined pages and placeholders', w: 1400, h: 988, natural: true },
+                    { src: 'media/behind/prog-nb-2.webp', cap: 'A test with flowers and a pen', w: 1156, h: 799, natural: true },
+                    { src: 'media/behind/prog-nb-3.webp', cap: 'Now: real sketches, drawn tape and hidden quotes', w: 1400, h: 968, natural: true }] }] }
     ],
     stance: { label: 'Where I stand', heading: 'So, where do I stand on AI?', text: [
       'I use AI to think further, not to think less.',
       'It\'s very good at producing answers. Asking the right questions, and knowing a good answer when I see one, is still up to me.',
-      'I\'m excited by what it makes possible, but I\'m also cautious about how we use it. It can take an idea to a tangible first draft incredibly quickly, remove repetitive work and become a powerful sparring partner. But I still want the idea, intention and point of view to come from me.',
+      'I\'m excited by what it makes possible, but I\'m also cautious about how we use it. It can take an idea to a first draft quickly, take over repetitive work and suggest directions I hadn\'t thought of. But I still want the idea, intention and point of view to come from me.',
       'I don\'t blindly trust what a model gives me, and I don\'t think something is good simply because it was produced quickly. I question it, edit it, combine it with my own work, discard what doesn\'t work and do things by hand when that gives a better result.',
       'This portfolio was created that way. AI appears throughout the process, but there was never a button that said “make my portfolio.”',
-      'For me, AI is a creative tool, and an incredibly powerful one. But the thinking, decisions and responsibility still belong to the person using it.'] },
+      'For me, AI is a creative tool, and a useful one. But the thinking, decisions and responsibility still belong to the person using it.'] },
     closing: { steps: ['Idea', 'Exploration', 'Judgement', 'Iteration', 'Execution'], line: 'The tools can change. The responsibility for the outcome doesn\'t.' }
   }
 };

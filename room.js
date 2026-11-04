@@ -111,13 +111,13 @@ window.__roomOn = true;
   // lava colours: click the lamp to cycle; the change blends smoothly over ~0.8 s
   // colours taken from the illustration itself (edge = a darker shade of the same colour)
   const P = (name, r, g, b) => ({ name, core: [r, g, b], edge: [r * .68 | 0, g * .68 | 0, b * .68 | 0] });
-  const PALETTES = [
+  const PALETTES = [                   // each click jumps to a clearly different colour
     { name: 'red', core: [206, 22, 36], edge: [150, 12, 24] },   // the lamp's own painted wax
-    P('orange', 220, 79, 49),      // clouds, planet, record player
-    P('navy', 23, 52, 96),         // arcade, night sky
-    P('blue', 54, 80, 140),        // striped shirt, tiger
-    P('green', 40, 92, 62),        // window frame, binders, plants
-    P('ochre', 168, 112, 54),      // sunflower, wood, frames
+    P('blue', 38, 120, 210),       // the day sky, brighter
+    P('yellow', 246, 190, 40),     // the sun and the sunflower
+    P('green', 46, 150, 84),       // plants and the window frame
+    P('pink', 228, 82, 150),       // a warm pink
+    P('purple', 112, 64, 190),     // dusk
   ];
   let pal = 0, from = PALETTES[0], to = PALETTES[0], mixT0 = -1;
   const CORE = PALETTES[0].core.slice(), EDGE = PALETTES[0].edge.slice();

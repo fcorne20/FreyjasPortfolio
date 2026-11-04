@@ -128,7 +128,7 @@
     h.innerHTML = `<div class="wrap"><a class="logo logo-lava" href="index.html" data-room aria-label="${esc(P.short)}, back to the room">${lavaLogo()}</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="main-nav" aria-label="Main">${S.nav.map(n => `<a href="${n.href}"${n.href === navActive ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}
-      ${page === 'home' ? '<a class="nav-btn list" href="#index">View as list</a>' : ''}</nav></div>`;
+</nav></div>`;
     document.body.prepend(h); initLava($('.logo', h));
     // touch screens have no hover: a tap makes her wink first, then goes to the room
     if (!LAVA_ON) { const lg = $('.logo', h); lg.addEventListener('click', e => { if (!matchMedia('(hover: none)').matches || reduce || lg.classList.contains('wink')) return;
@@ -366,21 +366,32 @@
 
   header(); footer(); transitions();
 
-  /* ---------- hidden gems: finding one shows a small, quiet score (1/13). Remembered in this browser only.
-     Clicking the score leads to the spoilers in Behind the portfolio ---------- */
+  /* ---------- hidden gems: finding one shows a small, quiet score (1/12). Remembered in this browser only.
+     Right after a find, clicking the score opens a short card about that gem; otherwise it leads to the hints in Behind the portfolio ---------- */
   const GEMS = ((S.gems || {}).groups || []).flatMap(g => g.items.map(i => i.id)).filter(Boolean);
   let found = []; try { found = JSON.parse(localStorage.getItem('gems-found') || '[]').filter(id => GEMS.includes(id)); } catch (e) {}
-  let badge = null, quiet;
+  let badge = null, quiet, latest = null, card = null;
+  const ITEMS = ((S.gems || {}).groups || []).flatMap(g => g.items);
+  // a found gem can be read about: why it is there, how it was made and how it looks
+  const closeCard = () => { if (card) { card.remove(); card = null; } };
+  const openCard = id => { const it = ITEMS.find(i => i.id === id); if (!it) return; closeCard();
+    card = document.createElement('div'); card.className = 'gem-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Hidden gem: ' + it.title);
+    card.innerHTML = `<button type="button" class="gc-x" aria-label="Close">×</button><small>Hidden gem · ${found.length} of ${GEMS.length}</small><h3>${esc(it.title)}</h3>
+      ${[['Why it\'s here', it.idea], ['How it was made', it.made], ['How it looks', it.look]].filter(x => x[1]).map(([h, t]) => `<p><b>${h}</b>${esc(t)}</p>`).join('')}
+      <a href="behind.html#spoilers">${found.length < GEMS.length ? 'Hints for the others →' : 'All the gems →'}</a>`;
+    document.body.append(card); $('.gc-x', card).addEventListener('click', closeCard); $('.gc-x', card).focus(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
   const showScore = (fresh) => {
     if (!found.length || !GEMS.length) return;
     if (!badge) { badge = document.createElement('a'); badge.className = 'gem-score'; badge.href = 'behind.html#spoilers';
+      badge.addEventListener('click', e => { if (latest) { e.preventDefault(); openCard(latest); latest = null; badge.classList.remove('fresh'); } });
       document.body.append(badge); }
-    badge.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h8l4 5-8 10L2 8z"/><path d="M2 8h16M6 3l4 15 4-15" fill="none"/></svg><span class="gs-new">${fresh ? 'Hidden gem!' : ''}</span><b>${found.length}/${GEMS.length}</b>`;
-    badge.setAttribute('aria-label', `Hidden gems found: ${found.length} of ${GEMS.length}`); badge.title = found.length < GEMS.length ? 'There are more to find' : 'You found them all!';
+    badge.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h8l4 5-8 10L2 8z"/><path d="M2 8h16M6 3l4 15 4-15" fill="none"/></svg><span class="gs-new">${fresh ? 'Hidden gem! See why →' : ''}</span><b>${found.length}/${GEMS.length}</b>`;
+    badge.setAttribute('aria-label', fresh ? `Hidden gem found (${found.length} of ${GEMS.length}). Read about it` : `Hidden gems found: ${found.length} of ${GEMS.length}`); badge.title = found.length < GEMS.length ? 'There are more to find' : 'You found them all!';
     badge.classList.toggle('all', found.length === GEMS.length);
-    if (fresh) { badge.classList.remove('fresh'); void badge.offsetWidth; badge.classList.add('fresh'); clearTimeout(quiet); quiet = setTimeout(() => badge.classList.remove('fresh'), 3200); }
+    if (fresh) { badge.classList.remove('fresh'); void badge.offsetWidth; badge.classList.add('fresh'); clearTimeout(quiet); quiet = setTimeout(() => { badge.classList.remove('fresh'); latest = null; }, 7000); }
   };
-  window.gemFound = id => { if (!GEMS.includes(id) || found.includes(id)) return; found.push(id);
+  window.gemFound = id => { if (!GEMS.includes(id) || found.includes(id)) return; found.push(id); latest = id;
     try { localStorage.setItem('gems-found', JSON.stringify(found)); } catch (e) {}
     showScore(true); document.dispatchEvent(new CustomEvent('gem:found', { detail: id })); };
   window.gemsFound = () => found.slice();
@@ -392,5 +403,5 @@
     if (t.closest('.logo') && matchMedia('(hover: none)').matches) gemFound('logo'); }, true);
   document.addEventListener('mouseover', e => { const t = e.target; if (!t.closest) return;
     if (t.closest('.logo-lava, .site-header .logo')) gemFound('logo');
-    if (page === 'contact' && t.closest('#composer button[type=submit]')) gemFound('phone'); });
+    if (page === 'contact' && t.closest('#pm-send')) gemFound('phone'); });
 })();
