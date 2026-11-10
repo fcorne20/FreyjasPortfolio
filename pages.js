@@ -78,6 +78,16 @@
         }
         return `<figure class="slot"><div class="slot-img" style="aspect-ratio:${ratio}"><img src="${ph(p.id + seed, kind, ratio)}" alt="" loading="lazy">${video ? fakeVideo(p.id + seed) : ''}</div>
         ${label ? `<figcaption><span>Image to come</span>${esc(label)}</figcaption>` : ''}</figure>`; };
+      // a results chart drawn in the site's own style: how much more (or less) likely each reading was, per group, on a doubling scale
+      const oddsChart = c => { const lo = Math.log2(c.min || .25), hi = Math.log2(c.max || 16), x = v => ((Math.log2(v) - lo) / (hi - lo) * 100).toFixed(2);
+        const TL = { .25: '\u00bc\u00d7', .5: '\u00bd\u00d7', 1: '1\u00d7', 2: '2\u00d7', 4: '4\u00d7', 8: '8\u00d7', 16: '16\u00d7' }, ticks = (c.ticks || [.25, .5, 1, 2, 4, 8, 16]).map(t => `<i style="left:${x(t)}%">${TL[t] || t + '\u00d7'}</i>`).join('');
+        return `<figure class="odds"><figcaption><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ''}</figcaption>
+          <div class="odds-key">${c.labels.map((l, k) => `<span><i class="k${k}"></i>${esc(l)}</span>`).join('')}<span><i class="ns"></i>${esc(c.nsLabel || 'no clear effect')}</span></div>
+          ${c.groups.map(g => `<div class="odds-group"><h4>${esc(g.name)}</h4>${g.note ? `<p>${esc(g.note)}</p>` : ''}<div class="odds-rows">
+            ${g.values.map((v, k) => { const [val, sig] = v, a = Math.min(x(val), x(1)), w = Math.abs(x(val) - x(1));
+              return `<div class="odds-row"><span class="odds-l">${esc(c.labels[k])}</span><span class="odds-track"><i class="odds-bar k${k}${sig ? '' : ' ns'}" style="left:${a}%;width:${w.toFixed(2)}%"></i><b style="left:${x(val)}%" class="${val >= 1 ? 'r' : 'l'}">${(val >= 1 ? val.toFixed(1).replace('.0', '') : val.toFixed(2)) + '×'}</b></span></div>`; }).join('')}</div></div>`).join('')}
+          <div class="odds-axis"><span class="odds-l"></span><span class="odds-track">${ticks}<em style="left:${x(1)}%">${esc(c.oneLabel || 'same as without')}</em></span></div>
+          ${c.after ? `<p class="odds-after">${esc(c.after)}</p>` : ''}</figure>`; };
       const section = (s, n) => `<section class="cs-sec${s.visual && !s.board && !s.compare && !s.messages ? ' has-visual' : ''}${n % 2 ? ' flip' : ''}" ${s.id ? `id="${s.id}"` : ''}><header><span class="cs-n">${String(n + 1).padStart(2, '0')}</span><h3>${esc(s.title)}</h3></header>
         <div class="cs-body">${paras(s.text)}${s.note ? `<aside class="cs-note"><b>${esc(s.note.label)}</b>${esc(s.note.text)}</aside>` : ''}</div>
         ${s.quote ? `<blockquote class="cs-quote">${esc(s.quote)}</blockquote>` : ''}
@@ -122,6 +132,7 @@
           ${r ? `<section class="cs-block cs-result"><div class="eyebrow">${esc(r.label || (p.takeawayLabel === 'Reflection' ? 'The outcome' : 'The result'))}</div><h2>${esc(r.heading)}</h2>
             <div class="cs-result-grid"><div class="cs-lead">${paras(r.text)}</div>${r.stat ? `<div class="cs-stat"><b>${esc(r.stat[0])}</b><span>${esc(r.stat[1])}</span></div>` : ''}</div>
             ${r.visual ? slot('result', r.visual, 16 / 9) : ''}
+            ${r.chart ? oddsChart(r.chart) : ''}
             ${r.feature ? `<div class="cs-feature">${slot('rf', r.feature[0], 9 / 16)}<div class="cs-feature-side">${r.feature.slice(1).map((b, k) => slot('rf' + k, b, 4 / 3)).join('')}</div></div>` : ''}
             ${r.board ? `<div class="cs-board${r.boardDocs ? ' docs' : ''}" style="margin-top:28px;${cols(r.board)}">${r.board.map((b, k) => slot('r' + k, b, 4 / 3)).join('')}</div>` : ''}
             ${r.board2 ? `${r.board2Label ? `<p class="cs-mini" style="margin-top:36px">${esc(r.board2Label)}</p>` : ''}<div class="cs-board" style="margin-top:12px;--cols:${r.board2.length}">${r.board2.map((b, k) => slot('rr' + k, b, 3 / 4)).join('')}</div>` : ''}
@@ -346,14 +357,14 @@
           <path d="M10 ${y} C14 ${y - 4} 26 ${y - 5} 34 ${y - 4}" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
           <circle cx="6" cy="${y + 5}" r="3.4" fill="#cdbf9f"/><circle cx="54" cy="${y + 5}" r="3.4" fill="#cdbf9f"/>`; }).join('');
       const fit = () => { const k = fitBox.clientWidth / 1100; stage.style.transform = `scale(${k})`; stage.k = k;
-        $$('.nbk-pages .nbk-sheet', app).forEach(s => { const kk = s.parentElement.clientWidth / W; s.style.transform = `scale(${kk})`; s.parentElement.style.height = H * kk + 'px'; }); };
+        const ps = $('#nbkPages .nbk-pstage'); if (ps) { const kk = $('#nbkPages').clientWidth / W; ps.style.transform = `scale(${kk})`; $('#nbkPages').style.height = (H + 34) * kk + 'px'; } };
       // washi tape with torn ends (the same tear every visit)
       const tape = (t, seed) => { const r = rng(hash('tape' + seed)), j = () => (r() * 6).toFixed(1), z = [0, 1, 2, 3, 4, 5, 6].map(i => i / 6);
         const pts = [...z.map(f => `${j()}px ${f * 100}%`), ...z.slice().reverse().map(f => `calc(100% - ${j()}px) ${f * 100}%`)];
         return `<i class="nbk-tape ${t.c}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;transform:rotate(${t.r}deg);clip-path:polygon(${pts.join(',')})"></i>`; };
       const item = (it, i, key) => {
         const pos = `left:${it.x}px;top:${it.y}px;width:${it.w}px;--r:${it.r || 0}deg${it.z ? `;z-index:${it.z}` : ''}`;
-        if (it.t === 'note') return `<p class="nbk-note" style="${pos}">${esc(it.text)}</p>`;
+        if (it.t === 'note') return `<p class="nbk-note" style="${pos}">${esc(it.phone && mob.matches ? it.phone : it.text)}</p>`;
         if (it.t === 'title') return `<p class="nbk-note nbk-title" style="${pos}">${esc(it.text)}</p>`;
         if (it.t === 'link') return `<p class="nbk-note" style="${pos}"><a href="${it.href}">${esc(it.text)}</a></p>`;
         if (it.t === 'pic') return `<div class="nbk-it nbk-pic" data-i="${i}" style="${pos}"><div class="nbk-print"><img src="${it.src}" alt="" loading="lazy" decoding="async"></div>${(it.tapes || []).map((t, k) => tape(t, key + i + k)).join('')}</div>`;
@@ -365,7 +376,7 @@
         return ''; };
       const pageHTML = (s, side) => SP[s] ? '<div class="nbk-grain"></div>' + SP[s][side].map((it, i) => item(it, i, s + side)).join('') + `<span class="nbk-pno">${s * 2 + (side === 'L' ? 1 : 2)}</span>` : '';
       let cur = 0, zTop = 25; const found = new Set();
-      const count = () => { $('#nbkCount').textContent = mob.matches ? '' : `${cur + 1} / ${SP.length}`;
+      const count = () => { $('#nbkCount').textContent = mob.matches ? `${pcur + 1} / ${PG.length}` : `${cur + 1} / ${SP.length}`;
         $('#nbkFound').textContent = found.size ? ` · ${found.size} of ${NHID} hidden notes found` : ''; };
       // ---- move the prints; lift the taped ones ----
       const local = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / stage.k, (e.clientY - r.top) / stage.k]; };
@@ -387,9 +398,48 @@
       }
       function render() { $('#pL').innerHTML = pageHTML(cur, 'L'); $('#pR').innerHTML = pageHTML(cur, 'R');
         bind($('#pL'), cur, 'L', () => stage.k); bind($('#pR'), cur, 'R', () => stage.k); count(); }
-      // phones: every page, one under the other
-      function renderPhone() { $('#nbkPages').innerHTML = SP.map((_, s) => ['L', 'R'].map(side => `<div class="nbk-solo"><div class="nbk-sheet nbk-page" data-s="${s}" data-side="${side}">${pageHTML(s, side)}</div></div>`).join('')).join('');
-        $$('#nbkPages .nbk-sheet', app).forEach(p => bind(p, +p.dataset.s, p.dataset.side, () => p.getBoundingClientRect().width / W)); fit(); count(); }
+      // phones: a notepad bound at the top. Swipe a page up (or tap it) and it flips over the spiral; swipe down to bring the last one back
+      const PG = SP.flatMap((_, s) => ['L', 'R'].map(side => [s, side])), PH = H + 34;   // every page in order; 34 px for the spiral on top
+      let pcur = 0, pbusy = false;
+      const sheet = (i, cls) => { const [s, side] = PG[i]; return `<div class="nbk-pp ${cls}" data-i="${i}"><div class="nbk-page nbk-ppf ${side}" data-s="${s}" data-side="${side}">${pageHTML(s, side)}<i class="nbk-ppshade"></i></div><div class="nbk-ppb"></div></div>`; };
+      function renderPhone() {
+        const box = $('#nbkPages'), k = () => box.clientWidth / W;
+        box.innerHTML = `<div class="nbk-pstage"><div class="nbk-pcover"></div><div class="nbk-pedge"></div><div class="nbk-pstack">
+          ${PG[pcur + 1] ? sheet(pcur + 1, 'under') : ''}${sheet(pcur, 'front')}</div>
+          <svg class="nbk-prings" viewBox="0 0 520 44" aria-hidden="true">${Array.from({ length: 13 }, (_, i) => { const x = 32 + i * 38;
+            return `<circle cx="${x}" cy="40" r="3.6" fill="#cdbf9f"/><path d="M${x - 1} 40 C${x - 3} 22 ${x - 2} 8 ${x + 6} 6 C${x + 12} 5 ${x + 13} 12 ${x + 12} 18" fill="none" stroke="#2a2b30" stroke-width="5" stroke-linecap="round"/><path d="M${x + 3} 10 C${x + 6} 8 ${x + 8} 9 ${x + 9} 12" stroke="rgba(255,255,255,.4)" stroke-width="1.4" fill="none" stroke-linecap="round"/>`; }).join('')}</svg></div>`;
+        const st = $('.nbk-pstage', box); box.style.height = PH * k() + 'px'; st.style.transform = `scale(${k()})`;
+        $$('.nbk-ppf', box).forEach(pg => bind(pg, +pg.dataset.s, pg.dataset.side, () => k()));
+        count();
+        // swipe (or drag) up to flip the page over the spiral, down to bring the previous one back; a tap turns forward
+        const stack = $('.nbk-pstack', st);
+        stack.onpointerdown = e => {
+          if (pbusy || e.button > 0 || e.target.closest('.nbk-flap, a, .nbk-flapwrap.open')) return;
+          const y0 = e.clientY, x0 = e.clientX, t0 = performance.now(), hpx = PH * k(); let mode = null, page = null, ang = 0;
+          const mv = ev => { const dy = ev.clientY - y0, dx = ev.clientX - x0;
+            if (!mode) { if (Math.abs(dy) < 8) return; if (Math.abs(dx) > Math.abs(dy)) { end(); return; }
+              mode = dy < 0 ? 'fwd' : 'back';
+              if (mode === 'fwd' && !PG[pcur + 1]) { mode = null; return; }
+              if (mode === 'back') { if (!pcur) { mode = null; return; } stack.insertAdjacentHTML('beforeend', sheet(pcur - 1, 'flipper back-in')); page = stack.lastElementChild; bind($('.nbk-ppf', page), PG[pcur - 1][0], PG[pcur - 1][1], () => k()); }
+              else page = $('.front', stack);
+              page.classList.add('flipping'); }
+            ang = mode === 'fwd' ? Math.max(0, Math.min(180, -dy / hpx * 200)) : Math.max(0, Math.min(180, 180 - dy / hpx * 200));
+            setAng(page, ang); };
+          const end = ev => { stack.removeEventListener('pointermove', mv); stack.removeEventListener('pointerup', end); stack.removeEventListener('pointercancel', end);
+            if (!mode) { if (ev && ev.type === 'pointerup' && performance.now() - t0 < 400 && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8 && !ev.target.closest('.nbk-pic, .nbk-flapwrap')) flip(1); return; }
+            const fast = performance.now() - t0 < 300;
+            if (mode === 'fwd') animAng(page, ang, ang > 70 || fast ? 180 : 0, ang > 70 || fast ? () => { pcur++; renderPhone(); } : () => page.classList.remove('flipping'));
+            else animAng(page, ang, ang < 110 || fast ? 0 : 180, ang < 110 || fast ? () => { pcur--; renderPhone(); } : () => page.remove()); };
+          stack.addEventListener('pointermove', mv); stack.addEventListener('pointerup', end); stack.addEventListener('pointercancel', end); };
+      }
+      const setAng = (page, a) => { page.style.transform = `rotateX(${a}deg)`; const sh = $('.nbk-ppshade', page); if (sh) sh.style.opacity = Math.min(.55, Math.sin(a * Math.PI / 180) * .6).toFixed(3);
+        page.style.opacity = a > 150 ? Math.max(0, (180 - a) / 30).toFixed(3) : 1; };
+      const animAng = (page, from, to, done) => { if (reduce) { done(); return; } pbusy = true; const t0 = performance.now(), ms = 120 + Math.abs(to - from) * 2.4;
+        const step = now => { const q = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - q, 3); setAng(page, from + (to - from) * e); if (q < 1) requestAnimationFrame(step); else { pbusy = false; done(); } };
+        requestAnimationFrame(step); };
+      const flip = dir => { if (pbusy) return; const st = $('#nbkPages .nbk-pstack'); if (!st) return;
+        if (dir > 0 && PG[pcur + 1]) { const page = $('.front', st); page.classList.add('flipping'); animAng(page, 0, 180, () => { pcur++; renderPhone(); }); }
+        if (dir < 0 && pcur) { st.insertAdjacentHTML('beforeend', sheet(pcur - 1, 'flipper back-in')); const page = st.lastElementChild; page.classList.add('flipping'); setAng(page, 180); animAng(page, 180, 0, () => { pcur--; renderPhone(); }); } };
       // ---- turn the page: the outer part folds over along a crease that follows the pointer ----
       const shade = $('.nbk-shade', stage), sx = shade.getContext('2d');
       const mul = (A, B) => [A[0]*B[0]+A[2]*B[1], A[1]*B[0]+A[3]*B[1], A[0]*B[2]+A[2]*B[3], A[1]*B[2]+A[3]*B[3], A[0]*B[4]+A[2]*B[5]+A[4], A[1]*B[4]+A[3]*B[5]+A[5]];
@@ -462,9 +512,9 @@
           const click = !moved && performance.now() - t0 < 500, done = click || T.P[0] < T.C[0] * .45;
           animateTo(done ? [-T.C[0], T.C[1]] : T.C.slice(), click ? 650 : done ? 460 : 260, done); };
         stage.addEventListener('pointermove', mv); stage.addEventListener('pointerup', up); });
-      const turn = dir => { if (mob.matches) return; if (T && peek) { endTurn(false); peek = null; } if (T || !startTurn(dir)) return; setFold([W - 2, H - 2]); animateTo([-W, H], 700, true); };
-      addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
-      const layout = () => { if (mob.matches) { $('#nbkPages').innerHTML || renderPhone(); } else { $('#nbkPages').innerHTML = ''; render(); } fit(); };
+      const turn = dir => { if (mob.matches) { flip(dir); return; } if (T && peek) { endTurn(false); peek = null; } if (T || !startTurn(dir)) return; setFold([W - 2, H - 2]); animateTo([-W, H], 700, true); };
+      addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight' || (mob.matches && e.key === 'ArrowDown')) turn(1); if (e.key === 'ArrowLeft' || (mob.matches && e.key === 'ArrowUp')) turn(-1); });
+      const layout = () => { if (mob.matches) renderPhone(); else { $('#nbkPages').innerHTML = ''; render(); } fit(); };
       mob.addEventListener('change', layout); new ResizeObserver(fit).observe(app); layout();
     },
 
@@ -498,20 +548,17 @@
     /* ---------- clothes rack ---------- */
     clothing() {
       document.title = 'Clothing | ' + P.short;
-      const C = S.clothing, fig = (it, si, k) => `<figure><button type="button" class="costume-open" data-s="${si}" data-k="${k}" aria-label="${esc(it.cap)}">${it.clip
+      // a gallery per section, like the art walls: tiles open large, the films play while on screen
+      const C = S.clothing, tile = (it, si, k) => `<button type="button" class="piece cl-piece${it.size ? ' is-' + it.size : ''}${it.clip ? ' clip' : ''}" data-s="${si}" data-k="${k}" aria-label="${esc(it.cap)}">${it.clip
           ? `<video muted loop playsinline preload="none" poster="${it.src}"><source src="${it.clip.replace(/\.mp4(\?|$)/, '.webm$1')}" type="video/webm"><source src="${it.clip}" type="video/mp4"></video>`
-          : `<img src="${it.src}" alt="${esc(it.cap)}" loading="lazy">`}</button><figcaption>${esc(it.cap)}</figcaption></figure>`;
+          : `<img src="${it.src}" alt="${esc(it.cap)}" loading="lazy" decoding="async">`}<span class="piece-cap"><b>${esc(it.cap)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span></button>`;
       set(`${head('The clothes rack', 'Clothing &amp; textiles', C.intro, back)}
-        <div class="wrap">${C.sections.map((sec, si) => { let k = 0;
-          return `<section class="cloth-sec" id="${sec.id}"><h2>${esc(sec.heading)}</h2><p class="lead">${esc(sec.text)}</p>
-            ${sec.groups.map(g => `${g.title ? `<h3 class="cloth-sub">${esc(g.title)}${g.year ? ` <small>${g.year}</small>` : ''}</h3>${g.text ? `<p>${esc(g.text)}</p>` : ''}` : ''}
-              <div class="costume-grid">${g.items.map(it => fig(it, si, k++)).join('')}</div>
-              ${g.link ? `<p><a class="note-card link" href="${g.link[1]}" style="display:inline-flex"><span><b>${esc(g.link[0])}</b></span><span class="arrow">→</span></a></p>` : ''}`).join('')}
-            ${sec.link ? `<p><a class="note-card link" href="${sec.link[1]}" style="display:inline-flex"><span><b>${esc(sec.link[0])}</b></span><span class="arrow">→</span></a></p>` : ''}</section>`; }).join('')}</div>`);
-      // everything opens large, one section at a time; the films play while on screen
-      const lists = C.sections.map(sec => sec.groups.flatMap(g => g.items).map(it => ({ src: it.src, videoSrc: it.clip, title: it.cap, caption: '' })));
-      $$('.costume-open', app).forEach(b => b.addEventListener('click', () => lightbox(lists[+b.dataset.s], +b.dataset.k)));
-      const vids = $$('.costume-open video', app); vids.forEach(v => v.muted = true);
+        <div class="wrap">${C.sections.map((sec, si) => `<section class="cloth-sec" id="${sec.id}"><div class="cloth-head"><h2>${esc(sec.heading)}</h2><p>${esc(sec.text)}</p>
+            ${sec.link ? `<a class="chip" href="${sec.link[1]}">${esc(sec.link[0])} →</a>` : ''}</div>
+            <div class="cl-box"><div class="cl-grid" style="--cols:${sec.cols || 4}">${sec.items.map((it, k) => tile(it, si, k)).join('')}</div></div></section>`).join('')}</div>`);
+      const lists = C.sections.map(sec => sec.items.map(it => ({ src: it.src, videoSrc: it.clip, title: it.cap, caption: it.sub ? ' ' + it.sub : '' })));
+      $$('.cl-piece', app).forEach(b => b.addEventListener('click', () => lightbox(lists[+b.dataset.s], +b.dataset.k)));
+      const vids = $$('.cl-piece video', app); vids.forEach(v => v.muted = true);
       if (!reduce && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const pr = e.target.play(); pr && pr.catch(() => {}); } else e.target.pause(); }), { threshold: .4 });
         vids.forEach(v => io.observe(v)); }
     },
@@ -574,7 +621,7 @@
                   <span class="ps-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
                     <svg viewBox="0 0 26 12"><rect x=".75" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="13" height="6" rx="1.4"/><rect x="23" y="4" width="2" height="4" rx="1"/></svg></span></div>
                 <form class="pm" id="pm" novalidate>
-                  <div class="pm-to"><span class="avatar me-face"><img src="img/me/neutral.webp" alt="" width="58" height="58"></span>
+                  <div class="pm-to"><span class="pm-photo"><img src="media/about/avatar.webp" alt="" width="58" height="58"><i class="pm-hearts" aria-hidden="true"></i></span>
                     <div><small>To</small><b>${esc(P.short)}</b></div></div>
                   <fieldset class="pm-about"><legend>What's it about?</legend>
                     ${(C.topics || []).map((t, i) => `<label><input type="radio" name="about" value="${i}"${i ? '' : ' checked'}><span>${esc(t.label)}</span></label>`).join('')}</fieldset>
@@ -618,24 +665,25 @@
 
       // ---- the phone: a short message that opens in the visitor's own mail app, everything filled in
       const form = $('#pm'), msgBox = $('#pm-msg'), nameBox = $('#pm-name'), mailBox = $('#pm-mail'), note = $('#pm-note'), send = $('#pm-send');
-      const face = $('.me-face img'), FACE = n => 'img/me/' + n + '.webp'; let faceT;
-      ['smile-wink', 'kiss', 'surprised'].forEach(n => { new Image().src = FACE(n); });
-      const showFace = (n, ms) => { clearTimeout(faceT); face.src = FACE(n); if (ms) faceT = setTimeout(() => { face.src = FACE('neutral'); }, ms); };
+      // a real photo of me on the phone (the drawn face is already the logo). SURPRISE (hidden gem): little hearts float up when you are about to send
+      const hearts = $('.pm-hearts'); let heartT;
+      const love = (n, big) => { if (reduce) return; for (let k = 0; k < n; k++) setTimeout(() => { const h = document.createElement('b'); h.textContent = '\u2665';
+          h.style.setProperty('--x', ((Math.random() - .5) * (big ? 90 : 40)).toFixed(0) + 'px'); h.style.setProperty('--s', (big ? 1 : .7) + Math.random() * .5);
+          hearts.append(h); setTimeout(() => h.remove(), 1600); }, k * (big ? 90 : 160)); };
       const T = C.topics || [], topic = () => T[+((form.querySelector('input[name=about]:checked') || {}).value || 0)] || {};
       form.addEventListener('change', e => { if (e.target.name !== 'about') return; const t = topic();
-        msgBox.placeholder = t.placeholder || 'Write a message…'; if (t.face) showFace(t.face, 1800); });
+        msgBox.placeholder = t.placeholder || 'Write a message…'; });
       form.addEventListener('submit', e => { e.preventDefault();
         const msg = msgBox.value.trim(), name = nameBox.value.trim(), email = mailBox.value.trim();
         if (!msg) { note.textContent = 'Write a few words first.'; msgBox.focus(); return; }
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'That email doesn\'t look quite right.'; mailBox.focus(); return; }
         const t = topic(), subject = (t.subject || 'Hello') + (name ? ' from ' + name : '');
         note.textContent = 'Your mail app opens with everything filled in. Just press send there.';
-        showFace('kiss', 3200); window.gemFound && gemFound('phone');
+        love(9, true); window.gemFound && gemFound('phone');
         location.href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg + (name || email ? '\n\n' + name + (email ? ' (' + email + ')' : '') : ''))}`; });
-      // SURPRISE (hidden gem): she winks when you are about to send
-      const wink = on => { if (face.src.includes('kiss')) return; showFace(on ? 'smile-wink' : 'neutral'); };
-      send.addEventListener('pointerenter', () => wink(true)); send.addEventListener('focus', () => wink(true));
-      send.addEventListener('pointerleave', () => wink(false)); send.addEventListener('blur', () => wink(false));
+      const hover = on => { clearInterval(heartT); if (on) { love(2); heartT = setInterval(() => love(1), 700); } };
+      send.addEventListener('pointerenter', () => hover(true)); send.addEventListener('focus', () => hover(true));
+      send.addEventListener('pointerleave', () => hover(false)); send.addEventListener('blur', () => hover(false));
     },
 
     /* ---------- Freyja: about ---------- */

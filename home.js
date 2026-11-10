@@ -165,10 +165,24 @@
       <div class="grid">${S.projects.filter(p => p.featured).sort((a, b) => a.order - b.order).slice(0, 6).map(p => projectCard(p)).join('')}</div>
       <div class="plain-head sky-row" style="margin-top:clamp(48px,7vw,96px)"><canvas class="shooting" aria-hidden="true"></canvas><div><div class="eyebrow" style="color:var(--orange)">${esc(OC.eyebrow)}</div><h2>Off the clock</h2></div>
         <div class="chips">${OC.links.map(([t, u]) => `<a class="chip" href="${u}">${esc(t)}</a>`).join('')}</div></div>
-      <div class="strip">${art.map(w => `<a class="strip-item" href="${w.href}"><img src="${w.img}" alt="${esc(w.title)}" loading="lazy"><span>${esc(w.title)}</span></a>`).join('')}</div>
-      <div class="plain-about"><img src="${ph('portrait', 'photo', .8)}" alt="Portrait of Freyja" loading="lazy">
+      <div class="oc" aria-roledescription="carousel" aria-label="Off the clock"><button type="button" class="oc-arrow prev" aria-label="Previous pieces" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="oc-track">${art.map((w, i) => { const tag = w.href ? 'a' : 'button', at = w.href ? `href="${w.href}"` : `type="button" data-i="${i}"`;
+          return `<${tag} class="oc-item" ${at}><span class="oc-frame${w.white ? ' white' : ''}">${w.clip ? `<video muted loop playsinline preload="none" poster="${w.img}" aria-label="${esc(w.title)}"><source src="${w.clip.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${w.clip}" type="video/mp4"></video>` : `<img src="${w.img}" alt="${esc(w.title)}" loading="lazy" decoding="async">`}</span><span class="oc-cap">${esc(w.title)}</span></${tag}>`; }).join('')}</div>
+        <button type="button" class="oc-arrow next" aria-label="More pieces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="plain-about"><img src="${(S.about.portrait || {}).src || ph('portrait', 'photo', .8)}" alt="Portrait of Freyja" loading="lazy">
         <div><div class="eyebrow" style="color:var(--green)">About</div><h2>Hi, I'm Freyja</h2><p class="lead">${esc(P.intro)}</p>
         <p class="chips"><a class="btn" href="about.html">More about me</a><a class="btn ghost" href="cv.html">CV</a><a class="btn ghost" href="contact.html">Say hi</a></p></div></div></div>`;
+
+  /* ---------- Off the clock: a carousel, a few pieces at a time; the arrows move one screenful ---------- */
+  { const oc = $('#index .oc'), tr = $('.oc-track', oc), pv = $('.oc-arrow.prev', oc), nx = $('.oc-arrow.next', oc);
+    const upd = () => { pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4; };
+    const go = d => tr.scrollBy({ left: d * (tr.clientWidth + parseFloat(getComputedStyle(tr).columnGap || 0)), behavior: reduce ? 'auto' : 'smooth' });
+    pv.addEventListener('click', () => go(-1)); nx.addEventListener('click', () => go(1)); tr.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    $$('button.oc-item', tr).forEach(b => b.addEventListener('click', () => { const L = art.filter(w => !w.href), w = art[+b.dataset.i];
+      window.UI.lightbox && window.UI.lightbox(L.map(x => ({ src: x.img, title: x.title, caption: '' })), L.indexOf(w)); }));
+    // the clips play only while they are on screen
+    if ('IntersectionObserver' in window && !reduce) { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const q = v.play(); q && q.catch(() => {}); } else v.pause(); }), { threshold: .5 });
+      $$('video', tr).forEach(v => io.observe(v)); } }
 
   /* ---------- white → night sky as you scroll down to the work ---------- */
   const plain = $('#index'), stars = $('.stars', plain);

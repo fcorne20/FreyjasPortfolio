@@ -314,7 +314,7 @@
   }
   function projectCard(p, extra = '') {
     return `<a class="card" href="project.html?id=${encodeURIComponent(p.id)}${extra}">
-      <div class="media">${p.cardVideo ? cardClip(p) : `<img src="${imgOf(p, p.tags.includes('interaction') ? 'ui' : 'art')}" alt="" loading="lazy">`}${p.video ? fakeVideo(p.id) : ''}
+      <div class="media">${p.cardVideo ? cardClip(p) : `<img src="${p.thumb || imgOf(p, p.tags.includes('interaction') ? 'ui' : 'art')}" alt="" loading="lazy" decoding="async" width="720" height="540">`}${p.video ? fakeVideo(p.id) : ''}
         <span class="card-circle" style="${tabColour(p)}" aria-hidden="true">Read the case</span></div>
       <div class="body"><div class="card-year">${p.year ? esc(String(p.year)) : 'Client work'}</div><h3>${esc(p.title)}</h3><p class="card-tag">${esc(p.tagline || '')}</p><div class="meta">${esc(p.type)}</div></div></a>`;
   }

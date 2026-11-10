@@ -31,7 +31,8 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
   - Most screens show the room small, so the cutouts and plant leaves come in half-size versions: `anim/half/`, `anim/day/half/`, `anim/plants/half/` and `anim/day/plants/half/`.
   - The inline script in `index.html` picks half or full size (`window.__roomHalf`, `window.roomSrc`).
   - A new cutout needs all four versions: night, day, and a half-size copy of each.
-- **No `mix-blend-mode` on anything that moves or sits over moving things.** Blending makes the browser re-mix the whole area every frame.
+- **No `mix-blend-mode` (anywhere) and no `backdrop-filter`.** Blending and live blur make the browser redo the whole area every frame; the header is a nearly solid bar instead.
+- **Projects binder:** the sheets behind the front one are clipped to their top strip (`clip-path`), so only what shows gets painted.
   - Paper grain is a ready-made see-through tile: `--grain-dark`, or `--grain-28`/`--grain-45` baked into the binder backgrounds.
   - Don't use SVG noise filters or blend modes for grain.
 - **Paper texture:** the drawing paper's texture loads only when a marker is picked up (`.paper-ready`).
@@ -55,7 +56,11 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
   - A `poster:<id>` entry with several images cycles through its colourways.
   - Posters with `href` link to a project.
   - Empty slots ('navy', 'black', 'note') must not touch each other.
-- **Clothing:** `SITE.clothing.sections`, made of groups of items. An item can have a `clip`.
+- **Clothing:** `SITE.clothing.sections`: one gallery per section (`items`, 4 columns of 3:4 tiles, `cols` to change). `size: 'big'` = 2×2, `'tall'` = 1×2; each section's tiles should fill whole rows. An item can have a `clip`.
+- **Off the clock** (front page): `SITE.offClock.items` is a carousel. `href` = where the piece lives; items without one open large. `clip` = a looping film.
+- **Project cards** use `thumb` (720×540 webp in `media/thumbs/`) when a project has one, so the binder and front page don't decode full-size heroes.
+- **Notebook on phones:** a top-bound notepad (pages.js `renderPhone`): swipe a page up or tap it to flip it over the spiral, swipe down to bring it back. A note can have a `phone` text for that layout.
+- **Photo of Freyja:** `SITE.about.portrait` (`media/about/portrait.webp`, cut from `img/Headshot1.jpg`), plus `media/about/avatar.webp` on the contact phone.
 
 ## Things to respect
 
@@ -74,7 +79,6 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
 ## Still to come
 
 - **Freyja's details:**
-  - A real photo of her (About page and front-page "Hi, I'm Freyja"). Placeholder for now: `SITE.about.portrait` is commented out.
   - Real email, LinkedIn and Instagram (`SITE.person`).
   - A CV PDF (`SITE.person.cvPdf`).
 - **Photography:** friends & family photos for the Photo & video page, once approved. The start year for that CV entry is also still missing.

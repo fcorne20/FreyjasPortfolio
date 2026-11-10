@@ -172,3 +172,27 @@ html:not(.day) body[data-page="home"].night .menu-toggle span { background: var(
 .strip { grid-auto-columns: minmax(150px, 1fr); }
 .strip-item img { aspect-ratio: 3 / 4; max-height: none; }
 @media (max-width: 700px) { .strip { grid-auto-columns: 44%; } }
+
+/* ---------- Off the clock: a carousel (home.js). Same hover as the project cards: the frame lifts, the picture grows a little inside it ---------- */
+.oc { position: relative; }
+.oc-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 18px) / 5); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 14px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.oc-track::-webkit-scrollbar { display: none; }
+.oc-item { all: unset; box-sizing: border-box; scroll-snap-align: start; cursor: pointer; display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
+.oc-frame { display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; background: var(--paper-2); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
+.oc-frame.white { background: #fff; }
+.oc-frame img, .oc-frame video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.oc-item:hover .oc-frame, .oc-item:focus-visible .oc-frame { transform: translateY(-4px); box-shadow: 0 18px 40px -16px rgba(23, 45, 75, .45); }
+.oc-item:hover .oc-frame img, .oc-item:hover .oc-frame video { transform: scale(1.04); }
+.oc-item:focus-visible .oc-frame { outline: 2px solid var(--ink); outline-offset: 3px; }
+.oc-cap { font-weight: 700; font-size: 15px; color: var(--ink); }
+body.night #index .oc-cap { color: var(--cream); }
+.oc-arrow { position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--white); color: var(--ink); box-shadow: 0 6px 18px -6px rgba(23, 45, 75, .45); transition: opacity .2s, transform .2s; }
+.oc-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.oc-arrow.prev { left: -18px; } .oc-arrow.next { right: -18px; }
+.oc-arrow:hover { transform: scale(1.06); }
+.oc-arrow:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 900px) { .oc-track { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; } }
+@media (max-width: 600px) { .oc-track { grid-auto-columns: 44%; gap: 12px; } .oc-arrow { width: 40px; height: 40px; top: calc(50% - 36px); } .oc-arrow.prev { left: -8px; } .oc-arrow.next { right: -8px; } }
+@media (prefers-reduced-motion: reduce) { .oc-frame, .oc-frame img, .oc-frame video { transition: none; } }
+.plain-about > img { justify-self: center; } @media (max-width: 700px) { .plain-about > img { max-width: min(320px, 80%); } }

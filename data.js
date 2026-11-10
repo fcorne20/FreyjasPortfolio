@@ -37,7 +37,7 @@ window.SITE = {
      A section: { title, text: [paragraphs; lines starting with '- ' become a list], note: { label, text }, visual: 'what image goes here' }.
      visual / heroVisual describe the image to add; give an item  img: 'media/file.jpg'  (or video: 'media/file.mp4') when it exists. */
   projects: [
-    { id: 'bewrite', title: 'Bewrite', tagline: 'AI that helps you write, without writing for you', year: 2025, kind: 'study', img: 'media/bewrite/mockup.webp',
+    { id: 'bewrite', title: 'Bewrite', tagline: 'AI that helps you write, without writing for you', year: 2025, kind: 'study', thumb: 'media/thumbs/bewrite.webp', img: 'media/bewrite/mockup.webp',
       inShort: [['Challenge', 'Make AI help people write better without rewriting their messages for them.'], ['My role', 'Figma prototype, AI chatbot prompts, test and interview design, and user evaluation.'], ['Outcome', 'A working app that scored 90.5 on the System Usability Scale (grade A).']],
       tags: ['interaction', 'research'], featured: true, order: 1, type: 'AI interaction · UX/UI',
       summary: 'An AI writing assistant that points out grammar, tone and context problems but leaves the rewriting to you.',
@@ -126,7 +126,7 @@ window.SITE = {
         links: [['Read the paper (ACM)', 'https://doi.org/10.1145/3505270.3558326']] },
       takeaway: ['Eggventures taught me that interaction design can shape behaviour in ways that aren\'t always about making an experience easier.',
                  'The rubber band deliberately makes movement more difficult, but that difficulty creates a reason for players to communicate. It showed me how constraints can become part of the experience rather than simply obstacles to remove.'] },
-    { id: 'trekanten', title: 'Designing with Users at Trekanten', tagline: 'Designing with users, not just for them', year: 2021, kind: 'study', img: 'media/trekanten/hero.webp',
+    { id: 'trekanten', title: 'Designing with Users at Trekanten', tagline: 'Designing with users, not just for them', year: 2021, kind: 'study', thumb: 'media/thumbs/trekanten.webp', img: 'media/trekanten/hero.webp',
       inShort: [['Challenge', 'Help new visitors feel welcome at a cultural centre in Aalborg Øst.'], ['My role', 'Planned and facilitated the interviews and participatory workshops, and created the visual design of the final concept.'], ['Outcome', 'An interactive screen concept that leads visitors to people and places, not away from them.']],
       tags: ['interaction', 'research'], featured: true, order: 4, type: 'Participatory design · UX research',
       summary: 'Participatory design with staff and newcomers at a cultural centre in Aalborg Øst, leading to a welcoming interactive information point.',
@@ -209,7 +209,7 @@ window.SITE = {
                  'It reinforced the value of prototyping early with the actual interaction. Some questions about physical feedback, reach and spatial mapping simply couldn\'t be answered on a screen.'] },
     { id: 'sana', title: 'SANA - The Wildlife Network', tagline: 'Developing a personal visual identity for an international wildlife network', year: 2021, kind: 'work',
       inShort: [['Challenge', 'Give a newly founded wildlife network a recognisable identity without losing its founder\'s hand-drawn mark.'], ['My role', 'Logo system, visual applications and business cards, plus advice on consistent naming online.'], ['Outcome', 'An identity built from the original drawing that SANA can use across its growing public presence.']],
-      tags: ['graphic'], featured: true, order: 7, type: 'Visual identity · Client work', layout: 'collage', img: 'media/sana/hero.webp',
+      tags: ['graphic'], featured: true, order: 7, type: 'Visual identity · Client work', layout: 'collage', thumb: 'media/thumbs/sana.webp', img: 'media/sana/hero.webp',
       summary: 'A visual identity built from the founder\'s own hand-drawn paw and handwriting, carried from screen to print.',
       meta: [['Role', 'Visual Identity Designer'], ['Year', '2021'], ['Client', 'SANA - The Wildlife Network'],
              ['Scope', 'Visual Identity · Logo Development · Brand Applications · Digital Presence']],
@@ -234,16 +234,16 @@ window.SITE = {
           board: [{"src": "media/sana/naming.webp", "cap": "One name across website, email and social media", "w": 1004, "h": 651}, {"src": "media/sana/variations.webp", "cap": "Logo variations", "w": 1400, "h": 1400}, {"src": "media/sana/badges.webp", "cap": "Badges", "w": 1200, "h": 1200}] },
         { title: 'From screen to print', text: [
           'Partway through the process, Meriem contacted me with a short-notice request. She was due to attend a talk by the French Ministry of Ecology and hoped to have SANA\'s identity and business cards ready in time.',
-          'I worked within the tight turnaround to prepare the identity for print and design a business card that she could bring to the event.',
-          'After receiving the finished cards, she messaged:'],
+          'I worked within the tight turnaround to prepare the identity for print and design a business card that she could bring to the event.'],
           board: [{"src": "media/sana/card-front.webp", "cap": "Business card, front", "w": 1004, "h": 650}, {"src": "media/sana/card-back.webp", "cap": "Business card, back", "w": 1005, "h": 651}, {"src": "media/sana/printed-front.webp", "cap": "The printed card", "w": 736, "h": 750}, {"src": "media/sana/printed-back.webp", "cap": "Ready for the Ministry of Ecology", "w": 736, "h": 750}],
+          textAfter: ['After receiving the finished cards, she messaged:'],
           testimonial: { text: '😘 you\'re truly the best! I\'ll give one to the minister of ecology tomorrow 😊', by: 'Meriem Flih, Founder of SANA' } }
       ],
       takeawayLabel: 'What I took with me',
       takeaway: ['SANA taught me that design doesn\'t always mean starting over.',
                  'Sometimes the more meaningful challenge is recognising what is already important, understanding why it matters, and finding a way for design to strengthen it without designing its character away.'] },
 
-    { id: 'breadbykaerup', title: 'BreadByKaerup', tagline: 'Designing a visual identity that lives beyond the screen', year: '2020–2024', kind: 'work', img: 'media/breadbykaerup/hero.webp',
+    { id: 'breadbykaerup', title: 'BreadByKaerup', tagline: 'Designing a visual identity that lives beyond the screen', year: '2020–2024', kind: 'work', thumb: 'media/thumbs/breadbykaerup.webp', img: 'media/breadbykaerup/hero.webp',
       inShort: [['Challenge', 'Give a sourdough bakery one mark that holds up at every size and on every material.'], ['My role', 'Designed the logo and its variations, then carried the identity onto signage, windows, cups and T-shirts.'], ['Outcome', 'An identity the bakery uses every day, inside and out.']],
       tags: ['graphic'], featured: true, order: 3, type: 'Logo design · Graphic design · Merchandise', layout: 'bleed',
       summary: 'A bakery logo and its variations, carried from sketches into signage, window graphics, takeaway cups and T-shirts.',
@@ -280,8 +280,8 @@ window.SITE = {
                  'Seeing the work move from sketches and digital files into signage, windows, cups and clothing reinforced how differently a design can behave depending on its scale, material and surroundings.',
                  'It also showed me the value of close client collaboration: taking an initial thought, translating it visually and developing it through dialogue until it becomes something tangible.'] },
 
-    { id: 'kaffebaren', title: 'Kaffebaren', tagline: 'Creating a playful visual language across physical and digital communication', year: '2021–2022', kind: 'work', img: 'media/kaffebaren/hero.webp',
-      inShort: [['Challenge', 'Promote food, drinks and practical information without the café losing its look.'], ['My role', 'Social media, photography and graphic design, including posters, signage and the menu card.'], ['Outcome', 'One visual voice across the café\'s physical and digital communication.']],
+    { id: 'kaffebaren', title: 'Kaffebaren', tagline: 'Creating a playful visual language across physical and digital communication', year: '2021–2022', kind: 'work', thumb: 'media/thumbs/kaffebaren.webp', img: 'media/kaffebaren/hero.webp',
+      inShort: [['Challenge', 'Very different messages, from a new cake to the wifi code, that still all had to look like Kaffebaren.'], ['My role', 'Social media, photography and graphic design, including posters, signage and the menu card.'], ['Outcome', 'One visual voice across the café\'s physical and digital communication.']],
       tags: ['graphic'], featured: true, order: 6, type: 'Graphic design · Illustration · Photography', layout: 'classic',
       summary: 'Posters, signage, a menu card, photography and social media for a café, held together by one playful visual language.',
       meta: [['Role', 'Graphic Designer · Photographer · Social Media Manager'], ['Years', '2021–2022'], ['Type', 'Graphic Design · Illustration · Photography · Social Media'],
@@ -308,8 +308,8 @@ window.SITE = {
       takeaway: ['Working with Kaffebaren taught me how to maintain a recognisable visual expression while continually designing for new formats, messages and situations.',
                  'It also strengthened my ability to move between illustration, graphic design, photography and content rather than treating them as separate disciplines.'] },
 
-    { id: 'emojis', title: 'Emojis & Digital Communication', tagline: 'How one small symbol can change an entire message', year: 2020, kind: 'study', img: 'media/emojis/hero.webp',
-      inShort: [['Challenge', 'Measure something as subjective as how a text message feels.'], ['My role', 'Designed and ran the experiment and analysed the data (individual project).'], ['Outcome', 'Two different emojis made a message 14 times more likely to be read as funny.']],
+    { id: 'emojis', title: 'Emojis & Digital Communication', tagline: 'How one small symbol can change an entire message', year: 2020, kind: 'study', thumb: 'media/thumbs/emojis.webp', img: 'media/emojis/hero.webp',
+      inShort: [['Challenge', 'Measure something as subjective as how a text message feels.'], ['My role', 'Designed and ran the experiment and analysed the data (individual project).'], ['Outcome', 'Two emojis changed how a message was read and felt; two different ones made it 14 times more likely to be read as funny. One emoji alone did not.']],
       tags: ['research'], featured: true, order: 8, type: 'Cognitive science · Experimental research', short: true,
       summary: 'An experiment with 67 participants showing that emojis don\'t just decorate a message, they change how it is read.',
       meta: [['Role', 'Researcher'], ['Year', '2020'], ['Type', 'Cognitive Science · Experimental Research · Digital Communication'],
@@ -332,10 +332,15 @@ window.SITE = {
           'And it was.'] }
       ],
       result: { heading: 'Emojis don\'t just decorate a message. They can change its meaning.', text: [
-        'The clearest effect came from two different emojis: they made a message far more likely to be read as excited, funny, happy or sad rather than serious: 14 times more likely to be read as funny. A single emoji alone did not have that effect.',
-        'Messages with two identical or two different emojis were also perceived as more emotionally intense. The effects were real but modest, which suggests the words still carry most of the meaning.',
+        'The number and kind of emojis mattered. Two different emojis had the clearest effect: they made a message far more likely to be read as excited, funny, happy or sad rather than serious, and 14 times more likely to be read as funny. Two identical emojis mostly made messages read as funny. A single emoji had the opposite effect: if anything, the message was read as more serious.',
+        'Messages with two emojis, identical or different, were also rated as more emotionally intense, by about half a point on a 7-point scale. One emoji made no clear difference to intensity. The effects were real but modest, which suggests the words still carry most of the meaning.',
         'The study therefore supported the idea that emojis function as more than visual additions to text: they provide cues that can actively shape how digital communication is understood.'],
-        stat: ['67', 'participants · 51 messages'], visual: {"src": "media/emojis/figure.webp", "cap": "How participants labelled the messages in each condition", "w": 792, "h": 558, "small": true} },
+        stat: ['67', 'participants · 51 messages'], chart: { title: 'How much more likely each reading was than \u201cserious\u201d', sub: 'Compared with the same messages without emojis. Faded bars were not statistically significant.',
+        labels: ['Excited', 'Funny', 'Happy', 'Sad'],
+        groups: [{ name: 'One emoji', note: 'One emoji on its own made a message, if anything, more likely to be read as serious.', values: [[0.70, 1], [0.45, 1], [1.12, 0], [1.26, 0]] },
+                 { name: 'Two identical emojis', note: 'Two of the same mostly pushed messages towards funny.', values: [[1.11, 0], [4.34, 1], [0.60, 1], [1.23, 0]] },
+                 { name: 'Two different emojis', note: 'Two different emojis changed the reading the most, in every direction.', values: [[6.94, 1], [14.03, 1], [6.52, 1], [9.15, 1]] }],
+        after: 'Emotional intensity (rated 1\u20137) went up by about half a point with two identical (+0.52) or two different emojis (+0.45). One emoji made no clear difference (+0.27).' } },
       takeaway: ['This project was my introduction to studying interaction through human behaviour rather than interface design.',
                  'It taught me how to turn an everyday observation into a testable question, design an experiment around something inherently subjective, and use quantitative analysis to uncover patterns in how people interpret communication.'] },
 
@@ -499,13 +504,20 @@ window.SITE = {
   offClock: {
     eyebrow: 'Art, digital & clothing',
     links: [['Paintings', 'paintings.html'], ['Digital art', 'digital.html'], ['Clothing', 'clothing.html']],
+    /* the carousel: a few at a time, arrows to see more. href = where the piece lives on the site; without one it opens large */
     items: [
-      { title: 'The Pink Man', img: 'media/art/pink-final.webp?v=3', ratio: 0.8, href: 'paintings.html' },
-      { title: 'Faces', img: 'media/digital/line-5.webp', ratio: 0.75, href: 'digital.html' },
-      { title: 'Cute but dangerous', img: 'media/clothing/jacket-cbd-2.webp', ratio: 0.75, href: 'clothing.html' },
-      { title: 'Mama wolf', img: 'media/art/wolf-final.webp?v=2', ratio: 0.71, href: 'paintings.html' },
-      { title: 'Dream Team', img: 'media/digital/posters/dream-1.webp?v=2', ratio: 0.75, href: 'digital.html' },
-      { title: 'Metanoia', img: 'media/art/meta-final.webp?v=2', ratio: 1.25, href: 'paintings.html' }]
+      { title: 'The Pink Man', img: 'media/art/pink-final.webp?v=3', href: 'paintings.html' },
+      { title: 'Dream Team', img: 'media/digital/posters/dream-1.webp?v=2', href: 'digital.html' },
+      { title: 'Faces', img: 'media/digital/line-5.webp', clip: 'media/digital/line-5.mp4', href: 'digital.html', white: true },
+      { title: 'A Candy Crush costume', img: 'media/clothing/phone.webp?v=2', href: 'clothing.html' },
+      { title: 'Metanoia', img: 'media/art/meta-clip.webp', clip: 'media/art/meta-clip.mp4', href: 'paintings.html' },
+      { title: 'A bouquet of paper flowers', img: 'media/about/bouquet.webp', href: 'about.html' },
+      { title: 'Ceramics', img: 'media/about/mug-butterflies.webp', href: 'about.html' },
+      { title: 'A sunflower cup', img: 'media/about/sunflower-cup.webp' },
+      { title: 'A papier-mâché mobile', img: 'media/about/mobile.webp', href: 'about.html' },
+      { title: 'A wedding sign', img: 'media/about/sign-wedding.webp' },
+      { title: 'The Tiger, among the plants', img: 'media/about/tiger-home.webp', href: 'paintings.html' },
+      { title: 'A colourful cardboard face', img: 'media/about/collage.webp', href: 'about.html' }]
   },
 
   /* the Art overview: one door per kind of work. img/clip is what the door shows */
@@ -603,7 +615,7 @@ window.SITE = {
      pic = a print you can move · flap = a print taped at the top only: it flips up and shows the quote under it (hide) · pol = a polaroid, for photos only
      note / title = handwriting · link = handwriting that links to the finished piece · tapes: washi tape (c = red | navy | sage | sun) */
   sketchbook: [
-    {"L": [{"t": "title", "text": "Notebook", "x": 60, "y": 70, "w": 400, "r": -2}, {"t": "note", "text": "Drawings, sketches and half-ideas.", "x": 66, "y": 170, "w": 380, "r": -1}, {"t": "note", "text": "Turn a page by clicking or dragging its edge. The pictures come loose, so move them around. Some are only taped at the top…", "x": 66, "y": 230, "w": 370, "r": -1}], "R": [{"t": "note", "text": "two faces, pencil", "x": 120, "y": 90, "w": 260, "r": -3}, {"t": "note", "text": "(it’s only taped at the top)", "x": 150, "y": 140, "w": 260, "r": -2}, {"t": "flap", "src": "media/notebook/sk-faces.webp", "x": 140, "y": 344, "w": 215, "r": 2, "tape": {"c": "red", "x": 50, "y": -12, "w": 120, "r": -2}, "hide": "My curiosity has a habit of becoming projects.", "ratio": 1.3333}]},
+    {"L": [{"t": "title", "text": "Notebook", "x": 60, "y": 70, "w": 400, "r": -2}, {"t": "note", "text": "Drawings, sketches and half-ideas.", "x": 66, "y": 170, "w": 380, "r": -1}, {"t": "note", "text": "Turn a page by clicking or dragging its edge. The pictures come loose, so move them around. Some are only taped at the top…", "phone": "Swipe a page up to turn it, or just tap it. Some of the drawings are only taped at the top…", "x": 66, "y": 230, "w": 370, "r": -1}], "R": [{"t": "note", "text": "two faces, pencil", "x": 120, "y": 90, "w": 260, "r": -3}, {"t": "note", "text": "(it’s only taped at the top)", "x": 150, "y": 140, "w": 260, "r": -2}, {"t": "flap", "src": "media/notebook/sk-faces.webp", "x": 140, "y": 344, "w": 215, "r": 2, "tape": {"c": "red", "x": 50, "y": -12, "w": 120, "r": -2}, "hide": "My curiosity has a habit of becoming projects.", "ratio": 1.3333}]},
     {"L": [{"t": "pic", "src": "media/notebook/sk-sleep.webp", "x": 70, "y": 70, "w": 330, "r": -3, "tapes": [{"c": "navy", "x": 105, "y": -12, "w": 120, "r": 3}], "ratio": 1.3333}, {"t": "note", "text": "asleep", "x": 300, "y": 545, "w": 120, "r": -4}], "R": [{"t": "note", "text": "pencil studies, late evenings", "x": 90, "y": 100, "w": 330, "r": -2}, {"t": "flap", "src": "media/notebook/sk-child.webp", "x": 150, "y": 351, "w": 210, "r": 2, "tape": {"c": "sage", "x": 50, "y": -12, "w": 120, "r": -2}, "hide": "Try it, look at it, adjust it, try again.", "ratio": 1.3333}]},
     {"L": [{"t": "note", "text": "First semester at university, 2020: redesigning a snack vending machine.", "x": 60, "y": 60, "w": 400, "r": -1}, {"t": "pic", "src": "media/notebook/nb-vending-sketch.webp", "x": 50, "y": 170, "w": 420, "r": -2, "tapes": [{"c": "red", "x": 150, "y": -12, "w": 120, "r": 2}], "ratio": 0.6429}, {"t": "note", "text": "the first sketch", "x": 260, "y": 470, "w": 200, "r": -3}], "R": [{"t": "note", "text": "the redesign, with art on the sides", "x": 70, "y": 120, "w": 380, "r": -1}, {"t": "flap", "src": "media/notebook/nb-vending.webp", "x": 70, "y": 341, "w": 380, "r": 1.5, "tape": {"c": "sun", "x": 130, "y": -12, "w": 120, "r": -2}, "hide": "What if we tried…?", "ratio": 0.7343}]},
     {"L": [{"t": "note", "text": "a concept with hot-air balloons", "x": 80, "y": 120, "w": 360, "r": -1}, {"t": "flap", "src": "media/notebook/nb-balloon.webp", "x": 60, "y": 335, "w": 390, "r": -1.5, "tape": {"c": "navy", "x": 135, "y": -12, "w": 120, "r": 2}, "hide": "I love learning something I don’t know yet.", "ratio": 0.7314}], "R": [{"t": "pic", "src": "media/notebook/nb-shaker.webp", "x": 45, "y": 90, "w": 430, "r": 2, "tapes": [{"c": "sage", "x": 155, "y": -12, "w": 120, "r": -3}], "ratio": 0.7071}, {"t": "note", "text": "ideas first, details later", "x": 120, "y": 430, "w": 300, "r": -2}]},
@@ -617,43 +629,36 @@ window.SITE = {
   ],
 
   clothing: {
-    intro: 'Things I have made to be worn: painted jackets, T-shirt designs and the odd costume.',
-    /* each section: heading, text, then groups of pictures (a group can have its own title and text). clip = a short film that plays in place of the picture */
+    intro: 'Things I have made to be worn.',
+    /* a gallery per section: 4 columns of 3:4 tiles (cols changes it). size big = 2 x 2 tiles, tall = 1 x 2. Each section's tiles fill whole rows.
+       clip = a short film that plays in place of the picture. link = where the rest of it lives */
     sections: [
-      { id: 'jackets', heading: 'Hand-painted jackets', text: 'Leather turned into a canvas. The motif is drawn straight onto the jacket, then painted layer by layer.',
-        groups: [
-          { title: 'Cute but dangerous', year: 2022, items: [
-            { src: 'media/clothing/jacket-cbd-1.webp', cap: 'The drawing, straight on the leather' },
-            { src: 'media/clothing/jacket-cbd-2.webp', cap: 'Painted' },
-            { src: 'media/clothing/jacket-cbd.webp', clip: 'media/clothing/jacket-cbd.mp4', cap: 'Finished, flames and all' }] },
-          { title: 'Pink sky', year: 2023, items: [
-            { src: 'media/clothing/jacket-sky.webp?v=2', cap: 'The painted back' },
-            { src: 'media/clothing/jacket-sky-clip.webp?v=2', clip: 'media/clothing/jacket-sky.mp4?v=2', cap: 'Worn' }] }] },
-      { id: 'tees', heading: 'T-shirt designs', text: 'Two T-shirts for BreadByKaerup, for the running club and for Christmas, both drawn by hand and then redrawn digitally. A personal T-shirt made from someone\'s everyday doodles. And T-shirts for a hen party.',
-        groups: [
-          { title: 'BreadByKaerup', year: '2023–2024', link: ['The whole BreadByKaerup project', 'project.html?id=breadbykaerup'], items: [
-            { src: 'media/breadbykaerup/tee-2023.webp', cap: 'Running club, BreadByKaerup 2023' },
-            { src: 'media/breadbykaerup/tee-xmas.webp', cap: 'Christmas edition, BreadByKaerup 2024' },
-            { src: 'media/clothing/bbk-xmas-held.webp', cap: 'The Christmas edition (photo: BreadByKaerup)' },
-            { src: 'media/clothing/bbk-xmas-flat.webp', cap: 'With a coffee, of course (photo: BreadByKaerup)' },
-            { src: 'media/breadbykaerup/tee-2023-worn.webp', cap: 'The running-club T-shirt in the bakery' },
-            { src: 'media/breadbykaerup/tee-xmas-worn.webp', cap: 'The Christmas T-shirt' }] },
-          { title: 'Doodles, made into a T-shirt', year: 2023, text: 'A personal gift: I collected his everyday doodles, on napkins and paper plates, and turned them into a T-shirt design that is all his.', items: [
-            { src: 'media/clothing/doodle-1.webp', cap: 'A doodle on a napkin' },
-            { src: 'media/clothing/doodle-2.webp', cap: 'And another one' },
-            { src: 'media/clothing/doodle-3.webp', cap: 'Faces on paper plates' },
-            { src: 'media/clothing/doodle-4.webp', cap: 'More plates' },
-            { src: 'media/clothing/doodle-tee-front.webp', cap: 'The T-shirt, front' },
-            { src: 'media/clothing/doodle-tee-back.webp', cap: 'And back' }] },
-          { title: 'For a hen party', year: 2026, items: [
-            { src: 'media/clothing/hen-tees.webp', cap: 'T-shirts for the bride and her friends' },
-            { src: 'media/clothing/hen-tees-2.webp', cap: 'Front and back' }] }] },
-      { id: 'costumes', heading: 'Costumes & party wear', text: 'Some ideas are meant to be worn for one night only. Fairy wings drawn, cut and painted from scratch, a Candy Crush phone you can wear and a gingerbread house.',
-        groups: [
-          { items: [
-            { src: 'media/clothing/wings-3.webp', cap: 'Fairy wings, drawn, cut and painted' },
-            { src: 'media/clothing/phone.webp?v=2', cap: 'A Candy Crush phone to wear' },
-            { src: 'media/clothing/gingerbread.webp', cap: 'A gingerbread house to wear' }] }] }
+      { id: 'breadbykaerup', heading: 'T-shirts for BreadByKaerup', text: 'Drawn by hand, then redrawn digitally: one for the running club, one for Christmas.',
+        link: ['See the whole BreadByKaerup project', 'project.html?id=breadbykaerup'], items: [
+          { src: 'media/breadbykaerup/tee-2023.webp', cap: 'The running club', sub: '2023', size: 'big' },
+          { src: 'media/breadbykaerup/tee-2023-worn.webp', cap: 'In the bakery', sub: '2023' },
+          { src: 'media/clothing/bbk-xmas-flat.webp', cap: 'With a coffee, of course', sub: '2024' },
+          { src: 'media/breadbykaerup/tee-xmas.webp', cap: 'The Christmas edition', sub: '2024', size: 'big' },
+          { src: 'media/clothing/bbk-xmas-held.webp', cap: 'Christmas', sub: '2024' },
+          { src: 'media/breadbykaerup/tee-xmas-worn.webp', cap: 'Worn', sub: '2024' }] },
+      { id: 'jackets', heading: 'Hand-painted jackets', text: 'The leather is the canvas: drawn straight onto the jacket, then painted layer by layer.', items: [
+          { src: 'media/clothing/jacket-sky.webp?v=2', cap: 'Inspired by The Starry Night by Van Gogh', sub: '2023', size: 'big' },
+          { src: 'media/clothing/jacket-cbd.webp', clip: 'media/clothing/jacket-cbd.mp4', cap: 'Cute but dangerous', sub: '2022', size: 'tall' },
+          { src: 'media/clothing/jacket-cbd-1.webp', cap: 'Drawn straight on the leather', sub: '2022' },
+          { src: 'media/clothing/jacket-cbd-2.webp', cap: 'Painted', sub: '2022' }] },
+      { id: 'tees', heading: 'More T-shirts', text: 'Someone\'s everyday doodles on napkins and paper plates, turned into a T-shirt that is all his. And T-shirts for a hen party.', items: [
+          { src: 'media/clothing/doodle-1.webp', cap: 'A doodle on a napkin', sub: '2023' },
+          { src: 'media/clothing/doodle-3.webp', cap: 'Faces on paper plates', sub: '2023' },
+          { src: 'media/clothing/doodle-tee-front.webp', cap: 'The doodle T-shirt', sub: '2023' },
+          { src: 'media/clothing/doodle-tee-back.webp', cap: 'And the back', sub: '2023' },
+          { src: 'media/clothing/doodle-2.webp', cap: 'Another doodle', sub: '2023' },
+          { src: 'media/clothing/doodle-4.webp', cap: 'More plates', sub: '2023' },
+          { src: 'media/clothing/hen-tees.webp', cap: 'For a hen party', sub: '2026' },
+          { src: 'media/clothing/hen-tees-2.webp', cap: 'Front and back', sub: '2026' }] },
+      { id: 'costumes', heading: 'Costumes', text: 'I love an invite to a costume party, and I will not disappoint.', cols: 3, items: [
+          { src: 'media/clothing/phone.webp?v=2', cap: 'A Candy Crush phone' },
+          { src: 'media/clothing/wings-3.webp', cap: 'Fairy wings' },
+          { src: 'media/clothing/gingerbread.webp', cap: 'A gingerbread house' }] }
     ],
     /* old placeholders, no longer shown */
     shirts: [
@@ -675,7 +680,7 @@ window.SITE = {
     /* practical facts for whoever is skimming */
     now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–now)'], ['Open to', 'Student jobs, internships, freelance projects, and a full-time job if it\'s exciting enough'], ['Based in', 'Aalborg, Denmark']],
       links: [['See my CV', 'cv.html'], ['Get in touch', 'contact.html']] },
-    /* portrait: { src: 'media/about/your-photo.webp', cap: 'that\'s me' },   <- add when the new photo is in */
+    portrait: { src: 'media/about/portrait.webp', cap: 'that\'s me' },
     made: {
       heading: 'Always making something',
       before: [
@@ -757,7 +762,7 @@ window.SITE = {
       { title: 'Around the site', items: [
         { id: 'logo', title: 'The logo', hint: 'Say hi to her.', idea: 'A logo of me should be able to react like me.', made: 'A drawing of my face, with a few extra expressions drawn for it: a wink and a tongue sticking out.', look: 'Drawn to look like the character in the room, simplified so it still reads at a small size.', how: 'Hover over the portrait in the top-left corner, or tap it on a phone, and she winks and sticks her tongue out.' },
         { id: 'arcade', title: 'The arcade', hint: 'Insert coin.', idea: 'Games are made to be played, not just looked at.', made: 'The game waits behind INSERT COIN, like a real cabinet. The Konami code is a nod to a classic cheat.', look: 'Pixel type and the colours of the arcade in the room.', how: 'On the games page the game hides behind INSERT COIN. And the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes the cabinet glow in rainbow colours.', href: 'games.html' },
-        { id: 'phone', title: 'The phone', hint: 'She is watching the send button.', idea: 'Writing to a stranger can feel a bit formal. A face on the other end makes it friendlier.', made: 'I drew my face in a few expressions, and they change as you write: a wink before you send, a kiss once it\'s ready.', look: 'The phone is the red one from the desk, drawn in the same soft style as the room.', how: 'On the contact page her face winks when you are about to send, and blows a kiss once your message is ready.', href: 'contact.html' },
+        { id: 'phone', title: 'The phone', hint: 'Someone is happy to hear from you.', idea: 'Writing to a stranger can feel a bit formal. A small, warm reaction on the other end makes it friendlier.', made: 'Hovering over Send makes little hearts float up from my photo, and a whole handful follows once your message is ready.', look: 'The phone is the red one from the desk, drawn in the same soft style as the room.', how: 'On the contact page, hold the pointer over Send, or send a message, and hearts float up from my photo.', href: 'contact.html' },
         { id: 'camera', title: 'The camera', hint: 'Say cheese.', idea: 'Photos should feel like they were just taken.', made: 'Opening a photo fires a quick white flash over the page.', look: 'Short and soft, so it surprises you without blinding you.', how: 'Open a photo on the Photo & video page and the camera flashes.', href: 'photo.html' },
         { id: 'notebook', title: 'The notebook', hint: 'Some drawings are only taped at the top.', idea: 'Notebooks always hide a few things between the pages.', made: 'Some drawings are only taped along the top, so they flip up and lie flat over the tape, with a quote written underneath.', look: 'Drawn tape and real sketches, cleaned up so they sit on the page like paper.', how: 'In the notebook, a few drawings are taped along the top edge only. Click one and it flips up: there is a quote written underneath.', href: 'sketchbook.html' }] }]
   },
