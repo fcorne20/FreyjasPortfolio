@@ -1412,34 +1412,40 @@ body.dark .gem-score, body.arcade .gem-score { background: rgba(251, 246, 234, .
 .cs-prog .cs-compare .slot.real .slot-img { max-height: none; }
 .cs-prog .cs-compare .slot.real .slot-img img { object-fit: cover; }
 .cs-prog .cs-arrow { align-self: center; }
-@media (max-width: 640px) { .cs-prog .cs-compare .slot { width: 100%; } }
+@media (max-width: 640px) { .cs-prog .cs-compare .slot { width: 100%; } .cs-prog .cs-compare.tight { flex-direction: row; } .cs-prog .cs-compare.tight .slot { width: auto; } .cs-prog .cs-compare.tight .cs-arrow { transform: none; } }
 
-/* ---------- results chart (Emojis): odds compared with no emojis, on a doubling scale ---------- */
-.odds { margin: clamp(28px, 4vw, 44px) 0 0; background: var(--white); border-radius: var(--radius); padding: clamp(18px, 3vw, 30px); box-shadow: var(--shadow); max-width: 820px; }
-.odds figcaption b { display: block; font: 400 clamp(19px, 1.8vw, 23px)/1.2 var(--font-display); color: var(--ink); }
-.odds figcaption span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
-.odds-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 4px; font-size: 13px; color: var(--ink-soft); }
-.odds-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-.odds-key i.ns { background: var(--ink-faint); opacity: .35; }
-.odds .k0 { background: #e07a3a; } .odds .k1 { background: #c23a2b; } .odds .k2 { background: #2f6b4f; } .odds .k3 { background: #3a5fa0; }
-.odds-group { margin-top: 18px; }
-.odds-group h4 { margin: 0; font: 700 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
-.odds-group p { margin: 3px 0 8px; font-size: 14px; color: var(--ink-soft); }
-.odds-row, .odds-axis { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
-.odds-row { height: 22px; }
+/* ---------- Emojis results: a real message from each kind next to bars for how its reading changed (pages.js oddsChart) ---------- */
+.emo-chart { margin: clamp(28px, 4vw, 44px) 0 0; background: var(--white); border-radius: var(--radius); padding: clamp(18px, 3vw, 30px); box-shadow: var(--shadow); max-width: 980px; }
+.emo-chart figcaption b { display: block; font: 400 clamp(20px, 1.9vw, 24px)/1.2 var(--font-display); color: var(--ink); }
+.emo-chart figcaption span { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-soft); max-width: 66ch; }
+.emo-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-size: 13px; color: var(--ink-soft); }
+.emo-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.emo-chart .k0 { background: #e07a3a; } .emo-chart .k1 { background: #c23a2b; } .emo-chart .k2 { background: #2f6b4f; } .emo-chart .k3 { background: #3a5fa0; }
+.emo-row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 12px 30px; align-items: center; padding: 18px 0; border-top: 1px solid rgba(23, 45, 75, .1); }
+.emo-row:first-of-type { margin-top: 14px; }
+.emo-left h4 { margin: 0 0 8px; font: 700 12.5px/1.2 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.emo-msgs { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.emo-b { display: inline-block; background: #3a5fa0; color: #fff; padding: 8px 13px; border-radius: 18px 18px 4px 18px; font-size: 14.5px; line-height: 1.3; }
+.emo-b.plain { background: #e9e4dc; color: var(--ink); border-radius: 18px 18px 18px 4px; }
+.emo-take { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+.emo-bars .odds-row, .odds-axis { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; }
+.emo-bars .odds-row { height: 24px; }
 .odds-l { font-size: 13px; color: var(--ink-soft); text-align: right; }
-.odds-track { position: relative; height: 100%; margin-right: 34px; }
-.odds-row .odds-track::before { content: ''; position: absolute; left: var(--one, 33.33%); top: -3px; bottom: -3px; border-left: 1.5px dashed rgba(23, 45, 75, .28); }
-.odds-bar { position: absolute; top: 5px; height: 12px; border-radius: 3px; }
-.odds-bar.ns { opacity: .28; }
-.odds-row b { position: absolute; top: 3px; font: 700 12px/16px var(--font-body); color: var(--ink); white-space: nowrap; }
+.odds-track { position: relative; height: 100%; margin-right: 92px; }
+.emo-bars .odds-track::before { content: ''; position: absolute; left: 24.84%; top: -4px; bottom: -4px; border-left: 1.5px dashed rgba(23, 45, 75, .3); }
+.odds-bar { position: absolute; top: 6px; height: 12px; border-radius: 3px; }
+.odds-bar.ns { opacity: .25; }
+.odds-row b { position: absolute; top: 4px; font: 600 12px/16px var(--font-body); color: var(--ink); white-space: nowrap; }
 .odds-row b.r { transform: translateX(6px); } .odds-row b.l { transform: translateX(calc(-100% - 6px)); }
-.odds-axis { margin-top: 10px; height: 34px; }
-.odds-axis .odds-track { border-top: 1px solid rgba(23, 45, 75, .18); }
-.odds-axis .odds-track i { position: absolute; font-style: normal; top: 4px; transform: translateX(-50%); font-size: 12px; color: var(--ink-faint); }
-.odds-axis em { position: absolute; top: 20px; transform: translateX(-50%); font: italic 400 12px/1 var(--font-body); color: var(--ink-soft); white-space: nowrap; }
-.odds-after { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(23, 45, 75, .1); font-size: 15px; color: var(--ink); }
-@media (max-width: 560px) { .odds-row, .odds-axis { grid-template-columns: 52px 1fr; gap: 8px; } }
+.emo-axisrow { border-top: 0; padding-top: 0; }
+.odds-axis { height: 44px; }
+.odds-axis .odds-track { border-top: 1px solid rgba(23, 45, 75, .2); }
+.odds-axis .odds-track i { position: absolute; top: 4px; transform: translateX(-50%); font: 400 12px var(--font-body); color: var(--ink-faint); }
+.odds-axis em { position: absolute; top: 24px; font: italic 400 12px/1 var(--font-body); color: var(--ink-soft); white-space: nowrap; }
+.odds-axis em.less { transform: translateX(calc(-100% - 8px)); } .odds-axis em.more { transform: translateX(8px); }
+.emo-note { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-faint); }
+.emo-after { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid rgba(23, 45, 75, .1); font-size: 15px; color: var(--ink); }
+@media (max-width: 700px) { .emo-row { grid-template-columns: 1fr; } .emo-axisrow > div:first-child { display: none; } .emo-bars .odds-row, .odds-axis { grid-template-columns: 50px 1fr; gap: 8px; } .odds-track { margin-right: 84px; } }
 
 /* ---------- clothing: a gallery per section, like the art walls ---------- */
 .cloth-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 18px; }
@@ -1465,3 +1471,14 @@ body.dark .gem-score, body.arcade .gem-score { background: rgba(251, 246, 234, .
 .pm-hearts { position: absolute; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; }
 .pm-hearts b { position: absolute; left: 0; top: 0; font: 400 16px/1 var(--font-body); color: var(--red); transform: translate(-50%, 0) scale(var(--s, 1)); animation: pm-heart 1.5s ease-out forwards; }
 @keyframes pm-heart { 0% { opacity: 0; transform: translate(-50%, 10px) scale(calc(var(--s, 1) * .6)); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x, 0px)), -70px) scale(var(--s, 1)) rotate(12deg); } }
+
+/* About: the portrait as a real polaroid: soft rounded corners, matte paper with a fine grain, a slightly glossy print set into the frame */
+.portrait.real-portrait { border-radius: 5px; padding: 16px 16px 58px; background: linear-gradient(170deg, #fffefb 0%, #faf7f0 60%, #f3eee4 100%);
+  box-shadow: 0 1px 1px rgba(60, 40, 20, .12), 0 3px 6px rgba(60, 40, 20, .1), 0 22px 40px -18px rgba(60, 40, 20, .45), inset 0 0 0 1px rgba(255, 255, 255, .7); }
+.portrait.real-portrait::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .14;
+  background: var(--grain-dark) 0 0 / 160px; }   /* matte paper grain, kept faint */   /* a little light falling across the paper */
+.real-portrait img { border-radius: 2px; filter: saturate(.94) contrast(.97) sepia(.06); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.real-portrait::after { content: ''; position: absolute; left: 16px; right: 16px; top: 16px; aspect-ratio: 3 / 4; border-radius: 2px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(40, 25, 10, .14), inset 0 1px 4px rgba(40, 25, 10, .18);
+  background: linear-gradient(140deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, 0) 38%); }   /* the print sits slightly into the frame, with a hint of gloss */
+.real-portrait figcaption { bottom: 18px; }

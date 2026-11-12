@@ -78,16 +78,21 @@
         }
         return `<figure class="slot"><div class="slot-img" style="aspect-ratio:${ratio}"><img src="${ph(p.id + seed, kind, ratio)}" alt="" loading="lazy">${video ? fakeVideo(p.id + seed) : ''}</div>
         ${label ? `<figcaption><span>Image to come</span>${esc(label)}</figcaption>` : ''}</figure>`; };
-      // a results chart drawn in the site's own style: how much more (or less) likely each reading was, per group, on a doubling scale
-      const oddsChart = c => { const lo = Math.log2(c.min || .25), hi = Math.log2(c.max || 16), x = v => ((Math.log2(v) - lo) / (hi - lo) * 100).toFixed(2);
-        const TL = { .25: '\u00bc\u00d7', .5: '\u00bd\u00d7', 1: '1\u00d7', 2: '2\u00d7', 4: '4\u00d7', 8: '8\u00d7', 16: '16\u00d7' }, ticks = (c.ticks || [.25, .5, 1, 2, 4, 8, 16]).map(t => `<i style="left:${x(t)}%">${TL[t] || t + '\u00d7'}</i>`).join('');
-        return `<figure class="odds"><figcaption><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ''}</figcaption>
-          <div class="odds-key">${c.labels.map((l, k) => `<span><i class="k${k}"></i>${esc(l)}</span>`).join('')}<span><i class="ns"></i>${esc(c.nsLabel || 'no clear effect')}</span></div>
-          ${c.groups.map(g => `<div class="odds-group"><h4>${esc(g.name)}</h4>${g.note ? `<p>${esc(g.note)}</p>` : ''}<div class="odds-rows">
-            ${g.values.map((v, k) => { const [val, sig] = v, a = Math.min(x(val), x(1)), w = Math.abs(x(val) - x(1));
-              return `<div class="odds-row"><span class="odds-l">${esc(c.labels[k])}</span><span class="odds-track"><i class="odds-bar k${k}${sig ? '' : ' ns'}" style="left:${a}%;width:${w.toFixed(2)}%"></i><b style="left:${x(val)}%" class="${val >= 1 ? 'r' : 'l'}">${(val >= 1 ? val.toFixed(1).replace('.0', '') : val.toFixed(2)) + '×'}</b></span></div>`; }).join('')}</div></div>`).join('')}
-          <div class="odds-axis"><span class="odds-l"></span><span class="odds-track">${ticks}<em style="left:${x(1)}%">${esc(c.oneLabel || 'same as without')}</em></span></div>
-          ${c.after ? `<p class="odds-after">${esc(c.after)}</p>` : ''}</figure>`; };
+      // results: a real message from each kind (without and with emojis) next to bars for how its reading changed.
+      // The scale doubles at each step: the middle line is "no change", left of it less often, right of it more often
+      const oddsChart = c => { const lo = Math.log2(.4), hi = Math.log2(16), x = v => ((Math.log2(v) - lo) / (hi - lo) * 100).toFixed(2);
+        const say = v => v >= 1.05 ? `${v >= 10 ? Math.round(v) : v.toFixed(1).replace('.0', '')}× as often` : v <= .95 ? (v < .55 ? 'half as often' : 'less often') : 'the same';
+        const TL = [[.5, '½×'], [1, 'same'], [2, '2×'], [4, '4×'], [8, '8×'], [16, '16×']];
+        return `<figure class="emo-chart"><figcaption><b>${esc(c.title)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ''}</figcaption>
+          <div class="emo-key">${c.labels.map((l, k) => `<span><i class="k${k}"></i>${esc(l)}</span>`).join('')}</div>
+          ${c.rows.map(r => `<div class="emo-row"><div class="emo-left"><h4>${esc(r.name)}</h4>
+              <div class="emo-msgs"><span class="emo-b plain" title="Without emojis">${esc(r.without)}</span><span class="emo-b" title="With emojis">${esc(r.with)}</span></div>
+              <p class="emo-take">${esc(r.text)}</p></div>
+            <div class="emo-bars">${r.values.map(([v, sig], k) => { const a = Math.min(x(v), x(1)), w = Math.abs(x(v) - x(1));
+              return `<div class="odds-row"><span class="odds-l">${esc(c.labels[k])}</span><span class="odds-track"><i class="odds-bar k${k}${sig ? '' : ' ns'}" style="left:${a}%;width:${w.toFixed(2)}%"></i><b style="left:${v >= 1 ? x(v) : x(1)}%" class="r">${sig ? say(v) : 'no clear change'}</b></span></div>`; }).join('')}</div></div>`).join('')}
+          <div class="emo-row emo-axisrow"><div></div><div class="odds-axis"><span class="odds-l"></span><span class="odds-track">${TL.map(([t, l]) => `<i style="left:${x(t)}%">${l}</i>`).join('')}
+            <em class="less" style="left:${x(1)}%">← less often</em><em class="more" style="left:${x(1)}%">more often →</em></span></div></div>
+          ${c.note ? `<p class="emo-note">${esc(c.note)}</p>` : ''}${c.after ? `<p class="emo-after">${esc(c.after)}</p>` : ''}</figure>`; };
       const section = (s, n) => `<section class="cs-sec${s.visual && !s.board && !s.compare && !s.messages ? ' has-visual' : ''}${n % 2 ? ' flip' : ''}" ${s.id ? `id="${s.id}"` : ''}><header><span class="cs-n">${String(n + 1).padStart(2, '0')}</span><h3>${esc(s.title)}</h3></header>
         <div class="cs-body">${paras(s.text)}${s.note ? `<aside class="cs-note"><b>${esc(s.note.label)}</b>${esc(s.note.text)}</aside>` : ''}</div>
         ${s.quote ? `<blockquote class="cs-quote">${esc(s.quote)}</blockquote>` : ''}
@@ -102,7 +107,7 @@
           ? `<div class="cs-board pairs" style="--cols:2">${s.board2.map((b, k) => slot('d' + n + k, b, 3 / 4)).join('')}</div>`
           : `<div class="cs-board" style="${cols(s.board2)}">${s.board2.map((b, k) => slot('d' + n + k, b, 4 / 3)).join('')}</div>`) : ''}
         ${s.textEnd ? `<div class="cs-body cs-after">${paras(s.textEnd)}</div>` : ''}
-        ${s.progress ? s.progress.map((r, j) => `<div class="cs-prog"><h4>${esc(r.title)}</h4>${r.text ? `<p>${esc(r.text)}</p>` : ''}<div class="cs-compare">${r.steps.map((b, k) => slot('p' + n + j + k, b, 4 / 3).replace('<figure ', `<figure style="flex:${(b.w / b.h).toFixed(3)} 1 0" `)).join('<span class="cs-arrow" aria-hidden="true">→</span>')}</div></div>`).join('') : ''}
+        ${s.progress ? s.progress.map((r, j) => `<div class="cs-prog"><h4>${esc(r.title)}</h4>${r.text ? `<p>${esc(r.text)}</p>` : ''}<div class="cs-compare${r.max ? ' tight' : ''}"${r.max ? ` style="max-width:${r.max}px"` : ''}>${r.steps.map((b, k) => slot('p' + n + j + k, b, 4 / 3).replace('<figure ', `<figure style="flex:${(b.w / b.h).toFixed(3)} 1 0" `)).join('<span class="cs-arrow" aria-hidden="true">→</span>')}</div></div>`).join('') : ''}
         ${s.board3 ? `${s.board3Label ? `<p class="cs-mini">${esc(s.board3Label)}</p>` : ''}<div class="cs-masonry">${s.board3.map((b, k) => slot('m' + n + k, b, 4 / 3)).join('')}</div>` : ''}</section>`;
       // even rows: 4 pictures side by side, 6 as two rows of 3
       function cols(a) { const n = a.length; return n === 4 ? '--cols:4' : n === 6 ? '--cols:3' : n === 2 ? '--cols:2' : n === 5 ? '--cols:6' : n === 3 ? '--cols:3' : ''; }   // 5 = three on top, two below
@@ -712,7 +717,7 @@
             <ul class="about-wall" aria-label="Some of the things I've made">${A.made.wall.map(pin).join('')}</ul>
             <div class="about-text">${para(A.made.after)}</div></section>
           <section class="block mum"><div class="mum-card${A.mum.clip ? ' has-clip' : ''}"><div><h2>${esc(A.mum.heading)}</h2><div class="about-text">${para(A.mum.text)}</div></div>
-            ${A.mum.clip ? `<figure class="mum-clip"><video muted loop playsinline autoplay preload="metadata" poster="${A.mum.clip.poster}"><source src="${A.mum.clip.src.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${A.mum.clip.src}" type="video/mp4"></video><figcaption>${esc(A.mum.clip.cap)}</figcaption></figure>` : ''}</div></section>
+            ${A.mum.clip ? `<figure class="mum-clip"><video muted loop playsinline autoplay preload="metadata" poster="${A.mum.clip.poster}"><source src="${A.mum.clip.src.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${A.mum.clip.src}" type="video/mp4"></video>${A.mum.clip.cap ? `<figcaption>${esc(A.mum.clip.cap)}</figcaption>` : ''}</figure>` : ''}</div></section>
           <aside class="tools-note"><h2>${esc(A.tools.heading)}</h2><p>${esc(A.tools.text)}</p><a href="${A.tools.link[1]}">${esc(A.tools.link[0])} <span aria-hidden="true">→</span></a></aside>
           <section class="block"><h2>A few things that describe me</h2>
             <ul class="traits">${A.traits.map(([t, d], i) => `<li style="--bg:${cols[i % cols.length][0]};--fg:${cols[i % cols.length][1]}"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></section>

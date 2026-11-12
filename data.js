@@ -236,8 +236,7 @@ window.SITE = {
           'Partway through the process, Meriem contacted me with a short-notice request. She was due to attend a talk by the French Ministry of Ecology and hoped to have SANA\'s identity and business cards ready in time.',
           'I worked within the tight turnaround to prepare the identity for print and design a business card that she could bring to the event.'],
           board: [{"src": "media/sana/card-front.webp", "cap": "Business card, front", "w": 1004, "h": 650}, {"src": "media/sana/card-back.webp", "cap": "Business card, back", "w": 1005, "h": 651}, {"src": "media/sana/printed-front.webp", "cap": "The printed card", "w": 736, "h": 750}, {"src": "media/sana/printed-back.webp", "cap": "Ready for the Ministry of Ecology", "w": 736, "h": 750}],
-          textAfter: ['After receiving the finished cards, she messaged:'],
-          testimonial: { text: '😘 you\'re truly the best! I\'ll give one to the minister of ecology tomorrow 😊', by: 'Meriem Flih, Founder of SANA' } }
+          }
       ],
       takeawayLabel: 'What I took with me',
       takeaway: ['SANA taught me that design doesn\'t always mean starting over.',
@@ -332,15 +331,20 @@ window.SITE = {
           'And it was.'] }
       ],
       result: { heading: 'Emojis don\'t just decorate a message. They can change its meaning.', text: [
-        'The number and kind of emojis mattered. Two different emojis had the clearest effect: they made a message far more likely to be read as excited, funny, happy or sad rather than serious, and 14 times more likely to be read as funny. Two identical emojis mostly made messages read as funny. A single emoji had the opposite effect: if anything, the message was read as more serious.',
-        'Messages with two emojis, identical or different, were also rated as more emotionally intense, by about half a point on a 7-point scale. One emoji made no clear difference to intensity. The effects were real but modest, which suggests the words still carry most of the meaning.',
-        'The study therefore supported the idea that emojis function as more than visual additions to text: they provide cues that can actively shape how digital communication is understood.'],
-        stat: ['67', 'participants · 51 messages'], chart: { title: 'How much more likely each reading was than \u201cserious\u201d', sub: 'Compared with the same messages without emojis. Faded bars were not statistically significant.',
+        'The number and kind of emojis mattered: two emojis changed both how a message was read and how strongly it was felt, while one emoji on its own made no clear difference.',
+          'The effects were modest, so the words still carry most of the meaning. But emojis are more than decoration: they actively shape how a message is understood.'],
+        stat: ['67', 'participants · 51 messages'], chart: { title: 'What the emojis changed',
+        sub: 'Each message was shown to one group without emojis and to the other group with them. The bars show how much more (or less) often the version with emojis was read as each feeling, instead of as serious.',
         labels: ['Excited', 'Funny', 'Happy', 'Sad'],
-        groups: [{ name: 'One emoji', note: 'One emoji on its own made a message, if anything, more likely to be read as serious.', values: [[0.70, 1], [0.45, 1], [1.12, 0], [1.26, 0]] },
-                 { name: 'Two identical emojis', note: 'Two of the same mostly pushed messages towards funny.', values: [[1.11, 0], [4.34, 1], [0.60, 1], [1.23, 0]] },
-                 { name: 'Two different emojis', note: 'Two different emojis changed the reading the most, in every direction.', values: [[6.94, 1], [14.03, 1], [6.52, 1], [9.15, 1]] }],
-        after: 'Emotional intensity (rated 1\u20137) went up by about half a point with two identical (+0.52) or two different emojis (+0.45). One emoji made no clear difference (+0.27).' } },
+        rows: [
+          { name: 'One emoji', without: 'Look outside!', with: 'Look outside! 😍', text: 'No clear change. If anything, a little more serious.',
+            values: [[0.70, 1], [0.45, 1], [1.12, 0], [1.26, 0]] },
+          { name: 'Two identical emojis', without: 'I hate you', with: 'I hate you 😂😂', text: 'Mostly turned the message funny.',
+            values: [[1.11, 0], [4.34, 1], [0.60, 1], [1.23, 0]] },
+          { name: 'Two different emojis', without: 'You won\'t believe what just happened', with: 'You won\'t believe what just happened 😱😍', text: 'The biggest change, in every direction.',
+            values: [[6.94, 1], [14.03, 1], [6.52, 1], [9.15, 1]] }],
+        note: 'Faded bars: no statistically clear difference. The numbers are odds ratios from the study\'s statistical model.',
+        after: 'The messages also felt stronger: emotional intensity (rated 1–7) went up by about half a point with two emojis, identical or different. One emoji made no clear difference.' } },
       takeaway: ['This project was my introduction to studying interaction through human behaviour rather than interface design.',
                  'It taught me how to turn an everyday observation into a testable question, design an experiment around something inherently subjective, and use quantitative analysis to uncover patterns in how people interpret communication.'] },
 
@@ -717,7 +721,7 @@ window.SITE = {
         name: 'Camilla Lindum', role: 'Cultural House Manager · UngAalborg' }
     },
     mum: {
-      clip: { src: 'media/about/drawing-together.mp4', poster: 'media/about/drawing-together.webp', cap: 'Drawing together, 2025' },
+      clip: { src: 'media/about/drawing-together.mp4', poster: 'media/about/drawing-together.webp' },
       heading: 'My greatest creations',
       text: [
         'I\'m a mum of two. Of everything I\'ve ever made, nothing comes close: literal human life. Hard to compete with.',
@@ -787,7 +791,6 @@ window.SITE = {
         visual: { src: 'media/behind/room-early.webp', cap: 'An earlier version of the room', w: 1800, h: 1013, natural: true },
         board2: [
           { src: 'media/behind/explore-line-1.webp', cap: 'A line-art direction', w: 1050, h: 1400, natural: true },
-          { src: 'media/behind/explore-line-2.webp', cap: 'Another line-art version', w: 1254, h: 1254, natural: true },
           { src: 'media/behind/explore-character.webp', cap: 'Working out the character from every angle', w: 1400, h: 933, natural: true },
           { src: 'media/behind/explore-2.webp', cap: 'A darker, moodier room', w: 1400, h: 788, natural: true },
           { src: 'media/behind/explore-4.webp', cap: 'A round rug and an orange window', w: 1400, h: 1050, natural: true },
@@ -797,10 +800,7 @@ window.SITE = {
         'I combined elements from different explorations, rebuilt and adjusted details in Photoshop, used generative AI where it was useful and corrected things manually where it wasn\'t. I then refined the colours in Lightroom.',
         'The goal wasn\'t to preserve an AI-generated image. The goal was to get closer to the room I had imagined.'],
         compare: [{ src: 'media/behind/room-early.webp', cap: 'Earlier version', w: 1800, h: 1013 }, { src: 'media/behind/room-final.webp', cap: 'The finished static room', w: 1800, h: 1350 }],
-        board2: [
-          { src: 'media/behind/explore-1.webp', cap: 'Close to the final…', w: 1400, h: 1050, natural: true },
-          { src: 'media/behind/explore-5.webp', cap: '…and another one…', w: 1400, h: 1050, natural: true },
-          { src: 'media/behind/explore-6.webp', cap: '…compared detail by detail before choosing', w: 1400, h: 1050, natural: true }] },
+        },
       { title: 'Making it move', text: [
         'A static illustration wasn\'t enough. I wanted the room to respond.',
         'I brought the image into Claude and used it as a coding tool while developing the interactive experience. Again, the process was a mixture of prompting, testing, correcting and manual work.',
@@ -829,13 +829,13 @@ window.SITE = {
       { title: 'First tries', text: [
         'Not everything worked the first time. These are the parts that changed the most along the way, from the first attempt to what is on the site now.'],
         progress: [
-          { title: 'The lava lamp', text: 'The first moving wax worked, but it was only red. Later a click changed the colour, but red to orange was hard to notice. Now every click gives a clearly different colour, all taken from the room.',
-            steps: [{ src: 'media/behind/prog-lava-1.webp', cap: 'First try: moving wax, on an earlier version of the room', w: 495, h: 696, natural: true },
-                    { src: 'media/behind/prog-lava-2.webp', cap: 'Now: six colours, one click at a time', w: 1140, h: 468, natural: true }] },
+          { title: 'The lava lamp', max: 480, text: 'My first lava was just flat, round blobs bouncing up and down like balls. Now the wax melts, stretches and slowly rises and sinks.',
+            steps: [{ video: 'media/behind/prog-lava-1.mp4', poster: 'media/behind/prog-lava-1-poster.webp', cap: 'First try: bouncing blobs', w: 260, h: 600 },
+                    { video: 'media/behind/prog-lava-2.mp4', poster: 'media/behind/prog-lava-2-poster.webp', cap: 'Now: wax that melts and drifts', w: 180, h: 468 }] },
           { title: 'The logo', text: 'It started as initials and a name. Then the logo became a little lava lamp: wax drifting inside a bubble, gathering into my name when you hovered over it. In the end it became a portrait, drawn to look like the character in the room.',
             steps: [{ src: 'media/behind/prog-logo-1.webp', cap: 'First: initials and a serif name', w: 484, h: 188, natural: true },
                     { video: 'media/behind/prog-logo-2.mp4', poster: 'media/behind/prog-logo-2-poster.webp', cap: 'Then: a lava lamp that turned into my name', w: 720, h: 480 },
-                    { src: 'media/behind/prog-logo-3.webp', cap: 'Now: a portrait that winks back', w: 284, h: 192, natural: true }] },
+                    { video: 'media/behind/prog-logo-3.mp4', poster: 'media/behind/prog-logo-3-poster.webp', cap: 'Now: a portrait that winks back', w: 376, h: 328 }] },
           { title: 'The front page', text: 'The first front page used a serif typeface on white. A dark blue version came next. Now the type is cleaner and the room gets more space.',
             steps: [{ src: 'media/behind/prog-front-1.webp', cap: 'First: serif type on white', w: 1400, h: 875, natural: true },
                     { src: 'media/behind/prog-front-2.webp', cap: 'Then: everything on dark blue', w: 1400, h: 875, natural: true },
