@@ -167,7 +167,7 @@
         <div class="chips">${OC.links.map(([t, u]) => `<a class="chip" href="${u}">${esc(t)}</a>`).join('')}</div></div>
       <div class="oc" aria-roledescription="carousel" aria-label="Off the clock"><button type="button" class="oc-arrow prev" aria-label="Previous pieces" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="oc-track">${art.map((w, i) => { const tag = w.href ? 'a' : 'button', at = w.href ? `href="${w.href}"` : `type="button" data-i="${i}"`;
-          return `<${tag} class="oc-item" ${at}><span class="oc-frame${w.white ? ' white' : ''}">${w.clip ? `<video muted loop playsinline preload="none" poster="${w.img}" aria-label="${esc(w.title)}"><source src="${w.clip.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${w.clip}" type="video/mp4"></video>` : `<img src="${w.img}" alt="${esc(w.title)}" loading="lazy" decoding="async">`}</span><span class="oc-cap">${esc(w.title)}</span></${tag}>`; }).join('')}</div>
+          return `<${tag} class="oc-item" ${at}><span class="oc-frame${w.white ? ' white' : ''}">${w.clip ? `<video muted loop playsinline preload="none" data-poster="${w.img}" aria-label="${esc(w.title)}"><source src="${w.clip.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${w.clip}" type="video/mp4"></video>` : `<img src="${w.img}" alt="${esc(w.title)}" loading="lazy" decoding="async">`}</span><span class="oc-cap">${esc(w.title)}</span></${tag}>`; }).join('')}</div>
         <button type="button" class="oc-arrow next" aria-label="More pieces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <div class="plain-about"><img src="${(S.about.portrait || {}).src || ph('portrait', 'photo', .8)}" alt="Portrait of Freyja" loading="lazy">
         <div><div class="eyebrow" style="color:var(--green)">About</div><h2>Hi, I'm Freyja</h2><p class="lead">${esc(P.intro)}</p>
@@ -182,7 +182,11 @@
       window.UI.lightbox && window.UI.lightbox(L.map(x => ({ src: x.img, title: x.title, caption: '' })), L.indexOf(w)); }));
     // the clips play only while they are on screen
     if ('IntersectionObserver' in window && !reduce) { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const q = v.play(); q && q.catch(() => {}); } else v.pause(); }), { threshold: .5 });
-      $$('video', tr).forEach(v => io.observe(v)); } }
+      $$('video', tr).forEach(v => io.observe(v)); }
+    // their still pictures load only when the carousel comes near (a poster attribute would load them all with the room)
+    const setPoster = v => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } };
+    if ('IntersectionObserver' in window) { const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { $$('video', tr).forEach(setPoster); near.disconnect(); } }, { rootMargin: '600px' }); near.observe(tr); }
+    else $$('video', tr).forEach(setPoster); }
 
   /* ---------- white → night sky as you scroll down to the work ---------- */
   const plain = $('#index'), stars = $('.stars', plain);
@@ -190,7 +194,7 @@
     const STAR = '<path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/>', DOT = '<circle cx="12" cy="12" r="12"/>';
     stars.innerHTML = Array.from({ length: 70 }, () => { const sparkle = rnd() < .3, s = sparkle ? 9 + rnd() * 9 : 2 + rnd() * 2.5, edge = rnd() < .6;   // mostly tiny dots, some sparkles
       const x = edge ? (rnd() < .5 ? rnd() * 9 : 91 + rnd() * 8) : 10 + rnd() * 80;
-      return `<svg viewBox="0 0 24 24" style="left:${x}%;top:${rnd() * 99}%;width:${s}px;height:${s}px;opacity:${.6 + rnd() * .4};--t:${4 + rnd() * 5}s;--dl:${-rnd() * 8}s">${sparkle ? STAR : DOT}</svg>`; }).join(''); }
+      return `<svg viewBox="0 0 24 24"${sparkle ? '' : ' class="dot"'} style="left:${x}%;top:${rnd() * 99}%;width:${s}px;height:${s}px;opacity:${.6 + rnd() * .4};--t:${4 + rnd() * 5}s;--dl:${-rnd() * 8}s">${sparkle ? STAR : DOT}</svg>`; }).join(''); }
   const roomEl = $('.room');   // night only once the room has (mostly) scrolled away, so the sky never shows around the room on a phone
   const sky = () => document.body.classList.toggle('night', plain.getBoundingClientRect().top < innerHeight * .55 && (!roomEl || roomEl.getBoundingClientRect().bottom < innerHeight * .4));
   /* a shooting star, like the ones in the window, crosses the gap above "Off the clock" as it scrolls into view */

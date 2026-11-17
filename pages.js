@@ -1,8 +1,8 @@
 /* Freyja's portfolio — builds each subpage from data.js. One small surprise per page (marked SURPRISE). */
 (() => {
-  const S = window.SITE, P = S.person, { $, $$, esc, ph, imgOf, fakeVideo, lightbox, cameFrom, goBackTo, backLink, projectById, jobById, projectCard, param, kindLabel, reduce, rng, hash } = window.UI;
+  const S = window.SITE, P = S.person, { $, $$, esc, ph, imgOf, fakeVideo, lightbox, cameFrom, goBackTo, backLink, projectById, jobById, projectCard, param, kindLabel, reduce, rng, hash, smallHTML } = window.UI;
   const app = $('#app'), page = document.body.dataset.page;
-  const set = html => { app.innerHTML = html; };
+  const set = html => { app.innerHTML = smallHTML(html); };   // pictures on the page use their small copies (SITE.small)
   const back = backLink();   // to wherever you came from (or the room)
   const crumbs = list => `<nav class="breadcrumbs" aria-label="Breadcrumb">${list.map((c, i) => i < list.length - 1
     ? `<a href="${c[1]}">${esc(c[0])}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(c[0])}</span>`).join('')}</nav>`;
@@ -69,7 +69,7 @@
         if (label && typeof label === 'object' && label.todo) return `<figure class="slot todo"><div class="slot-img" style="aspect-ratio:${label.ratio || ratio}"><img class="me-sleepy" src="img/me/sleepy.webp" alt="" loading="lazy"><span>To come</span><p>${esc(label.todo)}</p></div></figure>`;
         if (label && typeof label === 'object') {
           // a short muted clip that loops quietly, like a gif
-          if (label.video) return `<figure class="slot real clip"><div class="slot-img" style="aspect-ratio:${label.w / label.h}"><video poster="${label.poster || ''}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(label.cap || 'video')}"><source src="${label.video.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${label.video}" type="video/mp4"></video></div>
+          if (label.video) return `<figure class="slot real clip"><div class="slot-img" style="aspect-ratio:${label.w / label.h}"><video poster="${label.poster || ''}" muted loop playsinline data-auto preload="none" aria-label="${esc(label.cap || 'video')}"><source src="${label.video.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${label.video}" type="video/mp4"></video></div>
             ${label.cap ? `<figcaption>${esc(label.cap)}</figcaption>` : ''}</figure>`;
           const r = label.tile ? 1 : label.natural || label.cut ? label.w / label.h : ratio;
           return `<figure class="slot real${label.cut ? ' cutout' : ''}${label.tile ? ' tile' : ''}${label.fill ? ' fill' : ''}${label.natural ? ' nat' : ''}${label.show === 'whole' ? ' whole' : ''}${label.dark ? ' dark' : ''}${label.small ? ' small' : ''}"><button class="slot-img" type="button" style="aspect-ratio:${r}" data-src="${label.src}" data-cap="${esc(label.cap || '')}" aria-label="Enlarge: ${esc(label.cap || 'image')}">
@@ -153,11 +153,7 @@
       // real pictures open large; arrows step through every picture on the page
       // clips play only while on screen, and never on their own for people who prefer less motion
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      $$('.slot.clip video').forEach(v => {
-        v.muted = true;
-        if (still) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
-        new IntersectionObserver(([e]) => { if (e.isIntersecting) { const pr = v.play(); pr && pr.catch(() => { v.controls = true; }); } else v.pause(); }, { threshold: .25 }).observe(v);
-      });
+      // (the clips themselves start and stop at the end of this file)
       const shots = $$('.slot.real:not(.clip) .slot-img');
       shots.forEach((b, k) => b.addEventListener('click', () => lightbox(shots.map(x => ({ src: x.dataset.src, title: x.dataset.cap, caption: '' })), k)));
       if (location.hash) { const t = document.querySelector(location.hash); t && setTimeout(() => t.scrollIntoView(), 100); }
@@ -327,16 +323,17 @@
       // SURPRISE: a shooting star now and then, like the one outside the window
       const cv = $('.star-canvas'), c = cv.getContext('2d'); if (reduce || daylight) return;
       const fit = () => { cv.width = innerWidth; cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
-      let star = null, dirty = false;
-      const go = t => { if (dirty) { c.clearRect(0, 0, cv.width, cv.height); dirty = false; }   // the canvas covers the whole window: only touch it while a star flies
-        if (document.hidden) { requestAnimationFrame(go); return; }
-        if (!star && Math.random() < .004) { star = { x: Math.random() * cv.width * .6 + cv.width * .3, y: Math.random() * cv.height * .3, t0: t }; window.gemFound && gemFound('stars'); }
-        if (star) { const q = (t - star.t0) / 900; if (q > 1) star = null; else {
-          const x = star.x - q * 380, y = star.y + q * 180, g = c.createLinearGradient(x, y, x + 120, y - 57);
-          g.addColorStop(0, `rgba(255,248,225,${Math.sin(q * Math.PI)})`); g.addColorStop(1, 'rgba(255,248,225,0)');
-          c.strokeStyle = g; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 120, y - 57); c.stroke(); dirty = true; } }
+      // a star every few seconds (at random); nothing runs in between, so the page stays idle
+      let star = null;
+      const wait = () => setTimeout(() => { if (document.hidden) return wait(); star = null; requestAnimationFrame(go); }, 1500 + -Math.log(1 - Math.random()) * 4000);
+      const go = t => { c.clearRect(0, 0, cv.width, cv.height);   // the canvas covers the whole window: only touch it while a star flies
+        if (!star) { star = { x: Math.random() * cv.width * .6 + cv.width * .3, y: Math.random() * cv.height * .3, t0: t }; window.gemFound && gemFound('stars'); }
+        const q = (t - star.t0) / 900; if (q > 1) { star = null; return wait(); }
+        const x = star.x - q * 380, y = star.y + q * 180, g = c.createLinearGradient(x, y, x + 120, y - 57);
+        g.addColorStop(0, `rgba(255,248,225,${Math.sin(q * Math.PI)})`); g.addColorStop(1, 'rgba(255,248,225,0)');
+        c.strokeStyle = g; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 120, y - 57); c.stroke();
         requestAnimationFrame(go); };
-      requestAnimationFrame(go);
+      wait();
     },
 
     /* ---------- notebook: a drawn spiral notebook with real sketches taped in ----------
@@ -402,7 +399,12 @@
             else setTimeout(() => { if (!el.classList.contains('open')) el.style.zIndex = ''; }, 800); }); });
       }
       function render() { $('#pL').innerHTML = pageHTML(cur, 'L'); $('#pR').innerHTML = pageHTML(cur, 'R');
-        bind($('#pL'), cur, 'L', () => stage.k); bind($('#pR'), cur, 'R', () => stage.k); count(); }
+        bind($('#pL'), cur, 'L', () => stage.k); bind($('#pR'), cur, 'R', () => stage.k); count(); warm(cur); }
+      // the pictures on the spreads either side are fetched and decoded ahead, so a turning page never waits for them
+      const warmed = new Set();
+      const warm = s => { const go = () => [s - 1, s + 1].forEach(n => SP[n] && ['L', 'R'].forEach(k => SP[n][k].forEach(it => { if (!it.src || warmed.has(it.src)) return; warmed.add(it.src);
+        const im = new Image(); im.src = it.src; im.decode && im.decode().catch(() => {}); })));
+        'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 400); };
       // phones: a notepad bound at the top. Swipe a page up (or tap it) and it flips over the spiral; swipe down to bring the last one back
       const PG = SP.flatMap((_, s) => ['L', 'R'].map(side => [s, side])), PH = H + 34;   // every page in order; 34 px for the spiral on top
       let pcur = 0, pbusy = false;
@@ -459,6 +461,7 @@
         const side = dir > 0 ? 'R' : 'L', other = dir > 0 ? 'L' : 'R', page = $('#p' + side);
         const under = document.createElement('div'); under.className = 'nbk-page nbk-under-page ' + side; under.innerHTML = pageHTML(to, side); under.style.zIndex = 0; page.before(under); page.style.zIndex = 1;   // own layers, so nothing on the next page shows through
         const flap = document.createElement('div'); flap.className = 'nbk-page nbk-turning ' + other; flap.innerHTML = pageHTML(to, other); stage.append(flap);
+        stage.classList.add('turning');   // the pages get layers of their own while one turns: each frame then only moves and re-clips them
         T = { dir, to, page, under, flap, L2S: dir > 0 ? [1, 0, 0, 1, RX, TOP] : [-1, 0, 0, 1, LX + W, TOP], C2L: dir > 0 ? [-1, 0, 0, 1, W, 0] : [1, 0, 0, 1, 0, 0], C: [W, H], P: [W, H] };
         return T; }
       function setFold([px, py]) {
@@ -481,7 +484,7 @@
         const back = folded.map(p => ap(t.L2S, p)), g2 = sx.createLinearGradient(foldA[0], foldA[1], foldA[0] + nS[0] * 40, foldA[1] + nS[1] * 40);
         g2.addColorStop(0, 'rgba(60,40,20,.32)'); g2.addColorStop(1, 'rgba(60,40,20,0)');
         sx.beginPath(); back.forEach((p, i) => i ? sx.lineTo(...p) : sx.moveTo(...p)); sx.closePath(); sx.fillStyle = g2; sx.fill(); }
-      function endTurn(done) { const t = T; T = null; sx.clearRect(0, 0, 1100, 760); t.under.remove(); t.flap.remove(); t.page.style.clipPath = ''; t.page.style.zIndex = '';
+      function endTurn(done) { const t = T; T = null; sx.clearRect(0, 0, 1100, 760); stage.classList.remove('turning'); t.under.remove(); t.flap.remove(); t.page.style.clipPath = ''; t.page.style.zIndex = '';
         if (done) { cur = t.to; render(); } }
       function animateTo(target, ms, done) { const from = T.P.slice(), t0 = performance.now();
         if (reduce) { endTurn(done); return; }
@@ -499,13 +502,14 @@
           if (ly > H - EDGE) return { dir, C: [lx, H] }; }
         return null; }
       const toLocal = (ev, dir) => { const [x, y] = local(ev); return dir > 0 ? [x - RX, y - TOP] : [LX + W - x, y - TOP]; };
-      stage.addEventListener('pointermove', e => {   // near an edge the paper lifts a little, inviting you to grab it
-        if (e.buttons || mob.matches) return; const h = edgeAt(e); stage.style.cursor = h ? 'grab' : '';
+      let peekQ = 0, peekE = null;   // the hover lift is worked out at most once a frame, however fast the mouse reports
+      stage.addEventListener('pointermove', e => { if (e.buttons || mob.matches) return; peekE = e; if (!peekQ) peekQ = requestAnimationFrame(() => { peekQ = 0; peekAt(peekE); }); });
+      const peekAt = e => {   // near an edge the paper lifts a little, inviting you to grab it const h = edgeAt(e); stage.style.cursor = h ? 'grab' : '';
         if (T && !peek) return;
         if (h && (!peek || peek.dir !== h.dir)) { if (peek) endTurn(false); startTurn(h.dir); peek = h; }
         if (!h && peek) { endTurn(false); peek = null; return; }
-        if (peek) { T.C = h.C; const p = [h.C[0] - (h.C[0] >= W - 1 ? 22 : 8), h.C[1] + (h.C[1] <= 0 ? 22 : h.C[1] >= H ? -22 : 0)]; setFold(p); } });
-      stage.addEventListener('pointerleave', () => { if (peek) { endTurn(false); peek = null; } });
+        if (peek) { T.C = h.C; const p = [h.C[0] - (h.C[0] >= W - 1 ? 22 : 8), h.C[1] + (h.C[1] <= 0 ? 22 : h.C[1] >= H ? -22 : 0)]; setFold(p); } };
+      stage.addEventListener('pointerleave', () => { if (peekQ) { cancelAnimationFrame(peekQ); peekQ = 0; } if (peek) { endTurn(false); peek = null; } });
       stage.addEventListener('pointerdown', e => {   // a click turns the page; a drag holds it, and turns it if you let go past halfway
         if (e.button) return; const h = edgeAt(e); if (!h) return;
         if (peek) { endTurn(false); peek = null; } else if (T) return;
@@ -717,7 +721,7 @@
             <ul class="about-wall" aria-label="Some of the things I've made">${A.made.wall.map(pin).join('')}</ul>
             <div class="about-text">${para(A.made.after)}</div></section>
           <section class="block mum"><div class="mum-card${A.mum.clip ? ' has-clip' : ''}"><div><h2>${esc(A.mum.heading)}</h2><div class="about-text">${para(A.mum.text)}</div></div>
-            ${A.mum.clip ? `<figure class="mum-clip"><video muted loop playsinline autoplay preload="metadata" poster="${A.mum.clip.poster}"><source src="${A.mum.clip.src.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${A.mum.clip.src}" type="video/mp4"></video>${A.mum.clip.cap ? `<figcaption>${esc(A.mum.clip.cap)}</figcaption>` : ''}</figure>` : ''}</div></section>
+            ${A.mum.clip ? `<figure class="mum-clip"><video muted loop playsinline data-auto preload="none" poster="${A.mum.clip.poster}"><source src="${A.mum.clip.src.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${A.mum.clip.src}" type="video/mp4"></video>${A.mum.clip.cap ? `<figcaption>${esc(A.mum.clip.cap)}</figcaption>` : ''}</figure>` : ''}</div></section>
           <aside class="tools-note"><h2>${esc(A.tools.heading)}</h2><p>${esc(A.tools.text)}</p><a href="${A.tools.link[1]}">${esc(A.tools.link[0])} <span aria-hidden="true">→</span></a></aside>
           <section class="block"><h2>A few things that describe me</h2>
             <ul class="traits">${A.traits.map(([t, d], i) => `<li style="--bg:${cols[i % cols.length][0]};--fg:${cols[i % cols.length][1]}"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></section>
@@ -729,7 +733,7 @@
       // pieces on the wall without a page of their own open large; the lettering opens as a little series
       const wallBig = A.made.wall.filter(w => typeof w !== 'string' && !w.href).map(w => ({ src: w.src, videoSrc: w.clip, title: w.cap, caption: '' }));
       $$('.pin-open', app).forEach(b => b.addEventListener('click', () => lightbox(wallBig, Math.max(0, wallBig.findIndex(x => x.src === b.dataset.src)))));
-      const mv = $('.mum-clip video'); if (mv) { mv.muted = true; if (reduce) { mv.removeAttribute('autoplay'); mv.pause(); } }
+      
     },
 
     /* the old spoilers address now leads to the spoilers inside Behind the portfolio */
@@ -753,4 +757,10 @@
     }
   };
   (R[page] || (() => {}))();
+  // clips on a page (data-auto) load nothing until they come on screen, then play; they pause when scrolled away.
+  // (an autoplay attribute would make every clip download as the page opens, even ones far down)
+  { const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+      if (e.isIntersecting) { const pr = v.play(); pr && pr.catch(() => { v.controls = true; }); } else v.pause(); }), { threshold: .25 });
+    $$('video[data-auto]').forEach(v => { v.muted = true; if (still || !io) { v.controls = true; return; } io.observe(v); }); }
 })();

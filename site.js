@@ -9,6 +9,10 @@
   /* ---------- placeholder pictures (drawn in the room's colours until real images arrive) ---------- */
   const PAL = ['#172d4b', '#c23a2b', '#e07a3a', '#2f6b4f', '#f2c46b', '#3a5fa0', '#f3ead6', '#7a3b2e'];
   function rng(seed) { let s = (seed * 9301 + 49297) % 233280 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  // the smaller copy of a picture for walls and grids, when there is one (SITE.small); the full file is for opening it large
+  const SMALL = new Set((window.SITE && window.SITE.small) || []);
+  const small = src => { if (!src) return src; const f = String(src).split('?')[0]; return SMALL.has(f) ? 'media/sm/' + f.slice(6) : src; };
+  const smallHTML = html => html.replace(/(\s(?:src|poster)=")([^"]+)"/g, (m, a, s) => a + small(s) + '"');
   function hash(str) { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
   function ph(seed, kind = 'art', ratio = 4 / 3) {
     const r = rng(typeof seed === 'number' ? seed + 1 : hash(seed)), pick = () => PAL[Math.floor(r() * PAL.length)];
@@ -95,7 +99,7 @@
     const m = getComputedStyle(a).getPropertyValue('--lava').trim().match(/^#?([0-9a-f]{6})$/i); if (m) col = [0, 2, 4].map(k => parseInt(m[1].substr(k, 2), 16));
     let w = 0, want = 0;
     const frame = t => {
-      w += (want - w) * .14; if (Math.abs(want - w) < .002) w = want;
+      w += (want - w) * .2; if (Math.abs(want - w) < .002) w = want;
       const f0 = 1 - w, D = []; for (let k = 0; k < ND; k++) { const d = drop(k, t); d.r *= f0; if (d.r > .05) D.push(d); }
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
         const i = y * W + x;
@@ -109,8 +113,11 @@
       a.classList.toggle('lava-crisp-on', w > .97);
     };
     const T0 = performance.now(); let last = 0;
-    const loop = now => { if (!document.hidden && now - last > 33) { last = now; frame((now - T0) / 1000 + 20); } requestAnimationFrame(loop); };
-    if (reduce) frame(20); else requestAnimationFrame(loop);
+    // the edges move slowly, so 20 updates a second look smooth; on the front page it draws on the room's frames
+    // and the browser is left alone in between (a loop asking for every frame keeps the whole page busy)
+    const next = window.__roomRAF || (cb => setTimeout(() => requestAnimationFrame(cb), 45));
+    const loop = now => { if (!document.hidden && now - last > 45) { last = now; frame((now - T0) / 1000 + 20); } next(loop); };
+    if (reduce) frame(20); else next(loop);
     const set = on => { want = on ? 1 : 0; a.classList.toggle('lava-name', on); if (reduce) { w = want; frame(20); } };
     a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') set(true); });
     a.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') set(false); });
@@ -334,7 +341,7 @@
   }
   addEventListener('DOMContentLoaded', rise);
 
-  window.UI = { $, $$, esc, ph, imgOf, fakeVideo, lightbox, cameFrom, goBackTo, backLink, projectById, jobById, projectCard, param, kindLabel, reduce, hash, rng };
+  window.UI = { $, $$, esc, ph, imgOf, fakeVideo, lightbox, cameFrom, goBackTo, backLink, projectById, jobById, projectCard, param, kindLabel, reduce, hash, rng, small, smallHTML };
 
   /* ---------- drawings pinned from the room: they follow you around the site; drag to move, × to remove ---------- */
   const Pins = (() => {

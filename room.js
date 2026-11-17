@@ -2,6 +2,21 @@
 // 0) Is the room on screen? The animation loops below skip their work while it is scrolled away.
 window.__roomOn = true;
 (() => { const sc = document.querySelector('.scene'); if (sc && 'IntersectionObserver' in window) new IntersectionObserver(es => { window.__roomOn = es[0].isIntersecting; }).observe(sc); })();
+// One shared clock for every animation in the room (lava, record, steam, hand, candle, and the logo in the header).
+// They all draw together on the same frames, about 30 a second (20 on a laptop that can't keep up), and the
+// browser is left alone in between: a requestAnimationFrame loop that asks for every frame makes the browser
+// update the room's layers 60 times a second, even when nothing was drawn.
+window.__roomRAF = (() => {
+  let q = [], pending = false, lastRun = 0, ms = 1000 / 30, n = 0, slow = 0;
+  const run = now => {
+    if (lastRun && window.__roomOn && !document.hidden) { n++; if (now - lastRun > ms * 1.6) slow++;   // frames that came late
+      if (n >= 60) { if (slow > 20 && ms < 50) ms = 50; n = slow = 0; } }
+    lastRun = now; pending = false; const c = q; q = []; c.forEach(f => f(now)); };
+  return cb => { q.push(cb); if (pending) return; pending = true;
+    // while the room is scrolled away the loops only need to notice when it comes back
+    const wait = window.__roomOn ? Math.max(0, lastRun + ms - performance.now() - 8) : 250;
+    setTimeout(() => requestAnimationFrame(run), wait); };
+})();
 
 // 1) Lava lamp wax
 (() => {
@@ -161,15 +176,15 @@ window.__roomOn = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const START = 60;                                              // begin mid-flow
   const T0 = performance.now() - START * 1000;
-  let visible = true, last = 0;
+  let visible = true;
   new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
   new ResizeObserver(() => { if (size() && (reduce || window.__lavaPause)) frame(window.__lavaLast != null ? window.__lavaLast : START); }).observe(cv);
   function loop(now) {
-    if (visible && !window.__lavaPause && now - last > 33) { last = now; frame((now - T0) / 1000); }  // ~30 fps
-    requestAnimationFrame(loop);
+    if (visible && window.__roomOn && !window.__lavaPause) frame((now - T0) / 1000);
+    window.__roomRAF(loop);
   }
   window.__lavaFrame = s => { window.__lavaPause = true; frame(s); };   // for testing: freezes the live loop
-  if (reduce) frame(START); else requestAnimationFrame(loop);
+  if (reduce) frame(START); else window.__roomRAF(loop);
 })();
 
 // 2) Record player: spinning record + tonearm
@@ -232,8 +247,8 @@ window.__roomOn = true;
     window.__recFrame = s => { window.__recPause = true; draw(s, vm, lm); };
     new ResizeObserver(() => { if (fit() && (reduce || window.__recPause)) draw(0, vm, lm); }).observe(cv);
     if (reduce) { draw(0, vm, lm); return; }
-    const loop = now => { if (visible && window.__roomOn && !window.__recPause) draw(now / 1000, vm, lm); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
+    const loop = now => { if (visible && window.__roomOn && !window.__recPause) draw(now / 1000, vm, lm); window.__roomRAF(loop); };
+    window.__roomRAF(loop);
   });
 })();
 
@@ -278,8 +293,8 @@ window.__roomOn = true;
   const T0 = performance.now() / 1000 - 8;
   let visible = true; new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
   window.__steamFrame = s => { window.__steamPause = true; puffs.length = 0; next = 0; for (let u = Math.max(0, s - 8); u < s; u += 1 / 30) draw(u); draw(s); };
-  const loop = now => { if (visible && window.__roomOn && !window.__steamPause) draw(now / 1000 - T0); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
+  const loop = now => { if (visible && window.__roomOn && !window.__steamPause) draw(now / 1000 - T0); window.__roomRAF(loop); };
+  window.__roomRAF(loop);
 })();
 
 // 4) Candle flicker, shooting stars, shelf lamp switch
@@ -338,15 +353,14 @@ window.__roomOn = true;
   window.__fxFrame = s => { window.__fxPause = true; candle(s); };
   window.__shootStar = () => { const t = performance.now() / 1000; star = null; nextStar = t; };
   if (!reduce) {
-    // the flicker is irregular, so ~30 updates a second look the same as 60 and halve the work
-    let lastC = 0;
+    // the flicker is irregular, so ~30 updates a second (the room's shared clock) look the same as 60
     const loop = now => { const t = now / 1000;
       if (window.__roomOn) {
-        if (!window.__fxPause && now - lastC > 30) { lastC = now; candle(t); }
+        if (!window.__fxPause) candle(t);
         if (!document.documentElement.classList.contains('day') || star) drawSky(t);
       }
-      requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
+      window.__roomRAF(loop); };
+    window.__roomRAF(loop);
   }
   // shelf lamp: click (or Enter/Space, it is a button) toggles the light
   const btn = document.getElementById('shelf-lamp-hit'), scene = document.querySelector('.scene');
@@ -449,8 +463,8 @@ window.__roomOn = true;
   window.__handFrame = s => { window.__handPause = true; last = s; draw(s); };
   img.onload = () => { draw(last); prepSprite(); };
   if (reduce) return;
-  const loop = now => { if (!window.__handPause && window.__roomOn) draw(last = now / 1000); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
+  const loop = now => { if (!window.__handPause && window.__roomOn) draw(last = now / 1000); window.__roomRAF(loop); };
+  window.__roomRAF(loop);
 })();
 
 // 6) Blink: closed eyes for ~140 ms every 2.5–6.5 s, now and then twice in a row

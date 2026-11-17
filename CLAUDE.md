@@ -23,6 +23,19 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
 - **Animation canvases** (lava, record, steam, hand):
   - Each canvas is sized to how big it shows on screen, not to the picture's own size.
   - All loops skip their work while the room is scrolled away (`window.__roomOn`).
+  - They share one clock, `window.__roomRAF(cb)` in `room.js` (lava, record, steam, hand, candle and sky): all draw on the same frames, ~30 a second, dropping to 20 if the laptop can't keep up. Don't start a new `requestAnimationFrame` loop that asks for every frame; register with `__roomRAF` instead. A loop that asks for every frame makes the browser update every layer of the room 60 times a second, even when nothing is drawn.
+- **Notebook (desktop):**
+  - While a page turns, the stage gets `.turning`, so the pages become layers of their own and each frame only moves and re-clips them.
+  - The hover lift is worked out at most once a frame.
+  - The pictures on the neighbouring spreads are fetched and decoded ahead (`warm`).
+  - Notebook pictures in `media/notebook/` are sized at about 2× their width on the page. They aren't opened large anywhere; the full-size originals are in the raw assets.
+- **Small copies of pictures:**
+  - `media/sm/` holds smaller copies of pictures for walls, grids and case-study pages (same path after `media/`), sized at about 2× the largest size they're shown at (2.5× on phones). `SITE.small` (end of `data.js`) lists them.
+  - `set()` in `pages.js` swaps any listed `src`/`poster` for its small copy (`UI.smallHTML`). Lightboxes still open the full file.
+  - A new or replaced picture works without a small copy. If you replace a listed picture, also remake or delete its small copy (and remove it from the list).
+- **Other pages:** nothing should run while the visitor just looks. The shooting star on Digital art is scheduled with a timer, not a frame loop.
+- **CSS animations:** an infinite animation that can't be seen still costs a layer. Use `animation: none` when hidden (the stars only twinkle at night, only the sparkles twinkle, and the record notes only fly while music plays).
+- **Clips:** use `data-auto preload="none"` instead of `autoplay`. `pages.js` plays them when they come on screen. An `autoplay` attribute downloads every clip as the page opens. Keep clips about 1.5× the size they're shown at (e.g. `drawing-together` is 360×640).
 - **Plant leaves:**
   - Leaf images are files in `anim/plants/`, not embedded in `plants.js`.
   - They are fetched once the page is idle.

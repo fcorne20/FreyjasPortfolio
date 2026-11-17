@@ -103,9 +103,10 @@ body[data-page='home'] { background: var(--page-bg); }
 /* ---------- Candle: flickering flame + soft glow (room.js) ---------- */
 #candle-glow { position: absolute; left: 72.5829%; top: 73.8950%; width: 8.9779%; height: 11.9705%;
                 pointer-events: none; z-index: 2;   /* plain mixing (not 'screen'): looks the same, and the room isn't re-mixed every frame */
-                background: radial-gradient(closest-side, rgba(255, 190, 110, .45), rgba(255, 150, 70, .18) 45%, rgba(255, 140, 60, 0) 100%); }
+                background: radial-gradient(closest-side, rgba(255, 190, 110, .45), rgba(255, 150, 70, .18) 45%, rgba(255, 140, 60, 0) 100%);
+                will-change: transform, opacity; }   /* its own small layer: the flicker moves it without repainting */
 #flame { position: absolute; left: 76.3122%; top: 77.8085%; width: 1.5539%; height: 3.6832%; z-index: 2; pointer-events: none;
-          transform-origin: 48.9% 85.0%; }
+          transform-origin: 48.9% 85.0%; will-change: transform, opacity; }
 
 /* ---------- Shooting star: drawn in room.js, only visible on the night sky (not over frame, moon or clouds) ---------- */
 #sky { position: absolute; left: 60.4282%; top: 5.7551%; width: 27.6243%; height: 39.1344%; pointer-events: none; z-index: 0;

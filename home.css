@@ -30,7 +30,7 @@ body.night #index .behind-cue { color: rgba(247, 234, 211, .75); } body.night #i
 body.night .stars { opacity: 1; }
 .stars svg { position: absolute; fill: var(--star); animation: twinkle var(--t, 6s) ease-in-out var(--dl, 0s) infinite; }
 @keyframes twinkle { 50% { opacity: .3; transform: scale(.65); } }
-body:not(.night) .stars svg { animation-play-state: paused; }   /* 70 twinkles cost nothing while the sky is hidden */
+body:not(.night) .stars svg, .stars svg.dot { animation: none; }   /* only the sparkles twinkle, and only while the sky shows: each twinkle is a layer the browser keeps up to date */
 @media (prefers-reduced-motion: reduce) { .stars svg { animation: none; } }
 
 
@@ -125,6 +125,7 @@ html.returning .scene { opacity: 0; transition: none; }
 /* music notes only while a record plays */
 .notes { opacity: 0; transition: opacity .8s ease; }
 .scene.music-on .notes { opacity: 1; }
+.scene:not(.music-on) .notes svg { animation: none; }   /* the invisible notes don't need to keep flying */
 
 /* hidden gems: no label, just the faintest hint that something is there */
 /* the pens: no hover at all, you find them by clicking */

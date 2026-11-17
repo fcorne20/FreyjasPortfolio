@@ -1339,6 +1339,7 @@ body.dark .gem-score, body.arcade .gem-score { background: rgba(251, 246, 234, .
 .nbk-page.L::after { right: 0; background: linear-gradient(90deg, transparent, rgba(60, 40, 20, .12)); }
 .nbk-page.R::after { left: 0; background: linear-gradient(270deg, transparent, rgba(60, 40, 20, .12)); }
 .nbk-turning { left: 0 !important; top: 0 !important; transform-origin: 0 0; z-index: 41; pointer-events: none; }
+.nbk-stage.turning .nbk-page, .nbk-stage.turning .nbk-shade { will-change: transform; }   /* only while a page turns: drawn once, then just moved and clipped */
 .nbk-rings { position: absolute; left: 515px; top: 52px; width: 60px; height: 656px; z-index: 40; pointer-events: none; }
 .nbk-shade { position: absolute; left: 0; top: 0; width: 1100px; height: 760px; z-index: 42; pointer-events: none; }
 .nbk-pno { position: absolute; bottom: 14px; font: 500 18px/1 var(--font-note); color: #9a8b6c; }
