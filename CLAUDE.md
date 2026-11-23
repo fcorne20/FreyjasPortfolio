@@ -73,6 +73,7 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
 - **Off the clock** (front page): `SITE.offClock.items` is a carousel. `href` = where the piece lives; items without one open large. `clip` = a looping film.
 - **Project cards** use `thumb` (720×540 webp in `media/thumbs/`) when a project has one, so the binder and front page don't decode full-size heroes.
 - **Notebook on phones:** a top-bound notepad (pages.js `renderPhone`): swipe a page up or tap it to flip it over the spiral, swipe down to bring it back. A note can have a `phone` text for that layout.
+- **Photo page:** `SITE.photo.photos` is one mixed gallery (travel and people). Each photo has `img` (2000 px, large view) and `thumb` (`-sm`, 900 px). A photo that exists in colour and in black and white has `label` + `alt: { img, thumb, label }`: the grid shows the first, hovering shows the other (loaded on first hover), and the lightbox lets you switch. The people photos are `media/photo/people-<DSC number>[-bw].webp`, made from `v2/Photography/Photos`. The parents have agreed to the children being shown.
 - **Photo of Freyja:** `SITE.about.portrait` (`media/about/portrait.webp`, cut from `img/Headshot1.jpg`), plus `media/about/avatar.webp` on the contact phone.
 
 ## Things to respect
@@ -94,7 +95,7 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
 - **Freyja's details:**
   - Real email, LinkedIn and Instagram (`SITE.person`).
   - A CV PDF (`SITE.person.cvPdf`).
-- **Photography:** friends & family photos for the Photo & video page, once approved. The start year for that CV entry is also still missing.
+- **Photography:** friends & family photos for the Photography page, once approved. The start year for that CV entry is also still missing.
 - **Titles and facts:**
   - Titles for the one-line drawings.
   - Medium and size for the paintings.
@@ -110,7 +111,7 @@ The root of the old folder is `C:\dev\FreyjaPortfolio\`. Its `v2\` subfolder was
 | `v2\Art\<painting>\` | Phone photos of each painting, from first layer to finished, plus a few clips. Folders: Abstract_1, Abstract_2, B dåb (Barnedåb), For baby B, Lille blob, Mama wolf, Metanoia, Nalle, The Orangutan, The Pink Man, The Tiger, The Woman in the Clouds. Loose: Lille blob pencil sketches (2023-10-28) | `media/art/` |
 | `v2\Digital art\` | `One liners\` (Procreate screen recordings, .mov), `Plakater\` (poster PDFs: Dream Team, Full of Beans, Pixel Bean, Mosaic Blast, Uge6 "Det er dit ansvar!"), `Greyscale\` (911 MB video, not used yet), the DN wedding monogram (pencil sketches + `Uden_sort.svg`) | `media/digital/` |
 | `v2\Notebook\` | Pencil drawings (sleeping woman, sleeping child, two faces), the 2020 snack-vending-machine redesign sketches, a hot-air-balloon concept sketch, a SolidWorks shaker drawing | `media/notebook/` (Notebook page) |
-| `v2\Photography\Travel\` | Travel photos, 6000 px originals (Indonesia, Cambodia, the Philippines and more) | `media/photo/travel-*.webp` + `-sm` thumbnails (Photo & video page) |
+| `v2\Photography\Travel\` | Travel photos, 6000 px originals (Indonesia, Cambodia, the Philippines and more) | `media/photo/travel-*.webp` + `-sm` thumbnails (Photography page) |
 | `v2\Clothing\` | Painted jackets ("Cute but dangerous" 2022 incl. videos, "Pink sky" 2023), BreadByKaerup T-shirt Instagram photos, doodle T-shirt (napkins, paper plates, finished shirt 2023), hen-party T-shirts | `media/clothing/` |
 | `v2\Extras\` | Mixed making: paper flowers (+2 videos), ceramics, papier-mâché/crochet mobile, collage, watercolours, gel nails, lettering (wedding sign, 25-year heart, R&K card), costumes (fairy wings, phone, gingerbread house), son drawing (videos, no face), selfies | `media/about/`, `media/clothing/` |
 | `v2\Portfolio\` | AI explorations of the room (line art, character sheet, colour versions) | `media/behind/explore-*` |

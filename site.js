@@ -228,7 +228,7 @@
   let lbStage = null;
   function step(d) {
     const it = lbItems[lbI];
-    if (it && it.steps && lbStage) { const k = lbStage.k + d; if (k >= 0 && k < it.steps.length) return lbStage.go(k); }
+    if (it && it.steps && lbStage && !it.stepsOnly) { const k = lbStage.k + d; if (k >= 0 && k < it.steps.length) return lbStage.go(k); }
     show(lbI + d, d < 0 ? 'last' : 'first');
   }
   function show(i, at) {
@@ -239,8 +239,8 @@
     $('figcaption', lb).innerHTML = `<b>${esc(it.title)}</b>${esc(it.caption || '')}`;
     // a piece with process pictures: a strip of stages under it, from first sketch to finished
     if (it.steps) {
-      const strip = document.createElement('div'); strip.className = 'lb-steps'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Process, from sketch to finished');
-      strip.innerHTML = `<span class="lb-steps-label">How it was made</span><div class="lb-steps-row">${it.steps.map(([src, label], k) =>
+      const strip = document.createElement('div'); strip.className = 'lb-steps'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', it.stepsLabel || 'Process, from sketch to finished');
+      strip.innerHTML = `<span class="lb-steps-label">${esc(it.stepsLabel || 'How it was made')}</span><div class="lb-steps-row">${it.steps.map(([src, label], k) =>
         `<button type="button" class="${src === it.src || (k === it.steps.length - 1 && !it.steps.some(x => x[0] === it.src)) ? 'on' : ''}${/\.mp4$/.test(src) ? ' is-clip' : ''}" data-k="${k}" aria-label="${esc(label)}"><img src="${src.replace(/\.mp4$/, '.webp')}" alt=""></button>`).join('')}</div><span class="lb-step-name">${esc(it.steps[it.steps.length - 1][1])}</span>`;
       $('figcaption', lb).append(strip);
       const media = $('.lb-media', lb), name = $('.lb-step-name', strip), btns = [...strip.querySelectorAll('button')];

@@ -10,10 +10,16 @@
     <h1>${title}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</header>`;
   const years = j => `${esc(j.start)}${j.end && j.end !== j.start ? '–' + esc(j.end) : ''}`;
   const tiles = (list, kind, opts = {}) => list.map((w, i) => `<button class="tile" data-i="${i}">
-      <div class="frame"><img src="${w.thumb || imgOf(w, kind, w.ratio)}" alt="${esc(w.title)}" loading="lazy" decoding="async" style="aspect-ratio:${w.ratio || 1}">${w.video ? fakeVideo(w.title) : ''}${w.process ? '<span class="has-process">Process</span>' : ''}</div>
-      <div class="cap"><b>${esc(w.title)}</b>${opts.cap ? ' · ' + esc(opts.cap(w)) : ''}</div></button>`).join('');
+      <div class="frame${w.alt ? ' tw' : ''}"><img src="${w.thumb || imgOf(w, kind, w.ratio)}" alt="${esc(w.title)}" loading="lazy" decoding="async" style="aspect-ratio:${w.ratio || 1}">${w.alt ? `<img class="tw-alt" data-src="${w.alt.thumb}" alt="" decoding="async"><span class="tw-badge" title="Also in ${w.alt.label === 'Colour' ? 'colour' : 'black and white'}" aria-hidden="true"></span>` : ''}${w.video ? fakeVideo(w.title) : ''}${w.process ? '<span class="has-process">Process</span>' : ''}${opts.capIn ? capOf(w, opts) : ''}</div>
+      ${opts.capIn ? '' : capOf(w, opts)}</button>`).join('');
+  const capOf = (w, opts) => `<div class="cap"><b>${esc(w.title)}</b>${opts.cap ? ' · ' + esc(opts.cap(w)) : ''}</div>`;
   const bindLightbox = (root, list, kind, cap) => $$('.tile', root).forEach(t => t.addEventListener('click', () =>
-    lightbox(list.map(w => ({ src: imgOf(w, kind, w.ratio), title: w.title, caption: cap ? cap(w) : '', video: w.video, videoSrc: w.videoFile, steps: w.process })), +t.dataset.i)));
+    lightbox(list.map(w => ({ src: imgOf(w, kind, w.ratio), title: w.title, caption: cap ? cap(w) : '', video: w.video, videoSrc: w.videoFile, steps: w.process,
+      ...(w.alt ? { steps: [[w.img, w.label], [w.alt.img, w.alt.label]], stepsLabel: 'Colour or black and white', stepsOnly: true } : {}) })), +t.dataset.i)));
+  // photos that come in colour and in black and white: hovering a tile shows the other version (fetched on the first hover)
+  const twoWay = root => $$('.frame.tw', root).forEach(f => { const alt = $('.tw-alt', f), tile = f.closest('.tile');
+    const load = () => { if (alt.dataset.src) { alt.onload = () => f.classList.add('ready'); alt.src = alt.dataset.src; delete alt.dataset.src; } };
+    tile.addEventListener('pointerenter', load); tile.addEventListener('focus', load); });
 
   // at the bottom of each art page: the other kinds of art, and the way back to all of it
   const artExits = cur => `<p class="chips art-exits"><a class="chip" href="art.html">← All art</a>${[['paintings', 'paintings.html', 'Paintings'], ['digital', 'digital.html', 'Digital art']]
@@ -574,16 +580,16 @@
 
     /* ---------- camera ---------- */
     photo() {
-      document.title = 'Photo & video | ' + P.short;
+      document.title = 'Photography | ' + P.short;
       const work = S.experience.filter(j => j.tags.includes('photo'));
-      set(`${head('The camera', 'Photo &amp; video', S.photo.intro, back)}
-        <div class="wrap">${S.photo.photosHeading ? `<h2 class="photo-h">${esc(S.photo.photosHeading)}</h2>` : ''}<div class="masonry">${tiles(S.photo.photos, 'photo')}</div>
-          <section class="p-section"><div><h2>Photo, video &amp; social media at work</h2></div><div>
+      set(`${head('The camera', 'Photography', S.photo.intro, back)}
+        <div class="wrap">${S.photo.photosHeading ? `<h2 class="photo-h">${esc(S.photo.photosHeading)}</h2>` : ''}<div class="masonry clean">${tiles(S.photo.photos, 'photo', { capIn: true })}</div>
+          <section class="p-section"><div><h2>Photography &amp; social media at work</h2></div><div>
             ${work.map(j => `<h3>${esc(j.role)}, ${esc(j.place)}</h3><p>${esc(j.summary)}</p>${j.bullets ? `<ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
               ${j.page ? `<p><a href="job.html?id=${j.id}" style="font-weight:800">More about this job →</a></p>` : ''}`).join('')}
             </div></section></div>
         <div class="flash" aria-hidden="true"></div>`);
-      bindLightbox(app, S.photo.photos, 'photo');
+      bindLightbox(app, S.photo.photos, 'photo'); twoWay(app);
       // SURPRISE: a camera-flash every time a photo is opened
       document.addEventListener('lightbox:open', () => { window.gemFound && gemFound('camera'); if (!reduce) $('.flash').animate([{ opacity: .9 }, { opacity: 0 }], { duration: 450, easing: 'ease-out' }); });
     },
