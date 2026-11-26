@@ -6,16 +6,17 @@ window.SITE = {
   person: {
     name: 'Freyja Kira Baaré Cornelius',
     short: 'Freyja Kira',
-    titles: ['Interaction designer', 'Artist', 'Graphic designer', 'Student'],
+    titles: ['Interaction designer', 'Graphic designer', 'Artist'],
     quote: 'My curiosity has a habit of becoming projects.',
     taglines: ['There\'s always something brewing', 'Making things is kind of my thing', 'Ideas tend to turn into projects around me', 'Endlessly curious and never out of ideas', 'Curious by nature, creative by instinct'],   // rotate in the footer
     email: 'hello@example.com',                                    // TODO real email
     phone: '',                                                     // optional
-    linkedin: 'https://www.linkedin.com/',                         // TODO real profile
-    instagram: 'https://www.instagram.com/',                       // TODO real profile
+    linkedin: 'https://www.linkedin.com/in/freyjakbc/',
     cvPdf: '',                                                     // e.g. 'media/Freyja-Kira-CV.pdf'
     location: 'Aalborg, Denmark',
-    intro: 'I design playful, human things: interfaces, images and objects. And I make art whenever my hands are free.'
+    intro: 'I design playful, human things: interfaces, images and objects. And I make art whenever my hands are free.',
+    /* the profile at the top of the CV: more to the point than the intro */
+    cvSummary: 'Interaction designer with a BA from Aalborg University, now studying for the MSc. I work across UX research, prototyping, game design and graphic design: from workshops and usability tests with users to visual identities used every day by real clients. Published at ACM CHI PLAY \'22.'
   },
 
   nav: [
@@ -372,7 +373,7 @@ window.SITE = {
       cv: 'Master\'s degree (kandidat) in Interaction Design, since September 2026.' },
     { id: 'ba', kind: 'education', role: 'BA in Interaction Design', place: 'Aalborg University', start: '2020', end: '2025', tags: [],
       summary: 'Bachelor\'s degree in Interaction Design.',
-      cv: 'Bachelor\'s degree in Interaction Design. Project work in AI interaction, game design, tangible interaction and participatory design, including a paper published at ACM CHI PLAY \'22. Included one year\'s leave to work at UngAalborg and two periods of maternity leave.',
+      cv: 'Bachelor\'s degree in Interaction Design. Project work in AI interaction, game design, tangible interaction and participatory design, including a paper published at ACM CHI PLAY \'22. Courses included user-centred design, UX, visual design and prototyping, programming and 3D modelling. Included one year\'s leave to work at UngAalborg and two periods of maternity leave.',
       /* why a three-year degree took five: shown as a little bar under the entry */
       journey: { note: 'A three-year degree that took five: a year off to work at UngAalborg, a maternity leave, and then one more little one before the master\'s.',
         from: '2020-09', to: '2026-08', parts: [
@@ -385,36 +386,49 @@ window.SITE = {
     { id: 'freelance', kind: 'work', role: 'Freelance Graphic Designer', place: 'Self-employed', start: '2020', end: 'now', tags: [], projects: ['breadbykaerup', 'sana'],
       summary: 'Visual identities, logos, print and merchandise for small businesses and organisations: the BreadByKaerup logo and everything it ended up on, from signage and cups to two T-shirts, and the visual identity for SANA - The Wildlife Network. Open to new projects.',
       cv: 'Logos, visual identities, print and merchandise for small clients: the BreadByKaerup logo, signage, takeaway cups and two T-shirt designs (2020–2024), and the visual identity and business cards for SANA - The Wildlife Network (2021). Open to new projects.' },
-    { id: 'photography', kind: 'work', role: 'Photographer', place: 'Friends & family', start: 'Ongoing', tags: ['photo'],
-      summary: 'Family portraits, weddings and events, and pregnancy shoots for friends and family. Every shoot runs from planning and directing on the day to editing the final pictures.',
-      cv: 'Photography for friends and family: family portraits, weddings and events, and pregnancy shoots, from planning and directing to editing the final pictures.' },
     { id: 'ungaalborg', kind: 'work', role: 'Creative Project Coordinator', place: 'UngAalborg', start: '2022', end: '2024', page: true, tags: ['teaching'],
       cover: 'media/ungaalborg/flowers.webp', photos: ['flowers', 'normal-life', 'records', 'squiggles', 'shapes', 'hama'].map(n => 'media/ungaalborg/' + n + '.webp'),
       /* things I designed while I was there */
       made: [{ img: 'media/digital/posters/ansvar-1.webp', title: 'Det er dit ansvar!', meta: 'Campaign poster, 2023 · six colourways', href: 'digital.html',
-        text: 'A poster for week 6, when we teach young people about healthy relationships, boundaries and sex. It is in my digital art, with all six colourways.' }],
-      summary: 'Coordinated creative projects and activities at Blok X and Street Station, working closely with young people and emerging artists. Combined creative facilitation, communication and hands-on coordination to help turn ideas into activities and experiences.',
-      cv: 'Coordinated creative projects and activities with young people and emerging artists at Blok X and Street Station, combining facilitation, communication and hands-on project coordination. Designed campaign material, including the poster series “Det er dit ansvar!” for week 6, on healthy relationships, boundaries and sex.' },
+        text: 'A poster for week 6, when we teach young people about healthy relationships, boundaries and sex. It is in my digital art, with all six colourways.' },
+        { img: 'media/ungaalborg/sidesporet.webp', title: 'Sidesporet', meta: 'Podcast logo · from pencil sketch to logo', href: 'https://aalborgungdomsskole.dk/sidesporet/', cta: 'Hear the podcast ↗',
+          text: 'The logo for UngAalborg\'s podcast, where a panel of young people and professionals talk through young people\'s anonymous dilemmas. It started as a pencil sketch, where the S curls around the rest of the name.' }],
+      /* from Camilla Lindum's recommendation (files/recommendation-freyja-cornelius.pdf) */
+      summary: 'Maternity cover at the youth culture house Blok X, responsible for its artistic projects and activities and for Street Station, the urban art studio for young up-and-coming artists where I had started out as one of the artists. I also taught creative classes for school classes, from drawing, painting and digital art to ceramics and graffiti at summer school. All of it run with a high degree of youth involvement.',
+      bullets: [
+        'Responsible for Street Station, an urban art studio for young up-and-coming artists in Aalborg, and for the artistic projects and activities at Blok X.',
+        'Developed both the house and the studio together with the young people who use them.',
+        'Taught creative classes for school classes, such as drawing and painting, digital art and ceramics, and summer school classes in graffiti and street art.',
+        'Ran well-being courses (trivselsforløb) for school classes, together with project colleagues from other fields such as theatre: courses that use alternative ways of learning, like art, theatre and outdoor activities, to build a stronger class community.',
+        'Part of the team behind a school programme for young people with high absence, where art helped build safety, trust and a sense of belonging.',
+        'Took part in a redesign and up-cycling project with UAX, UngAalborg\'s 10th grade, and joined the class on its study trip to Budapest.',
+        'Reached young people across the municipality through social media.',
+        'Designed campaign material, including the poster series “Det er dit ansvar!” for week 6, on healthy relationships, boundaries and sex.',
+        'Designed the logo for Sidesporet, UngAalborg\'s podcast where a panel of young people and professionals talk through young people\'s anonymous dilemmas.'],
+      cv: 'Maternity cover at the youth culture house Blok X: responsible for the urban art studio Street Station and the house\'s art projects, with a high degree of youth involvement. Taught drawing, painting, digital art, ceramics and summer-school graffiti, ran well-being courses for school classes, was part of the team behind a school programme for young people with high absence, and took part in an up-cycling project with a 10th-grade class, including its study trip to Budapest. Social media, campaign material such as the “Det er dit ansvar!” posters, and the logo for the podcast Sidesporet.' },
     { id: 'cafe', kind: 'work', role: 'Social Media & Graphic Design Assistant', place: 'Kaffebaren', start: '2021', end: '2022', page: true, tags: ['photo'], projects: ['kaffebaren'],
       summary: 'Responsible for social media, photography and graphic design across the café\'s digital and physical communication, including posters, signage and menu design.',
-      cv: 'Responsible for social media, photography and graphic design. Created an illustrated poster series, signage, the menu card and photography and content for social media, all in one recognisable visual style.' },
+      cv: 'Social media, photography and graphic design: an illustrated poster series, signage, the menu card and social media content, all in one recognisable visual style.' },
     { id: 'surdejsbageren', kind: 'work', role: 'Social Media Manager & Barista', place: 'Surdejsbageren', start: '2020', end: '2021', page: true, tags: ['photo'],
       summary: 'Managed and streamlined the bakery\'s social media presence through product photography, graphics and visual content. Created a consistent Instagram presentation, including custom imagery and graphics for story highlights and seasonal content.',
-      cv: 'Managed and streamlined the bakery\'s social media presence through product photography, graphics and visual content, including a cohesive Instagram highlight system.' },
-    { id: 'cogsci', kind: 'education', role: 'Cognitive Science', place: 'Aarhus University', start: '2019', end: '2020', tags: [],
-      summary: 'Bachelor\'s studies in Cognitive Science.', projects: ['emojis'],
-      cv: 'Bachelor\'s studies in Cognitive Science, including an individual online experiment on how emojis change the way a text message is read.' },
+      cv: 'Product photography, graphics and visual content for the bakery\'s social media, including a cohesive Instagram highlight system.' },
+    { id: 'photography', kind: 'work', role: 'Photographer', place: 'Friends & family', start: 'Ongoing', tags: ['photo'],
+      summary: 'Family portraits, weddings and events, and pregnancy shoots for friends and family. Every shoot runs from planning and directing on the day to editing the final pictures.',
+      cv: 'Photography for friends and family: family portraits, weddings and events, and pregnancy shoots, from planning and directing to editing the final pictures.' },
+    { id: 'cogsci', kind: 'education', role: 'Cognitive Science (first year of the BSc, 60 ECTS)', place: 'Aarhus University', start: '2019', end: '2020', tags: [],
+      summary: 'The full first year (60 ECTS) of the bachelor\'s in Cognitive Science, before I moved to Interaction Design: an introduction to cognitive science, cognition and communication, cognitive neuroscience, and experimental methods and statistics.', projects: ['emojis'],
+      cv: 'Cognitive science, cognition and communication, cognitive neuroscience, and experimental methods and statistics, including an online experiment on how emojis change the way a message is read.' },
     { id: 'studiodanmark', kind: 'work', role: 'Photography & Video Assistant', place: 'StudioDanmark', start: '2017', end: '2017', page: true, tags: ['photo'],
       summary: 'Assisted with photography and video production for weddings, advertising and music videos in Denmark and abroad, gaining early hands-on experience with visual storytelling and creative production.',
       cv: 'Assisted with photography and video production for weddings, advertising and music videos in Denmark and abroad.' },
-    { id: 'gym', kind: 'education', role: 'Upper secondary school exam', place: 'MSG Haslev', start: '2015', end: '2017', tags: [],
+    { id: 'gym', kind: 'education', noCv: true,   /* on the Experience page, but left off the CV now that there is a degree */ role: 'Upper secondary school exam', place: 'MSG Haslev', start: '2015', end: '2017', tags: [],
       summary: 'Upper secondary exam with biology, mathematics and physical education as main subjects.' }
   ],
 
   skills: {
-    Design: ['Interaction design', 'UX/UI design', 'Participatory design', 'Prototyping', 'Game design', 'Visual identity', 'Illustration'],
+    Design: ['Interaction design', 'UX/UI design', 'Designing for AI', 'Participatory design', 'Prototyping', 'Game design', 'Visual identity', 'Illustration'],
     Research: ['Interviews', 'Workshops & Make-exercises', 'Usability testing (SUS)', 'Thematic analysis', 'Experiments & statistics'],
-    Tools: ['Figma', 'Adobe XD', 'Illustrator', 'Photoshop', 'InDesign', 'Lightroom', 'Premiere Pro', 'Procreate', 'Unity & C#', 'Arduino', 'SolidWorks', 'Laser cutting & 3D printing'],
+    Tools: ['Figma', 'Adobe XD', 'Illustrator', 'Photoshop', 'InDesign', 'Lightroom', 'Premiere Pro', 'Procreate', 'Unity & C#', 'Python', 'R', 'Generative AI (Claude, ChatGPT, prompting)', 'Arduino', 'SolidWorks', 'Laser cutting & 3D printing'],
     Making: ['Painting', 'Printmaking', 'Photography', 'Sewing', 'Crochet & knitting'],
     Languages: ['Danish (native)', 'English (fluent)']
   },
@@ -423,7 +437,7 @@ window.SITE = {
     hello: ['Hi, I\'m Freyja.', 'What brings you here?'],
     topics: [
       { label: 'I have a project', reply: ['Fun! Tell me a little about it.'], placeholder: 'What are you working on?', subject: 'A project' },
-      { label: 'Job or internship', reply: ['Oh, exciting!', 'What\'s the role, and where?'], placeholder: 'The role and the place', subject: 'A job or internship', face: 'surprised' },
+      { label: 'A job', reply: ['Oh, exciting!', 'What\'s the role, and where?'], placeholder: 'The role and the place', subject: 'A job', face: 'surprised' },
       { label: 'Just saying hi', reply: ['Hi back!', 'What\'s on your mind?'], placeholder: 'Write a message…', subject: 'Hi' }],
     coda: 'Prefer coffee to email? I\'m in Aalborg.'
   },
@@ -545,12 +559,12 @@ window.SITE = {
       ['poster:sana', 2, 4, 1, 21], [6, 1, 4, 3, 21], ['poster:kram', 1, 4, 4, 21],
       [8, 1, 4, 1, 25], ['navy', 1, 4, 2, 25], ['poster:teexmas', 1, 4, 1, 29], ['poster:mono', 1, 4, 2, 29], [4, 2, 8, 3, 25],
       ['poster:kfood', 1, 4, 1, 33], ['moss', 1, 4, 2, 33], [2, 1, 4, 3, 33], ['poster:pixel', 1, 4, 4, 33],
-      ['black', 1, 4, 1, 37], ['poster:ansvar', 1, 4, 2, 37], ['poster:sanabadge', 1, 4, 3, 37], ['clay', 1, 4, 4, 37]],
+      ['black', 1, 4, 1, 37], ['poster:ansvar', 1, 4, 2, 37], ['poster:sanabadge', 1, 4, 3, 37], ['poster:sidesporet', 1, 4, 4, 37]],
     /* phones (2 columns): the same tiles in this order, filled row by row. Wide tiles take a whole row, the others pair up,
        and no two plain tiles ever share an edge (they only meet corner to corner). A plain tile listed twice = its 1st and 2nd use.
        The two T-shirts and the two SANA pieces are kept far apart */
     gridMobile: [3, 'poster:dream', 1, 'poster:blast', 'poster:tee23', 'poster:bbklogo', 5, 'clay', 0, 'poster:kaffe', 7, 'poster:poop', 'note',
-      'poster:sana', 6, 'poster:kram', 8, 'navy', 'poster:teexmas', 'poster:mono', 4, 'poster:kfood', 'moss', 2, 'poster:pixel', 'black', 'poster:ansvar', 'poster:sanabadge', 'clay'],
+      'poster:sana', 6, 'poster:kram', 8, 'navy', 'poster:teexmas', 'poster:mono', 4, 'poster:kfood', 'moss', 2, 'poster:pixel', 'black', 'poster:ansvar', 'poster:sanabadge', 'poster:sidesporet'],
     /* posters. Several colourways of one design share a tile and slowly change from one to the next */
     posters: {
       dream: { title: 'Dream Team', medium: 'Poster, four colourways', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: [1, 2, 3, 4].map(n => `media/digital/posters/dream-${n}.webp?v=2`) },
@@ -561,9 +575,11 @@ window.SITE = {
       mono: { title: 'Wedding monogram', medium: 'Monogram', story: 'The couple\'s initials, D and N, drawn by hand in pencil and then made digital.', still: true,
         imgs: ['media/digital/posters/mono-final.webp', 'media/digital/posters/mono-sketch-1.webp', 'media/digital/posters/mono-sketch-2.webp'],
         caps: ['The finished monogram', 'Trying out the letters', 'The pencil sketch'] },
+      sidesporet: { title: 'Sidesporet', medium: 'Podcast logo', madeAt: ['UngAalborg', 'job.html?id=ungaalborg'], story: 'The logo for UngAalborg\'s podcast, where young people and professionals talk through young people\'s anonymous dilemmas. Drawn in pencil first, then made digital.', still: true, fit: 'contain',
+        imgs: ['media/digital/posters/sidesporet-final.webp?v=2', 'media/digital/posters/sidesporet-sketch.webp'], caps: ['The finished logo', 'The pencil sketch'] },
       pixel: { title: 'Pixel Bean', medium: 'Poster', story: 'A gift for my sister: our dog Bønne and her nickname, Pølle.', imgs: ['media/digital/posters/pixel.webp'] },
       blast: { title: 'Mosaic Blast', medium: 'Poster', imgs: ['media/digital/posters/blast.webp'], fit: 'contain' },
-      ansvar: { title: 'Det er dit ansvar!', medium: 'Campaign poster for UngAalborg, six colourways', story: 'Made for week 6, when young people learn about healthy relationships, boundaries and sex.', year: 2023, imgs: [1, 2, 3, 4, 5, 6].map(n => `media/digital/posters/ansvar-${n}.webp`), fit: 'contain' },
+      ansvar: { title: 'Det er dit ansvar!', madeAt: ['UngAalborg', 'job.html?id=ungaalborg'], medium: 'Campaign poster for UngAalborg, six colourways', story: 'Made for week 6, when young people learn about healthy relationships, boundaries and sex.', year: 2023, imgs: [1, 2, 3, 4, 5, 6].map(n => `media/digital/posters/ansvar-${n}.webp`), fit: 'contain' },
       /* work made for clients. These tiles link to the project they belong to */
       kaffe: { title: 'Meget mere end bare kaffe', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: [0, 3, 5, 8].map(n => `media/kaffebaren/poster-${n}.webp`) },
       kram: { title: 'Kaffe er som et kram', medium: 'Poster for Kaffebaren', from: 'Kaffebaren', href: 'project.html?id=kaffebaren', imgs: ['media/kaffebaren/poster-2.webp'] },
@@ -715,7 +731,7 @@ window.SITE = {
   about: {
     hello: 'Interaction designer who can\'t stop exploring, ideating and making things.',
     /* practical facts for whoever is skimming */
-    now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–now)'], ['Open to', 'Student jobs, internships, freelance projects, and a full-time job if it\'s exciting enough'], ['Based in', 'Aalborg, Denmark']],
+    now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–now)'], ['Open to', 'Full-time roles in interaction and UX design, and freelance projects'], ['Based in', 'Aalborg, Denmark']],
       links: [['See my CV', 'cv.html'], ['Get in touch', 'contact.html']] },
     portrait: { src: 'media/about/portrait.webp', cap: 'that\'s me' },
     made: {
@@ -723,6 +739,7 @@ window.SITE = {
       before: [
         'It started with drawing and painting, and it never really stopped there.',
         'Since then I\'ve worked with digital illustration, large acrylic paintings, ceramics, textiles, papier-mâché, photography and graphic design. I\'ve crocheted animals without a pattern and designed my own knitting pattern while I was still learning to knit.',
+        'I\'ve taught it too: drawing, painting, digital art, ceramics and graffiti classes for young people at UngAalborg.',
         'To me these aren\'t separate hobbies. They\'re different ways of figuring out how something could work, look or feel.'],
       after: [
         'Making by hand is how I learned to prototype: try it, look at it, adjust it, try again. It\'s the same loop I use in interaction design, just with different materials.',
@@ -748,10 +765,11 @@ window.SITE = {
         'I\'m genuinely interested in other people. My instinct is to understand: Why does someone do something that way? What are they actually trying to achieve? What\'s frustrating them? What would make this easier, clearer or simply better?',
         'And once I understand a problem, I can\'t help wanting to solve it.',
         'That\'s probably one of the reasons interaction design feels so natural to me. It brings together two things I care about: understanding people and building things for them. Research helps me see what is actually happening; design gives me a way to respond to it.',
+        'It isn\'t only about design. At UngAalborg I worked with young people, some of whom had stopped coming to school, and the first job was building enough trust for them to want to take part again.',
         'I also don\'t think empathy means agreeing with everything. Sometimes caring about the outcome means asking the critical question, challenging an assumption or suggesting a different direction.'],
       quote: { text: 'Freyja works independently, is flexible, and isn\'t afraid to ask the critical questions that help improve the task.',
         original: 'Hun evner at arbejde selvstændigt, er fleksibel og er ikke bange for at stille de kritiske spørgsmål, der er med til at kvalificere opgaven.',
-        name: 'Camilla Lindum', role: 'Cultural House Manager · UngAalborg' }
+        name: 'Camilla Lindum', role: 'Head of the youth culture houses Blok X and Stationen · UngAalborg' }
     },
     mum: {
       clip: { src: 'media/about/drawing-together.mp4', poster: 'media/about/drawing-together.webp' },
@@ -779,7 +797,8 @@ window.SITE = {
         original: 'Freyja er exceptionel god til at få tanker til virkelighed.',
         pdf: 'files/statement-william-kaerup.pdf', pdfLabel: 'Full statement' },
       { text: 'If there is something Freyja is passionate about, she takes great pride in turning her wild thoughts and ideas into reality, and she isn\'t afraid to take the lead.',
-        name: 'Camilla Lindum', role: 'Cultural House Manager · UngAalborg', translated: true,
+        name: 'Camilla Lindum', role: 'Head of the youth culture houses Blok X and Stationen · UngAalborg', translated: true,
+        href: 'job.html?id=ungaalborg', hrefLabel: 'See the job →',
         original: 'Hvis der er noget, Freyja brænder for, så sætter hun en stor ære i at realisere sine vilde tanker og ideer på kvalificeret vis, og hun er ikke bange for at gå forrest.',
         pdf: 'files/recommendation-freyja-cornelius.pdf' }]
   },

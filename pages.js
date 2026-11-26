@@ -198,7 +198,7 @@
           <h1>${esc(j.role)}</h1><p class="lead">${esc(j.place)}: ${esc(j.summary)}</p></header>
         <div class="wrap">${j.photos ? `<div class="media-row job-photos">${j.photos.map(src => `<button type="button" class="ph"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>`
           : ''}   <!-- no photos for this job: no row of pictures (no placeholders) -->
-          ${j.made ? `<section class="p-section"><div><h2>Made here</h2></div><div class="job-made">${j.made.map(m => `<a class="job-made-item" href="${m.href}"><img src="${m.img}" alt="" loading="lazy"><span><small>${esc(m.meta)}</small><b>${esc(m.title)}</b><span>${esc(m.text)}</span><em>See it in Digital art →</em></span></a>`).join('')}</div></section>` : ''}
+          ${j.made ? `<section class="p-section"><div><h2>Made here</h2></div><div class="job-made">${j.made.map(m => `<a class="job-made-item" href="${m.href}"${/^https?:/.test(m.href) ? ' target="_blank" rel="noopener"' : ''}><img src="${m.img}" alt="" loading="lazy"><span><small>${esc(m.meta)}</small><b>${esc(m.title)}</b><span>${esc(m.text)}</span><em>${esc(m.cta || 'See it in Digital art →')}</em></span></a>`).join('')}</div></section>` : ''}
           ${words.length ? `<section class="p-section"><div><h2>In their words</h2></div><div class="words job-words">${words.map(w => `<figure><blockquote><p>“${esc(w.text)}”</p></blockquote>
             <figcaption><b>${esc(w.name)}</b><span>${esc(w.role)}</span>${w.translated ? '<span>Translated from Danish</span>' : ''}
             ${w.pdf ? `<a href="${w.pdf}" target="_blank" rel="noopener">${esc(w.pdfLabel || 'Full recommendation')} <small>(PDF, in Danish)</small> ↗</a>` : ''}
@@ -302,7 +302,7 @@
       // posters: the big view shows every colourway, starting with the one on screen
       $$('.poster-piece:not(.is-link)', app).forEach(b => b.addEventListener('click', () => { const ps = S.digital.posters[b.dataset.poster], n = ps.imgs.length;
         const k = Math.max(0, [...b.querySelectorAll('img')].findIndex(i => i.classList.contains('on')));
-        lightbox(ps.imgs.map((src, j) => ({ src, title: ps.title, caption: ' ' + (ps.caps ? ps.caps[j] : [ps.year, ps.medium, n > 1 ? `colourway ${j + 1} of ${n}` : ''].filter(Boolean).join(' · ')) + (ps.story ? '. ' + ps.story : '') })), k); }));
+        lightbox(ps.imgs.map((src, j) => ({ src, title: ps.title, caption: ' ' + (ps.caps ? ps.caps[j] : [ps.year, ps.medium, n > 1 ? `colourway ${j + 1} of ${n}` : ''].filter(Boolean).join(' · ')) + (ps.story ? '. ' + ps.story : ''), link: ps.madeAt ? ['Made at ' + ps.madeAt[0] + ' →', ps.madeAt[1]] : null })), k); }));
       // colourways change slowly, one tile at a time, only while on screen
       if (!reduce) { const cyc = $$('.poster-piece.cycles', app), seen = new Set();
         if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { threshold: .4 }); cyc.forEach(c => io.observe(c)); }
@@ -597,21 +597,23 @@
     /* ---------- business card: CV ---------- */
     cv() {
       document.title = 'CV | ' + P.short;
-      const work = S.experience.filter(j => j.kind === 'work'), edu = S.experience.filter(j => j.kind === 'education');
+      const work = S.experience.filter(j => j.kind === 'work'), edu = S.experience.filter(j => j.kind === 'education' && !j.noCv);
       set(`<header class="page-head wrap no-print">${back}<div class="eyebrow" style="margin-top:28px">The business card</div><h1>CV</h1>
           <p class="chips"><a class="btn" ${P.cvPdf ? `href="${esc(P.cvPdf)}" download` : 'aria-disabled="true"'}>Download CV (PDF)${P.cvPdf ? '' : ' (soon)'}</a>
           <a class="btn ghost" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn ghost" href="mailto:${esc(P.email)}">Email me</a>
           <button class="btn ghost" onclick="print()">Print</button></p></header>
         <div class="wrap"><article class="cv flip-in"><div class="cv-grid">
           <aside><h1 style="font-size:40px">${esc(P.name)}</h1><p class="hand" style="font-size:24px;margin-top:-6px">${esc(P.titles.join(' · '))}</p>
-            <p>${esc(P.intro)}</p><p><b>Contact</b><br><a href="mailto:${esc(P.email)}">${esc(P.email)}</a><br>${esc(P.location)}</p>
-            ${Object.entries(S.skills).map(([k, v]) => `<h2>${esc(k)}</h2><p class="chips">${v.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</p>`).join('')}</aside>
+            <p>${esc(P.cvSummary || P.intro)}</p><p><b>Contact</b><br><a href="mailto:${esc(P.email)}">${esc(P.email)}</a><br>${P.linkedin && /\/in\//.test(P.linkedin) ? `<a href="${esc(P.linkedin)}">${esc(P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a><br>` : ''}${esc(P.location)}</p>
+            ${Object.entries(S.skills).map(([k, v]) => `<h2>${esc(k)}</h2><p class="chips cv-skills">${v.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</p>`).join('')}</aside>
           <div><h2>Experience</h2>${work.map(j => `<div class="item"><b>${esc(j.place)}, ${esc(j.role)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
             <h2>Education</h2>${edu.map(j => `<div class="item"><b>${esc(j.role)}, ${esc(j.place)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
+          </div></div>
+          <section class="cv-more"><p class="cv-runhead" aria-hidden="true">${esc(P.name)} · CV, page 2</p>
             ${(S.recognition || []).length ? `<h2>Recognition</h2>${S.recognition.map(([t, d, u]) => `<div class="item"><b>${u ? `<a href="${u}">${esc(t)}</a>` : esc(t)}</b><p style="margin:4px 0 0">${esc(d)}</p></div>`).join('')}` : ''}
-            <h2>Selected projects</h2>${S.projects.filter(p => p.featured && !p.placeholder).sort((a, b) => a.order - b.order).map(p => { const out = (p.inShort || []).find(x => x[0] === 'Outcome');
-              return `<div class="item"><b><a href="project.html?id=${p.id}">${esc(p.title)}</a></b><small>${p.year} · ${esc(p.type)}</small>${out ? `<p style="margin:4px 0 0">${esc(out[1])}</p>` : ''}</div>`; }).join('')}
-          </div></div></article></div>`);
+            <h2>Selected projects</h2><div class="cv-projects">${S.projects.filter(p => p.featured && !p.placeholder).sort((a, b) => a.order - b.order).map(p => { const out = (p.inShort || []).find(x => x[0] === 'Outcome');
+              return `<div class="item"><b><a href="project.html?id=${p.id}">${esc(p.title)}</a></b><small>${p.year} · ${esc(p.type)}</small>${out ? `<p style="margin:4px 0 0">${esc(out[1])}</p>` : ''}</div>`; }).join('')}</div>
+          </section></article></div>`);
     },
 
     /* ---------- phone: contact ---------- */
@@ -657,7 +659,7 @@
               <ul class="bc-rows">
                 <li>${icon.mail}<a href="mailto:${esc(P.email)}">${esc(P.email)}</a><button type="button" class="bc-copy" data-copy="${esc(P.email)}">Copy</button></li>
                 <li>${icon.in}<a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-                <li>${icon.ig}<a href="${esc(P.instagram)}" target="_blank" rel="noopener">Instagram ↗</a></li>
+
                 <li>${icon.cv}${cvLink}</li>
                 <li>${icon.pin}<span>Based in ${esc(P.location || '')}</span></li>
                 ${openTo ? `<li>${icon.open}<span>Open to ${esc(openTo.charAt(0).toLowerCase() + openTo.slice(1))}</span></li>` : ''}
@@ -734,7 +736,7 @@
           <section class="block words" aria-labelledby="words-h"><div class="eyebrow" id="words-h">A few words from people I've worked with</div>
             <div class="words-grid">${A.words.map(w => `<figure><blockquote><p>“${esc(w.text)}”</p></blockquote>
               <figcaption><b>${esc(w.name)}</b><span>${esc(w.role)}</span>${w.translated ? '<span>Translated from Danish</span>' : ''}
-              ${w.href ? `<a href="${w.href}">See the project →</a>` : ''}${w.pdf ? `<a href="${w.pdf}" target="_blank" rel="noopener">${esc(w.pdfLabel || 'Full recommendation')} <small>(PDF, in Danish)</small> ↗</a>` : ''}
+              ${w.href ? `<a href="${w.href}">${esc(w.hrefLabel || 'See the project →')}</a>` : ''}${w.pdf ? `<a href="${w.pdf}" target="_blank" rel="noopener">${esc(w.pdfLabel || 'Full recommendation')} <small>(PDF, in Danish)</small> ↗</a>` : ''}
               ${w.original ? `<details><summary>Original wording</summary><p lang="da">“${esc(w.original)}”</p></details>` : ''}</figcaption></figure>`).join('')}</div></section></div>`);
       // pieces on the wall without a page of their own open large; the lettering opens as a little series
       const wallBig = A.made.wall.filter(w => typeof w !== 'string' && !w.href).map(w => ({ src: w.src, videoSrc: w.clip, title: w.cap, caption: '' }));

@@ -172,6 +172,7 @@ button.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); 
 .lightbox .lb-media img, .lightbox .lb-media video { max-height: calc(100vh - 160px); width: auto; max-width: 100%; border-radius: 4px; }
 .lightbox figcaption { color: #f3ead6; text-align: center; padding: 14px 0 0; font-size: 15px; }
 .lightbox figcaption b { font-family: var(--font-display); font-size: 20px; font-weight: 600; display: block; color: #fff; }
+.lightbox .lb-link { display: inline-block; margin-top: 8px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .lightbox button { position: absolute; background: rgba(255, 255, 255, .1); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%;
                    font-size: 22px; cursor: pointer; display: grid; place-items: center; }
 .lightbox button:hover { background: rgba(255, 255, 255, .22); }
@@ -474,8 +475,33 @@ body.arcade .site-header { background: color-mix(in srgb, #0a1226 85%, transpare
 .cv-grid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 5vw, 64px); }
 .cv h2 { font-size: 24px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-top: 8px; }
 .cv .item { margin-bottom: 18px; } .cv .item b { display: block; } .cv .item small { color: var(--ink-soft); font-size: 14px; }
-@media (max-width: 760px) { .cv-grid { grid-template-columns: 1fr; } }
+/* recognition and selected projects: full width under the two columns (on paper they make up page 2) */
+.cv-more { margin-top: clamp(20px, 3vw, 36px); }
+.cv-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 48px); }
+.cv-runhead { display: none; }
+@media (max-width: 760px) { .cv-grid, .cv-projects { grid-template-columns: 1fr; } }
 @media print { .site-header, .site-footer, .no-print { display: none !important; } body { background: #fff; animation: none; } .cv { box-shadow: none; border: 0; } }
+/* the printed CV (and the PDF made from it): white paper, smaller type, skills as plain lists, two A4 pages */
+@page { size: A4; margin: 13mm 14mm; }
+@media print {
+  html, body, main, #app { background: #fff !important; }
+  .cv::after, body::before, body::after { display: none !important; }
+  .site-pins, .case-cursor, .cur-dot, .gem-score, .hover-tag { display: none !important; }   /* the custom cursor and pins don't belong on paper */
+  .cv, .cv .wrap, #app > .wrap { padding: 0 !important; margin: 0 !important; width: auto !important; max-width: none !important; animation: none !important; transform: none !important; }
+  .cv { font-size: 9.6pt; line-height: 1.34; background: #fff !important; }
+  .cv-grid { grid-template-columns: 1fr 2.3fr; gap: 9mm; }
+  .cv aside h1 { font-size: 23pt !important; line-height: 1.05; }
+  .cv aside .hand { font-size: 13pt !important; margin-top: 2px !important; }
+  .cv h2 { font-size: 13pt; padding-bottom: 3px; margin: 10px 0 7px; border-bottom-width: 1.5px; break-after: avoid; }
+  .cv .item { margin-bottom: 7px; break-inside: avoid; } .cv .item small { font-size: 8.5pt; }
+  .cv p { margin: 0 0 7px; }
+  .cv .cv-skills { display: block; margin: 0 0 4px; } .cv .cv-skills .chip { display: inline; border: 0; background: none; padding: 0; font-size: 9.5pt; font-weight: 400; box-shadow: none; }
+  .cv .cv-skills .chip:not(:last-child)::after { content: ', '; }
+  .cv a { color: inherit; text-decoration: none; }
+  .cv-more { break-before: page; margin-top: 0; }
+  .cv-runhead { display: block; font-size: 8.5pt; color: var(--ink-soft); margin: 0 0 6px !important; }
+  .cv-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 9mm; }
+}
 
 /* ---------- about ---------- */
 .about-hero { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
@@ -1234,6 +1260,7 @@ body.dark .site-header, body.arcade .site-header { --paper: #fbf6ea; --paper-2: 
 body.dark .site-header.scrolled, body.arcade .site-header.scrolled { border-bottom-color: rgba(23, 45, 75, .1); }
 
 /* job page: things designed there, linking to where they live */
+.job-made { display: grid; gap: clamp(24px, 3.5vw, 40px); }
 .job-made-item { display: grid; grid-template-columns: minmax(130px, 210px) 1fr; gap: clamp(18px, 3vw, 32px); align-items: center; color: inherit; text-decoration: none; }
 .job-made-item img { width: 100%; border-radius: 6px; box-shadow: var(--shadow); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .job-made-item:hover img { transform: rotate(-1.5deg) scale(1.02); }
