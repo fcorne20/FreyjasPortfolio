@@ -39,7 +39,7 @@ window.SITE = {
      visual / heroVisual describe the image to add; give an item  img: 'media/file.jpg'  (or video: 'media/file.mp4') when it exists. */
   projects: [
     { id: 'bewrite', title: 'Bewrite', tagline: 'AI that helps you write, without writing for you', year: 2025, kind: 'study', thumb: 'media/thumbs/bewrite.webp', img: 'media/bewrite/mockup.webp',
-      inShort: [['Challenge', 'Make AI help people write better without rewriting their messages for them.'], ['My role', 'Figma prototype, AI chatbot prompts, test and interview design, and user evaluation.'], ['Outcome', 'A working app that scored 90.5 on the System Usability Scale (grade A).']],
+      inShort: [['Challenge', 'Make AI help people write better without rewriting their messages for them.'], ['Key contributions', 'Figma prototype, AI chatbot prompts, test and interview design, and user evaluation.'], ['Outcome', 'A working app that scored 90.5 on the System Usability Scale (grade A).']],
       tags: ['interaction', 'research'], featured: true, order: 1, type: 'AI interaction · UX/UI',
       summary: 'An AI writing assistant that points out grammar, tone and context problems but leaves the rewriting to you.',
       meta: [['Role', 'UX/UI & Interaction Designer'], ['Timeline', 'Feb – May 2025'], ['Type', 'AI Interaction · UX/UI · Cognitive Support'],
@@ -87,7 +87,7 @@ window.SITE = {
       takeaway: ['Bewrite changed how I think about AI UX. Good AI interaction isn\'t necessarily about automating as much as possible.',
                  'Sometimes the designer\'s role is to decide what the AI should leave for the human to do.'] },
     { id: 'eggventures', title: 'Eggventures', tagline: 'Designing cooperation into play', year: 2022, kind: 'study', img: 'media/eggventures/card.webp', cardVideo: 'media/eggventures/card.mp4',
-      inShort: [['Challenge', 'Turn “connecting people” into a game where players have to cooperate.'], ['My role', 'Visual identity, character animation and level design, across the full design and research process.'], ['Outcome', 'Published at ACM CHI PLAY \'22 and given the Out-of-Competition Jury Award.']],
+      inShort: [['Challenge', 'Turn “connecting people” into a game where players have to cooperate.'], ['Key contributions', 'Visual identity, character animation and level design, across the full design and research process.'], ['Outcome', 'Published at ACM CHI PLAY \'22 and given the Out-of-Competition Jury Award.']],
       tags: ['games', 'interaction', 'research'], featured: true, order: 2, type: 'Game design · HCI research',
       summary: 'A two-player platformer where an elastic rubber band ties the players together. Published at CHI PLAY \'22 and given the Out-of-Competition Jury Award.',
       meta: [['Role', 'Interaction & Game Designer'], ['Year', '2022'], ['Type', 'Game Design · Interaction Design · HCI Research'],
@@ -128,7 +128,7 @@ window.SITE = {
       takeaway: ['Eggventures taught me that interaction design can shape behaviour in ways that aren\'t always about making an experience easier.',
                  'The rubber band deliberately makes movement more difficult, but that difficulty creates a reason for players to communicate. It showed me how constraints can become part of the experience rather than simply obstacles to remove.'] },
     { id: 'trekanten', title: 'Designing with Users at Trekanten', tagline: 'Designing with users, not just for them', year: 2021, kind: 'study', thumb: 'media/thumbs/trekanten.webp', img: 'media/trekanten/hero.webp',
-      inShort: [['Challenge', 'Help new visitors feel welcome at a cultural centre in Aalborg Øst.'], ['My role', 'Planned and facilitated the interviews and participatory workshops, and created the visual design of the final concept.'], ['Outcome', 'An interactive screen concept that leads visitors to people and places, not away from them.']],
+      inShort: [['Challenge', 'Help new visitors feel welcome at a cultural centre in Aalborg Øst.'], ['Key contributions', 'Planning and facilitating the interviews and participatory workshops, and the visual design of the final concept.'], ['Outcome', 'An interactive screen concept that leads visitors to people and places, not away from them.']],
       tags: ['interaction', 'research'], featured: true, order: 4, type: 'Participatory design · UX research',
       summary: 'Participatory design with staff and newcomers at a cultural centre in Aalborg Øst, leading to a welcoming interactive information point.',
       meta: [['Role', 'Interaction Designer · Project Lead'], ['Timeline', 'Sep 2021 – Jan 2022'], ['Type', 'Interaction Design · Participatory Design · UX Research'],
@@ -166,7 +166,7 @@ window.SITE = {
       takeaway: ['This project changed how I think about user involvement. The strongest insight was not something we had identified before entering the field: information and belonging were connected.',
                  'By involving people throughout the process, the brief itself evolved alongside the solution.'] },
     { id: 'rotatris', title: 'Rotatris', tagline: 'What if you could physically rotate Tetris?', year: 2022, kind: 'study', img: 'media/rotatris/arcade-card.webp', cardVideo: 'media/rotatris/arcade-card.mp4',
-      inShort: [['Challenge', 'Find out what happens when you physically rotate the pieces in Tetris.'], ['My role', 'Research, concept, physical construction, interaction design, prototyping and user evaluation.'], ['Outcome', 'A working arcade cabinet with seven tetromino controllers, tested with students.']],
+      inShort: [['Challenge', 'Find out what happens when you physically rotate the pieces in Tetris.'], ['Key contributions', 'Research, concept, physical construction, interaction design, prototyping and user evaluation.'], ['Outcome', 'A working arcade cabinet with seven tetromino controllers, tested with students.']],
       tags: ['games', 'interaction'], featured: true, order: 5, type: 'Tangible interaction · Physical prototyping',
       summary: 'A custom arcade controller with seven physical tetrominoes you rotate by hand to play Tetris.',
       meta: [['Role', 'Interaction Designer'], ['Timeline', 'Sep – Dec 2022'], ['Type', 'Tangible Interaction · Physical Prototyping · Game Design'],
@@ -209,7 +209,7 @@ window.SITE = {
       takeaway: ['Rotatris made interaction design very literal: the interface became something we had to cut, assemble, rotate, break, test and rebuild.',
                  'It reinforced the value of prototyping early with the actual interaction. Some questions about physical feedback, reach and spatial mapping simply couldn\'t be answered on a screen.'] },
     { id: 'sana', title: 'SANA - The Wildlife Network', tagline: 'Developing a personal visual identity for an international wildlife network', year: 2021, kind: 'work',
-      inShort: [['Challenge', 'Give a newly founded wildlife network a recognisable identity without losing its founder\'s hand-drawn mark.'], ['My role', 'Logo system, visual applications and business cards, plus advice on consistent naming online.'], ['Outcome', 'An identity built from the original drawing that SANA can use across its growing public presence.']],
+      inShort: [['Challenge', 'Give a newly founded wildlife network a recognisable identity without losing its founder\'s hand-drawn mark.'], ['Key contributions', 'Logo system, visual applications and business cards, plus advice on consistent naming online.'], ['Outcome', 'An identity built from the original drawing that SANA can use across its growing public presence.']],
       tags: ['graphic'], featured: true, order: 7, type: 'Visual identity · Client work', layout: 'collage', thumb: 'media/thumbs/sana.webp', img: 'media/sana/hero.webp',
       summary: 'A visual identity built from the founder\'s own hand-drawn paw and handwriting, carried from screen to print.',
       meta: [['Role', 'Visual Identity Designer'], ['Year', '2021'], ['Client', 'SANA - The Wildlife Network'],
@@ -244,7 +244,7 @@ window.SITE = {
                  'Sometimes the more meaningful challenge is recognising what is already important, understanding why it matters, and finding a way for design to strengthen it without designing its character away.'] },
 
     { id: 'breadbykaerup', title: 'BreadByKaerup', tagline: 'Designing a visual identity that lives beyond the screen', year: '2020–2024', kind: 'work', thumb: 'media/thumbs/breadbykaerup.webp', img: 'media/breadbykaerup/hero.webp',
-      inShort: [['Challenge', 'Give a sourdough bakery one mark that holds up at every size and on every material.'], ['My role', 'Designed the logo and its variations, then carried the identity onto signage, windows, cups and T-shirts.'], ['Outcome', 'An identity the bakery uses every day, inside and out.']],
+      inShort: [['Challenge', 'Give a sourdough bakery one mark that holds up at every size and on every material.'], ['Key contributions', 'The logo and its variations, carried through to signage, windows, cups and T-shirts.'], ['Outcome', 'An identity the bakery uses every day, inside and out.']],
       tags: ['graphic'], featured: true, order: 3, type: 'Logo design · Graphic design · Merchandise', layout: 'bleed',
       summary: 'A bakery logo and its variations, carried from sketches into signage, window graphics, takeaway cups and T-shirts.',
       meta: [['Role', 'Graphic Designer'], ['Timeline', 'Logo 2020 · Running-club T-shirt 2023 · Christmas T-shirt 2024'], ['Type', 'Logo Design · Graphic Design · Merchandise Design'],
@@ -281,7 +281,7 @@ window.SITE = {
                  'It also showed me the value of close client collaboration: taking an initial thought, translating it visually and developing it through dialogue until it becomes something tangible.'] },
 
     { id: 'kaffebaren', title: 'Kaffebaren', tagline: 'Creating a playful visual language across physical and digital communication', year: '2021–2022', kind: 'work', thumb: 'media/thumbs/kaffebaren.webp', img: 'media/kaffebaren/hero.webp',
-      inShort: [['Challenge', 'Very different messages, from a new cake to the wifi code, that still all had to look like Kaffebaren.'], ['My role', 'Social media, photography and graphic design, including posters, signage and the menu card.'], ['Outcome', 'One visual voice across the café\'s physical and digital communication.']],
+      inShort: [['Challenge', 'Very different messages, from a new cake to the wifi code, that still all had to look like Kaffebaren.'], ['Key contributions', 'Social media, photography and graphic design, including posters, signage and the menu card.'], ['Outcome', 'One visual voice across the café\'s physical and digital communication.']],
       tags: ['graphic'], featured: true, order: 6, type: 'Graphic design · Illustration · Photography', layout: 'classic',
       summary: 'Posters, signage, a menu card, photography and social media for a café, held together by one playful visual language.',
       meta: [['Role', 'Graphic Designer · Photographer · Social Media Manager'], ['Years', '2021–2022'], ['Type', 'Graphic Design · Illustration · Photography · Social Media'],
@@ -309,7 +309,7 @@ window.SITE = {
                  'It also strengthened my ability to move between illustration, graphic design, photography and content rather than treating them as separate disciplines.'] },
 
     { id: 'emojis', title: 'Emojis & Digital Communication', tagline: 'How one small symbol can change an entire message', year: 2020, kind: 'study', thumb: 'media/thumbs/emojis.webp', img: 'media/emojis/hero.webp',
-      inShort: [['Challenge', 'Measure something as subjective as how a text message feels.'], ['My role', 'Designed and ran the experiment and analysed the data (individual project).'], ['Outcome', 'Two emojis changed how a message was read and felt; two different ones made it 14 times more likely to be read as funny. One emoji alone did not.']],
+      inShort: [['Challenge', 'Measure something as subjective as how a text message feels.'], ['Key contributions', 'Designing and running the experiment, and analysing the data (an individual project).'], ['Outcome', 'Two emojis changed how a message was read and felt; two different ones made it 14 times more likely to be read as funny. One emoji alone did not.']],
       tags: ['research'], featured: true, order: 8, type: 'Cognitive science · Experimental research', short: true,
       summary: 'An experiment with 67 participants showing that emojis don\'t just decorate a message, they change how it is read.',
       meta: [['Role', 'Researcher'], ['Year', '2020'], ['Type', 'Cognitive Science · Experimental Research · Digital Communication'],
@@ -545,7 +545,7 @@ window.SITE = {
     intro: 'Next to the design work I paint and draw, on canvas and on the iPad. Pick a door.',
     also: [['Photography', 'photo.html'], ['The notebook', 'sketchbook.html']],
     doors: [
-      { id: 'paintings', href: 'paintings.html', title: 'Paintings', unit: 'paintings', text: 'Canvases big and small, from The Pink Man to abstract pours. Click any piece to follow it from the first sketch to the finished painting (or not quite).', img: 'media/art/pink-final.webp?v=3' },
+      { id: 'paintings', href: 'paintings.html', title: 'Paintings', unit: 'paintings', text: 'Canvases big and small, from The Pink Man to abstract pours. Click any piece to follow it from the first sketch to its current state or finished painting.', img: 'media/art/pink-final.webp?v=3' },
       { id: 'digital', href: 'digital.html', title: 'Digital art', unit: 'pieces', text: 'One-line drawings that draw themselves, posters, and logos and prints made for Kaffebaren, BreadByKaerup, SANA and UngAalborg.', clip: 'media/digital/line-5.mp4', bg: '#fff' }
     ]
   },
@@ -730,7 +730,11 @@ window.SITE = {
 
   /* ABOUT ME: who I am. Projects show what I can do, the green binder where I've done it, Behind the portfolio how this site was made. */
   about: {
-    hello: 'Interaction designer who can\'t stop exploring, ideating and making things.',
+    hello: 'Interaction designer, creative thinker and lifelong maker.',
+    intro: [
+        'I simply cannot stop exploring, ideating and creating.',
+        'I\'m currently pursuing a master\'s degree in Interaction Design at Aalborg University, with a background in cognitive science and experience spanning UX research, interaction design, visual communication and creative project coordination.',
+        'What draws me to design is the combination of understanding people, thinking critically and having the freedom to imagine what could be different. I enjoy working across disciplines, moving between research, concept development and visual execution, and finding ways to make an idea work beyond the initial sketch.'],
     /* practical facts for whoever is skimming */
     now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–now)'], ['Open to', 'Internships in interaction and UX design, and freelance projects'], ['Based in', 'Aalborg, Denmark']],
       links: [['See my CV', 'cv.html'], ['Get in touch', 'contact.html']] },
@@ -738,14 +742,13 @@ window.SITE = {
     made: {
       heading: 'Always making something',
       before: [
-        'It started with drawing and painting, and it never really stopped there.',
-        'Since then I\'ve worked with digital illustration, large acrylic paintings, ceramics, textiles, papier-mâché, photography and graphic design. I\'ve crocheted animals without a pattern and designed my own knitting pattern while I was still learning to knit.',
-        'I\'ve taught it too: drawing, painting, digital art, ceramics and graffiti classes for young people at UngAalborg.',
-        'To me these aren\'t separate hobbies. They\'re different ways of figuring out how something could work, look or feel.'],
+        'I\'ve been drawing, painting and experimenting with different ways of creating for as long as I can remember. Apparently, sticking to one medium was never really an option.',
+        'Over the years, that has led me to digital illustration, acrylic painting, ceramics, photography, video, papier-mâché, textiles, graphic design and countless other small creative experiments.',
+        'I\'ve crocheted stuffed animals without patterns, painted clothes and designed my own knitting pattern while I was still learning how to knit.'],
       after: [
-        'Making by hand is how I learned to prototype: try it, look at it, adjust it, try again. It\'s the same loop I use in interaction design, just with different materials.',
-        'Crocheting without a pattern, for example, feels a lot like drawing pixel art in 3D. You build something one small unit at a time and keep adjusting as it takes shape.',
-        'My head is usually full of possible solutions and “what if we tried…?” thoughts. I love learning something I don\'t know yet, testing it, getting it wrong and adjusting until the idea becomes something real.'],
+        'Crocheting without a pattern, to me, feels a lot like drawing pixel art in 3D. You build something one small unit at a time, figuring out the proportions and adjusting the shape as you go.',
+        'I love that process of discovering how something works through actually doing it. Learning a new technique rarely feels like a barrier; it\'s often one of the most enjoyable parts.',
+        'My head is usually full of things I\'d like to try, questions I\'d like to explore and projects I\'d like to bring to life. There just never seem to be enough hours in the day.'],
       /* a curated wall of my own work: linked pieces first, then a few objects */
       wall: [
         { src: 'media/about/tiger-home.webp', cap: 'The Tiger, at home among the plants', w: 825, h: 1100, href: 'paintings.html' },
@@ -753,7 +756,7 @@ window.SITE = {
         { src: 'media/digital/posters/dream-1.webp?v=2', cap: 'A poster for my sister', w: 1300, h: 1734, href: 'digital.html' },
         { src: 'media/kaffebaren/poster-0.webp?v=2', cap: 'A café poster for Kaffebaren', w: 798, h: 1120, href: 'project.html?id=kaffebaren' },
         { src: 'media/about/mobile.webp', cap: 'Papier-mâché and crochet mobile', w: 1012, h: 1100 },
-        { src: 'media/about/jacket.webp', cap: 'A hand-painted leather jacket', w: 825, h: 1100, href: 'clothing.html' },
+        { src: 'media/clothing/jacket-cbd.webp', cap: 'A hand-painted leather jacket', w: 720, h: 1280, href: 'clothing.html' },
         { src: 'media/about/mug-butterflies.webp', cap: 'Ceramics', w: 825, h: 1100 },
         { src: 'media/about/magpie.webp', cap: 'Watercolour', w: 825, h: 1100 },
         { src: 'media/about/paper-flowers.webp', cap: 'Crepe-paper flowers', w: 825, h: 1100, clip: 'media/about/paper-flowers.mp4' },
@@ -761,47 +764,48 @@ window.SITE = {
       ]
     },
     people: {
-      heading: 'People are usually where I start',
+      heading: 'How I think and work',
       text: [
-        'I\'m genuinely interested in other people. My instinct is to understand: Why does someone do something that way? What are they actually trying to achieve? What\'s frustrating them? What would make this easier, clearer or simply better?',
-        'And once I understand a problem, I can\'t help wanting to solve it.',
-        'That\'s probably one of the reasons interaction design feels so natural to me. It brings together two things I care about: understanding people and building things for them. Research helps me see what is actually happening; design gives me a way to respond to it.',
-        'It isn\'t only about design. At UngAalborg I worked with young people, some of whom had stopped coming to school, and the first job was building enough trust for them to want to take part again.',
-        'I also don\'t think empathy means agreeing with everything. Sometimes caring about the outcome means asking the critical question, challenging an assumption or suggesting a different direction.'],
-      quote: { text: 'Freyja works independently, is flexible, and isn\'t afraid to ask the critical questions that help improve the task.',
-        original: 'Hun evner at arbejde selvstændigt, er fleksibel og er ikke bange for at stille de kritiske spørgsmål, der er med til at kvalificere opgaven.',
-        name: 'Camilla Lindum', role: 'Head of the youth culture houses Blok X and Stationen · UngAalborg' }
+        'I\'m naturally empathetic and genuinely interested in understanding other people. I want to know what shapes their experiences, why they do things the way they do, and what might make a situation better for them.',
+        'This is something I bring into my design practice. I enjoy getting to know the people I\'m designing for, questioning initial assumptions and exploring problems from different perspectives before settling on a solution.',
+        'My experiences outside traditional design roles have also shaped this approach. During my time at UngAalborg, I was responsible for artistic projects and activities at a youth culture house, where I worked closely with young people with different backgrounds and needs. It taught me the importance of listening, building trust and creating an environment in which people feel comfortable contributing.',
+        'I enjoy the early, messy stages of a project, when there is still room to ask questions and explore unexpected directions, just as much as I enjoy refining the details of a final design. I like working independently, but I also value what happens when different perspectives and competencies come together.',
+        'I\'m not afraid to take initiative, suggest a different direction or question something if I believe it can improve the outcome.']
     },
     mum: {
       clip: { src: 'media/about/drawing-together.mp4', poster: 'media/about/drawing-together.webp' },
       heading: 'My greatest creations',
       text: [
-        'I\'m a mum of two. Of everything I\'ve ever made, nothing comes close: literal human life. Hard to compete with.',
-        'Becoming a mum has changed both how I see the world and how I work. Two small children have introduced me to a new level of prioritisation and efficiency: there simply isn\'t room for anything that doesn\'t matter.',
-        'At the same time, seeing the world again through their curious, wonderfully naïve eyes is incredibly refreshing. Things adults stopped noticing years ago suddenly become fascinating again. They remind me how much there still is to notice, question, play with and rediscover.']
+        'I\'m also a mum of two. Of everything I\'ve ever created, nothing quite comes close to literal human life. Hard to compete with.',
+        'Motherhood has given me a new perspective on time, priorities and what really matters.',
+        'Perhaps most importantly, I get to experience the world all over again through two wonderfully curious little humans. Things I\'ve taken for granted for years suddenly become fascinating again.',
+        'There\'s something incredibly refreshing about the way children approach the world without all the assumptions we accumulate as adults. It reminds me to stay open-minded, ask questions and make room for a little more play.']
     },
     tools: {
-      heading: 'I like tools that help me explore.',
-      text: 'That includes AI. I\'m both curious and critical about it: I use it to prototype, explore directions and remove repetitive work, but not as a substitute for thinking. This portfolio is actually one big experiment in that approach.',
+      heading: 'New tools, same curious mind',
+      text: [
+        'I\'m fascinated by what new technologies allow us to do, including AI. I\'m excited by its creative possibilities, while remaining critical of when and how it should be used.',
+        'For me, AI is a tool for exploring directions, developing prototypes and supporting a creative process, not a substitute for independent thinking or judgement.',
+        'The portfolio you\'re exploring right now is an example of that approach.'],
       link: ['Behind the portfolio', 'behind.html']
     },
     traits: [
-      ['Creative', '“I don\'t know how” usually means “I haven\'t tried yet”.'],
-      ['Curious', 'I like understanding how things (and people) work.'],
-      ['Empathetic', 'Understanding the person behind a problem matters to me as much as solving it.'],
-      ['Structured', 'I like a messy start and a clear plan.'],
-      ['Critical', 'I ask the question no one else asked.'],
-      ['Maker', 'Pixels, paint, yarn, clay, interfaces: the material changes. The urge to create doesn\'t.']],
+      ['A head full of ideas', 'Usually more projects than hours in the day.'],
+      ['People person', 'Genuinely interested in what makes people tick.'],
+      ['Serial maker', 'I\'ll probably try making it myself.'],
+      ['A natural questioner', 'There\'s usually another way of looking at things.'],
+      ['Organised chaos', 'I like a messy brainstorm and a clear plan.'],
+      ['Possibility seeker', 'My first instinct is usually to see what could work.']],
     /* two people from very different places describing the same thing */
     words: [
       { text: 'Freyja is exceptionally good at turning ideas into reality.', name: 'William Kærup', role: 'BreadByKaerup', href: 'project.html?id=breadbykaerup', translated: true,
         original: 'Freyja er exceptionel god til at få tanker til virkelighed.',
-        pdf: 'files/statement-william-kaerup.pdf', pdfLabel: 'Full statement' },
-      { text: 'If there is something Freyja is passionate about, she takes great pride in turning her wild thoughts and ideas into reality, and she isn\'t afraid to take the lead.',
+        pdf: 'files/statement-william-kaerup.pdf', pdfLabel: 'Read the full statement' },
+      { text: 'Freyja works independently, is flexible, and isn\'t afraid to ask the critical questions that help improve the task.',
         name: 'Camilla Lindum', role: 'Head of the youth culture houses Blok X and Stationen · UngAalborg', translated: true,
-        href: 'job.html?id=ungaalborg', hrefLabel: 'See the job →',
-        original: 'Hvis der er noget, Freyja brænder for, så sætter hun en stor ære i at realisere sine vilde tanker og ideer på kvalificeret vis, og hun er ikke bange for at gå forrest.',
-        pdf: 'files/recommendation-freyja-cornelius.pdf' }]
+        href: 'job.html?id=ungaalborg', hrefLabel: 'See my experience →',
+        original: 'Hun evner at arbejde selvstændigt, er fleksibel og er ikke bange for at stille de kritiske spørgsmål, der er med til at kvalificere opgaven.',
+        pdf: 'files/recommendation-freyja-cornelius.pdf', pdfLabel: 'Read the full recommendation' }]
   },
 
   /* the hidden gems: hints only, until one is found. Then: idea (why it is there), made (how), look (the visuals). how = where it hides, for anyone who gives up */
@@ -907,4 +911,4 @@ window.SITE = {
 /* Pictures that also come in a smaller copy in media/sm/ (same path after media/), sized for the walls, grids and pages they
    sit on (about 2x their shown size). Pages show the small copy; the full picture is only loaded when it's opened large.
    A new picture doesn't need one: anything not listed simply shows the full file. */
-window.SITE.small = ['media/about/collage.webp', 'media/about/jacket.webp', 'media/about/magpie.webp', 'media/about/mobile.webp', 'media/about/mug-butterflies.webp', 'media/about/paper-flowers.webp', 'media/about/portrait.webp', 'media/about/tiger-home.webp', 'media/art/abs1-d1.webp', 'media/art/abs1-final.webp', 'media/art/abs1-room.webp', 'media/art/abs2-d1.webp', 'media/art/baby-final.webp', 'media/art/blob-cat.webp', 'media/art/dab-final.webp', 'media/art/meta-4.webp', 'media/art/meta-d2.webp', 'media/art/nalle-d1.webp', 'media/art/nalle-room-1.webp', 'media/art/oran-final.webp', 'media/art/pink-05.webp', 'media/art/tiger-final.webp', 'media/art/wolf-d1.webp', 'media/art/woman-5.webp', 'media/art/woman-final.webp', 'media/behind/explore-2.webp', 'media/behind/explore-3.webp', 'media/behind/explore-4.webp', 'media/behind/explore-character.webp', 'media/behind/explore-line-1.webp', 'media/behind/part-arcade.webp', 'media/behind/part-binders.webp', 'media/behind/part-clothes.webp', 'media/behind/part-hair.webp', 'media/behind/part-hand.webp', 'media/behind/prog-front-2.webp', 'media/behind/prog-front-3.webp', 'media/behind/prog-nb-1.webp', 'media/behind/prog-nb-2.webp', 'media/behind/prog-nb-3.webp', 'media/bewrite/hero.webp', 'media/bewrite/make-exercise.webp', 'media/bewrite/mockup.webp', 'media/bewrite/onb-interpret.webp', 'media/bewrite/onb-learn.webp', 'media/bewrite/onb-mistakes.webp', 'media/bewrite/poster-white.webp', 'media/breadbykaerup/tee-2023-worn.webp', 'media/breadbykaerup/tee-flatlay.webp', 'media/breadbykaerup/window.webp', 'media/clothing/bbk-xmas-flat.webp', 'media/clothing/bbk-xmas-held.webp', 'media/clothing/doodle-1.webp', 'media/clothing/doodle-2.webp', 'media/clothing/doodle-3.webp', 'media/clothing/doodle-4.webp', 'media/clothing/doodle-tee-back.webp', 'media/clothing/doodle-tee-front.webp', 'media/clothing/hen-tees-2.webp', 'media/clothing/hen-tees.webp', 'media/clothing/jacket-cbd-1.webp', 'media/clothing/jacket-cbd-2.webp', 'media/digital/line-1.webp', 'media/digital/line-2.webp', 'media/digital/line-4.webp', 'media/digital/line-6b.webp', 'media/digital/line-8b.webp', 'media/digital/line-9b.webp', 'media/digital/posters/ansvar-1.webp', 'media/digital/posters/ansvar-2.webp', 'media/digital/posters/ansvar-3.webp', 'media/digital/posters/ansvar-4.webp', 'media/digital/posters/ansvar-5.webp', 'media/digital/posters/ansvar-6.webp', 'media/digital/posters/blast.webp', 'media/digital/posters/dream-1.webp', 'media/digital/posters/dream-2.webp', 'media/digital/posters/dream-3.webp', 'media/digital/posters/dream-4.webp', 'media/digital/posters/mono-final.webp', 'media/digital/posters/pixel.webp', 'media/digital/posters/poop-1.webp', 'media/digital/posters/poop-2.webp', 'media/digital/posters/poop-3.webp', 'media/digital/posters/poop-4.webp', 'media/eggventures/award.webp', 'media/eggventures/bremen.webp', 'media/eggventures/characters.webp', 'media/eggventures/logo-sketches-r.webp', 'media/eggventures/paper.webp', 'media/eggventures/poster.webp', 'media/kaffebaren/poster-3.webp', 'media/kaffebaren/poster-5.webp', 'media/kaffebaren/poster-7.webp', 'media/kaffebaren/poster-8.webp', 'media/rotatris/build-drill.webp', 'media/rotatris/build-leds.webp', 'media/rotatris/build-paint.webp', 'media/rotatris/build-plexi.webp', 'media/rotatris/build-plywood.webp', 'media/rotatris/build-wiring.webp', 'media/rotatris/click-axle.webp', 'media/rotatris/click-parts.webp', 'media/rotatris/click-piece.webp', 'media/rotatris/encoder-arduino.webp', 'media/rotatris/encoder-lit.webp', 'media/rotatris/exploded.webp', 'media/rotatris/foam-wheel.webp', 'media/rotatris/grid-cut.webp', 'media/rotatris/grid-diffuser.webp', 'media/rotatris/grid-lit.webp', 'media/rotatris/grid-solder.webp', 'media/rotatris/lofi-blocks.webp', 'media/rotatris/lofi-pieces.webp', 'media/rotatris/lofi-slider.webp', 'media/rotatris/lofi-woz.webp', 'media/rotatris/model-cardboard.webp', 'media/rotatris/playtest-1.webp', 'media/rotatris/sketch-1.webp', 'media/rotatris/sketch-2.webp', 'media/sana/badges.webp', 'media/sana/card-back.webp', 'media/sana/card-front.webp', 'media/sana/iter-beside.webp', 'media/sana/iter-circle.webp', 'media/sana/iter-overlap.webp', 'media/sana/iter-tones.webp', 'media/sana/printed-back.webp', 'media/sana/variations.webp', 'media/trekanten/cards.webp', 'media/trekanten/map-workshop.webp', 'media/trekanten/paper-prototype.webp', 'media/trekanten/setup.webp', 'media/ungaalborg/flowers.webp', 'media/ungaalborg/hama.webp', 'media/ungaalborg/normal-life.webp', 'media/ungaalborg/records.webp', 'media/ungaalborg/shapes.webp', 'media/ungaalborg/squiggles.webp'];
+window.SITE.small = ['media/about/collage.webp', 'media/about/magpie.webp', 'media/about/mobile.webp', 'media/about/mug-butterflies.webp', 'media/about/paper-flowers.webp', 'media/about/portrait.webp', 'media/about/tiger-home.webp', 'media/art/abs1-d1.webp', 'media/art/abs1-final.webp', 'media/art/abs1-room.webp', 'media/art/abs2-d1.webp', 'media/art/baby-final.webp', 'media/art/blob-cat.webp', 'media/art/dab-final.webp', 'media/art/meta-4.webp', 'media/art/meta-d2.webp', 'media/art/nalle-d1.webp', 'media/art/nalle-room-1.webp', 'media/art/oran-final.webp', 'media/art/pink-05.webp', 'media/art/tiger-final.webp', 'media/art/wolf-d1.webp', 'media/art/woman-5.webp', 'media/art/woman-final.webp', 'media/behind/explore-2.webp', 'media/behind/explore-3.webp', 'media/behind/explore-4.webp', 'media/behind/explore-character.webp', 'media/behind/explore-line-1.webp', 'media/behind/part-arcade.webp', 'media/behind/part-binders.webp', 'media/behind/part-clothes.webp', 'media/behind/part-hair.webp', 'media/behind/part-hand.webp', 'media/behind/prog-front-2.webp', 'media/behind/prog-front-3.webp', 'media/behind/prog-nb-1.webp', 'media/behind/prog-nb-2.webp', 'media/behind/prog-nb-3.webp', 'media/bewrite/hero.webp', 'media/bewrite/make-exercise.webp', 'media/bewrite/mockup.webp', 'media/bewrite/onb-interpret.webp', 'media/bewrite/onb-learn.webp', 'media/bewrite/onb-mistakes.webp', 'media/bewrite/poster-white.webp', 'media/breadbykaerup/tee-2023-worn.webp', 'media/breadbykaerup/tee-flatlay.webp', 'media/breadbykaerup/window.webp', 'media/clothing/bbk-xmas-flat.webp', 'media/clothing/bbk-xmas-held.webp', 'media/clothing/doodle-1.webp', 'media/clothing/doodle-2.webp', 'media/clothing/doodle-3.webp', 'media/clothing/doodle-4.webp', 'media/clothing/doodle-tee-back.webp', 'media/clothing/doodle-tee-front.webp', 'media/clothing/hen-tees-2.webp', 'media/clothing/hen-tees.webp', 'media/clothing/jacket-cbd-1.webp', 'media/clothing/jacket-cbd-2.webp', 'media/digital/line-1.webp', 'media/digital/line-2.webp', 'media/digital/line-4.webp', 'media/digital/line-6b.webp', 'media/digital/line-8b.webp', 'media/digital/line-9b.webp', 'media/digital/posters/ansvar-1.webp', 'media/digital/posters/ansvar-2.webp', 'media/digital/posters/ansvar-3.webp', 'media/digital/posters/ansvar-4.webp', 'media/digital/posters/ansvar-5.webp', 'media/digital/posters/ansvar-6.webp', 'media/digital/posters/blast.webp', 'media/digital/posters/dream-1.webp', 'media/digital/posters/dream-2.webp', 'media/digital/posters/dream-3.webp', 'media/digital/posters/dream-4.webp', 'media/digital/posters/mono-final.webp', 'media/digital/posters/pixel.webp', 'media/digital/posters/poop-1.webp', 'media/digital/posters/poop-2.webp', 'media/digital/posters/poop-3.webp', 'media/digital/posters/poop-4.webp', 'media/eggventures/award.webp', 'media/eggventures/bremen.webp', 'media/eggventures/characters.webp', 'media/eggventures/logo-sketches-r.webp', 'media/eggventures/paper.webp', 'media/eggventures/poster.webp', 'media/kaffebaren/poster-3.webp', 'media/kaffebaren/poster-5.webp', 'media/kaffebaren/poster-7.webp', 'media/kaffebaren/poster-8.webp', 'media/rotatris/build-drill.webp', 'media/rotatris/build-leds.webp', 'media/rotatris/build-paint.webp', 'media/rotatris/build-plexi.webp', 'media/rotatris/build-plywood.webp', 'media/rotatris/build-wiring.webp', 'media/rotatris/click-axle.webp', 'media/rotatris/click-parts.webp', 'media/rotatris/click-piece.webp', 'media/rotatris/encoder-arduino.webp', 'media/rotatris/encoder-lit.webp', 'media/rotatris/exploded.webp', 'media/rotatris/foam-wheel.webp', 'media/rotatris/grid-cut.webp', 'media/rotatris/grid-diffuser.webp', 'media/rotatris/grid-lit.webp', 'media/rotatris/grid-solder.webp', 'media/rotatris/lofi-blocks.webp', 'media/rotatris/lofi-pieces.webp', 'media/rotatris/lofi-slider.webp', 'media/rotatris/lofi-woz.webp', 'media/rotatris/model-cardboard.webp', 'media/rotatris/playtest-1.webp', 'media/rotatris/sketch-1.webp', 'media/rotatris/sketch-2.webp', 'media/sana/badges.webp', 'media/sana/card-back.webp', 'media/sana/card-front.webp', 'media/sana/iter-beside.webp', 'media/sana/iter-circle.webp', 'media/sana/iter-overlap.webp', 'media/sana/iter-tones.webp', 'media/sana/printed-back.webp', 'media/sana/variations.webp', 'media/trekanten/cards.webp', 'media/trekanten/map-workshop.webp', 'media/trekanten/paper-prototype.webp', 'media/trekanten/setup.webp', 'media/ungaalborg/flowers.webp', 'media/ungaalborg/hama.webp', 'media/ungaalborg/normal-life.webp', 'media/ungaalborg/records.webp', 'media/ungaalborg/shapes.webp', 'media/ungaalborg/squiggles.webp'];

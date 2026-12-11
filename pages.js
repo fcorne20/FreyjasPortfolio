@@ -107,7 +107,7 @@
           <div class="emo-row emo-axisrow"><div></div><div class="odds-axis"><span class="odds-l"></span><span class="odds-track">${TL.map(([t, l]) => `<i style="left:${x(t)}%">${l}</i>`).join('')}
             <em class="less" style="left:${x(1)}%">← less often</em><em class="more" style="left:${x(1)}%">more often →</em></span></div></div>
           ${c.note ? `<p class="emo-note">${esc(c.note)}</p>` : ''}${c.after ? `<p class="emo-after">${esc(c.after)}</p>` : ''}</figure>`; };
-      const section = (s, n) => `<section class="cs-sec${s.visual && !s.board && !s.compare && !s.messages ? ' has-visual' : ''}${n % 2 ? ' flip' : ''}" ${s.id ? `id="${s.id}"` : ''}><header><span class="cs-n">${String(n + 1).padStart(2, '0')}</span><h3>${esc(s.title)}</h3></header>
+      const section = (s, n) => `<section class="cs-sec${s.visual && !s.board && !s.compare && !s.messages ? ' has-visual' : ''}${s.progress ? ' wide' : ''}${n % 2 ? ' flip' : ''}" ${s.id ? `id="${s.id}"` : ''}><header><span class="cs-n">${String(n + 1).padStart(2, '0')}</span><h3>${esc(s.title)}</h3></header>
         <div class="cs-body">${paras(s.text)}${s.note ? `<aside class="cs-note"><b>${esc(s.note.label)}</b>${esc(s.note.text)}</aside>` : ''}</div>
         ${s.quote ? `<blockquote class="cs-quote">${esc(s.quote)}</blockquote>` : ''}
 
@@ -749,21 +749,21 @@
       set(`<section class="page-head wrap">${back}<div class="about-hero" style="margin-top:28px">
             ${A.portrait ? `<figure class="portrait real-portrait"><img src="${A.portrait.src}" alt="Freyja" width="900" height="1200"><figcaption>${esc(A.portrait.cap)}</figcaption></figure>`
               : `<figure class="portrait todo-portrait"><div><img class="me-sleepy" src="img/me/sleepy.webp" alt="" style="width:46%"><span>To come</span><p>A photo of me</p></div><figcaption>that's me (soon)</figcaption></figure>`}
-            <div><div class="eyebrow">About me</div><h1>Hi, I'm <span class="scribble">Freyja</span>.</h1><p class="motto">${esc(A.hello)}</p></div></div></section>
+            <div><div class="eyebrow">About me</div><h1>Hi, I'm <span class="scribble">Freyja</span>.</h1><p class="motto">${esc(A.hello)}</p>${A.intro ? `<div class="about-intro">${para(A.intro)}</div>` : ''}</div></div></section>
         <div class="wrap about">
           ${A.now ? `<aside class="about-now"><div class="eyebrow">${esc(A.now.heading)}</div><dl>${A.now.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
             <p class="chips">${A.now.links.map(([t, u], k) => `<a class="${k ? 'btn ghost' : 'btn'}" href="${u}">${esc(t)}</a>`).join('')}</p></aside>` : ''}
-          <section class="block people"><div class="people-grid"><div><h2>${esc(A.people.heading)}</h2><div class="about-text">${para(A.people.text)}</div></div>
-            <figure class="side-quote"><blockquote><p>“${esc(q.text)}”</p></blockquote><figcaption><b>${esc(q.name)}</b><span>${esc(q.role)}</span><span>Translated from Danish</span>
-              <details><summary>Original wording</summary><p lang="da">“${esc(q.original)}”</p></details></figcaption></figure></div></section>
+          <section class="block people"><div class="people-grid${q ? '' : ' solo'}"><div><h2>${esc(A.people.heading)}</h2><div class="about-text">${para(A.people.text)}</div></div>
+            ${q ? `<figure class="side-quote"><blockquote><p>“${esc(q.text)}”</p></blockquote><figcaption><b>${esc(q.name)}</b><span>${esc(q.role)}</span><span>Translated from Danish</span>
+              <details><summary>Original wording</summary><p lang="da">“${esc(q.original)}”</p></details></figcaption></figure>` : ''}</div></section>
           <section class="block made" id="made">
             <h2>${esc(A.made.heading)}</h2><div class="about-text">${para(A.made.before)}</div>
             <ul class="about-wall" aria-label="Some of the things I've made">${A.made.wall.map(pin).join('')}</ul>
             <div class="about-text">${para(A.made.after)}</div></section>
           <section class="block mum"><div class="mum-card${A.mum.clip ? ' has-clip' : ''}"><div><h2>${esc(A.mum.heading)}</h2><div class="about-text">${para(A.mum.text)}</div></div>
             ${A.mum.clip ? `<figure class="mum-clip"><video muted loop playsinline data-auto preload="none" poster="${A.mum.clip.poster}"><source src="${A.mum.clip.src.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${A.mum.clip.src}" type="video/mp4"></video>${A.mum.clip.cap ? `<figcaption>${esc(A.mum.clip.cap)}</figcaption>` : ''}</figure>` : ''}</div></section>
-          <aside class="tools-note"><h2>${esc(A.tools.heading)}</h2><p>${esc(A.tools.text)}</p><a href="${A.tools.link[1]}">${esc(A.tools.link[0])} <span aria-hidden="true">→</span></a></aside>
-          <section class="block"><h2>A few things that describe me</h2>
+          <aside class="tools-note"><h2>${esc(A.tools.heading)}</h2>${[].concat(A.tools.text).map(t => `<p>${esc(t)}</p>`).join('')}<a href="${A.tools.link[1]}">${esc(A.tools.link[0])} <span aria-hidden="true">→</span></a></aside>
+          <section class="block"><h2>A few things about me</h2>
             <ul class="traits">${A.traits.map(([t, d], i) => `<li style="--bg:${cols[i % cols.length][0]};--fg:${cols[i % cols.length][1]}"><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></section>
           <section class="block words" aria-labelledby="words-h"><div class="eyebrow" id="words-h">A few words from people I've worked with</div>
             <div class="words-grid">${A.words.map(w => `<figure><blockquote><p>“${esc(w.text)}”</p></blockquote>
