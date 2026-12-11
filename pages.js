@@ -162,7 +162,7 @@
           ${p.closing ? `<section class="cs-closing" aria-label="${esc(p.closing.line)}"><ol class="flow">${p.closing.steps.map((t, k) => `<li style="--k:${k}">${esc(t)}</li>`).join('')}</ol><p>${esc(p.closing.line)}</p></section>` : ''}
           ${p.takeaway && p.takeaway.length ? `<section class="cs-take"><div class="eyebrow">${esc(p.takeawayLabel || 'What I took from it')}</div>${p.takeaway.map(t => `<p>${esc(t)}</p>`).join('')}</section>` : ''}
           ${doors.length ? `<p class="chips" style="margin-top:28px">${doors.map(d => `<a class="chip" href="${d[1]}">Also found by ${d[0]} →</a>`).join('')}</p>` : ''}
-          ${meta ? `<p class="chips cs-exits"><a class="chip" href="index.html" data-room>← Back to the room</a><a class="chip" href="projects.html">See the projects →</a><a class="chip" href="about.html">About me →</a></p>` : `<nav class="pn" aria-label="More projects"><a href="project.html?id=${prev.id}"><small>← Previous</small><b>${esc(prev.title)}</b></a>
+          ${meta ? `<p class="chips cs-exits">${backLink('chip')}<a class="chip" href="projects.html">See the projects →</a><a class="chip" href="about.html">About me →</a></p>` : `<nav class="pn" aria-label="More projects"><a href="project.html?id=${prev.id}"><small>← Previous</small><b>${esc(prev.title)}</b></a>
             <a class="next" href="project.html?id=${next.id}"><span class="walker" aria-hidden="true"></span><small>Next →</small><b>${esc(next.title)}</b></a></nav>`}</div></article>`);
       // real pictures open large; arrows step through every picture on the page
       // clips play only while on screen, and never on their own for people who prefer less motion
@@ -744,6 +744,8 @@
       const tilt = i => [-3, 2, -1.5, 3, -2.5, 1.5, -2, 2.5, -1, 3, -3][i % 11];
       const pin = (w, i) => typeof w === 'string'
         ? `<li class="pin todo" style="--r:${tilt(i)}deg"><img class="me-sleepy" src="img/me/sleepy.webp" alt="" loading="lazy"><span>To come</span><p>${esc(w)}</p></li>`
+        : w.loop   // a short silent film that plays by itself while it is on screen
+          ? `<li class="pin" style="--r:${tilt(i)}deg">${w.href ? `<a class="pin-loop" href="${w.href}">` : '<div class="pin-loop">'}<video muted loop playsinline data-auto preload="none" poster="${w.src}" aria-label="${esc(w.cap)}"><source src="${w.loop.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${w.loop}" type="video/mp4"></video>${w.href ? '</a>' : '</div>'}<p>${esc(w.cap)}</p></li>`
         : `<li class="pin" style="--r:${tilt(i)}deg">${w.href ? `<a href="${w.href}">` : `<button type="button" class="pin-open" data-src="${w.src}">`}<img src="${w.src}" alt="${esc(w.cap)}" loading="lazy" width="${w.w}" height="${w.h}">${w.clip ? '<span class="pin-play" aria-hidden="true">▶</span>' : ''}${w.href ? '</a>' : '</button>'}<p>${esc(w.cap)}</p></li>`;
       const q = A.people.quote;
       set(`<section class="page-head wrap">${back}<div class="about-hero" style="margin-top:28px">
@@ -757,9 +759,9 @@
             ${q ? `<figure class="side-quote"><blockquote><p>“${esc(q.text)}”</p></blockquote><figcaption><b>${esc(q.name)}</b><span>${esc(q.role)}</span><span>Translated from Danish</span>
               <details><summary>Original wording</summary><p lang="da">“${esc(q.original)}”</p></details></figcaption></figure>` : ''}</div></section>
           <section class="block made" id="made">
-            <h2>${esc(A.made.heading)}</h2><div class="about-text">${para(A.made.before)}</div>
-            <ul class="about-wall" aria-label="Some of the things I've made">${A.made.wall.map(pin).join('')}</ul>
-            <div class="about-text">${para(A.made.after)}</div></section>
+            <h2>${esc(A.made.heading)}</h2>
+            <div class="made-text"><div class="about-text made-before">${para(A.made.before)}</div><div class="about-text made-after">${para(A.made.after)}</div></div>
+            <ul class="about-wall" aria-label="Some of the things I've made">${A.made.wall.map(pin).join('')}</ul></section>
           <section class="block mum"><div class="mum-card${A.mum.clip ? ' has-clip' : ''}"><div><h2>${esc(A.mum.heading)}</h2><div class="about-text">${para(A.mum.text)}</div></div>
             ${A.mum.clip ? `<figure class="mum-clip"><video muted loop playsinline data-auto preload="none" poster="${A.mum.clip.poster}"><source src="${A.mum.clip.src.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${A.mum.clip.src}" type="video/mp4"></video>${A.mum.clip.cap ? `<figcaption>${esc(A.mum.clip.cap)}</figcaption>` : ''}</figure>` : ''}</div></section>
           <aside class="tools-note"><h2>${esc(A.tools.heading)}</h2>${[].concat(A.tools.text).map(t => `<p>${esc(t)}</p>`).join('')}<a href="${A.tools.link[1]}">${esc(A.tools.link[0])} <span aria-hidden="true">→</span></a></aside>
@@ -771,7 +773,7 @@
               ${w.href ? `<a href="${w.href}">${esc(w.hrefLabel || 'See the project →')}</a>` : ''}${w.pdf ? `<a href="${w.pdf}" target="_blank" rel="noopener">${esc(w.pdfLabel || 'Full recommendation')} <small>(PDF, in Danish)</small> ↗</a>` : ''}
               ${w.original ? `<details><summary>Original wording</summary><p lang="da">“${esc(w.original)}”</p></details>` : ''}</figcaption></figure>`).join('')}</div></section></div>`);
       // pieces on the wall without a page of their own open large; the lettering opens as a little series
-      const wallBig = A.made.wall.filter(w => typeof w !== 'string' && !w.href).map(w => ({ src: w.src, videoSrc: w.clip, title: w.cap, caption: '' }));
+      const wallBig = A.made.wall.filter(w => typeof w !== 'string' && !w.href && !w.loop).map(w => ({ src: w.src, videoSrc: w.clip, title: w.cap, caption: '' }));
       $$('.pin-open', app).forEach(b => b.addEventListener('click', () => lightbox(wallBig, Math.max(0, wallBig.findIndex(x => x.src === b.dataset.src)))));
       
     },

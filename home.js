@@ -22,6 +22,7 @@
   let armed = null;
   function go(a) {
     sessionStorage.setItem('room-from', a.id);
+    window.UI && UI.rememberWhereWeAre(a);   // the room handles its own clicks, so it records itself: the next page's back button then says "Back to the room"
     if (reduce) { location.href = a.href; return; }
     const [x, y] = centerOf(a); scene.style.transformOrigin = `${x}% ${y}%`; scene.classList.add('zooming');
     tag.classList.remove('on'); setTimeout(() => { location.href = a.href; }, 520);

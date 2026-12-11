@@ -348,7 +348,7 @@
   }
   addEventListener('DOMContentLoaded', rise);
 
-  window.UI = { $, $$, esc, ph, imgOf, fakeVideo, lightbox, cameFrom, goBackTo, backLink, projectById, jobById, projectCard, param, kindLabel, reduce, hash, rng, small, smallHTML };
+  window.UI = { $, $$, esc, ph, imgOf, fakeVideo, lightbox, cameFrom, goBackTo, backLink, rememberWhereWeAre, projectById, jobById, projectCard, param, kindLabel, reduce, hash, rng, small, smallHTML };
 
   /* ---------- drawings pinned from the room: they follow you around the site; drag to move, × to remove ---------- */
   const Pins = (() => {

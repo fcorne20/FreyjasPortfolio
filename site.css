@@ -881,6 +881,7 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; }
 .pin:nth-child(3n + 2) { margin-top: 22px; } .pin:nth-child(4n + 3) { margin-top: 8px; }
 .pin:hover { transform: rotate(0deg) translateY(-4px); }
 .pin a { display: block; aspect-ratio: 1; overflow: hidden; }
+.pin-loop { aspect-ratio: 1; overflow: hidden; background: #ece6dc; } .pin-loop video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-wall .pin img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .5s ease; }
 .pin a:hover img { transform: scale(1.04); }
 .pin > p { font-size: 13px; line-height: 1.35; color: var(--ink-soft); margin: 8px 2px 0; }
@@ -942,7 +943,17 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; }
 .behind-cue:hover { color: var(--ink); } .behind-cue:hover span { transform: translateX(3px); }
 .plain-behind { text-align: center; margin: clamp(36px, 5vw, 64px) 0 0; }
 
-@media (min-width: 1000px) { .about-wall { grid-template-columns: repeat(5, 1fr); gap: 34px 30px; } }   /* desktop: two rows of five */
+/* "Always making something": on desktop the text stays beside the wall (two columns of pictures) instead of being split by it;
+   on smaller screens the wall sits between the two halves of the text, as before */
+.block.made { display: flex; flex-direction: column; }
+.block.made .made-text { display: contents; }
+.block.made > h2 { order: 0; } .block.made .made-before { order: 1; } .block.made .about-wall { order: 2; } .block.made .made-after { order: 3; }
+@media (min-width: 1000px) {
+  .block.made { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
+  .block.made > h2 { grid-column: 1 / -1; }
+  .block.made .made-text { display: block; grid-column: 1; position: sticky; top: 110px; }
+  .block.made .about-wall { grid-column: 2; grid-template-columns: repeat(2, 1fr); gap: 34px 28px; margin: 6px 0 0; }
+}
 @media (max-width: 760px) { .about-wall { gap: 18px 14px; } .pin.todo { padding: 10px; } .todo p { font-size: 13.5px; } }
 @media (max-width: 700px) { .cs-board:has(.slot.tile) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 
