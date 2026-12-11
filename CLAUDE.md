@@ -129,3 +129,7 @@ The root of the old folder is `C:\dev\FreyjaPortfolio\`. Its `v2\` subfolder was
 | `cutouts\`, `layers\`, `lava-lamp\`, `room-demo\`, `Claude outputs\` | Early experiments, demos and preview renders | Reference only |
 
 Search tip: file names are mostly camera dates (`YYYYMMDD_HHMMSS`), so a date narrows things down quickly.
+
+### Before the domain email exists
+- `person.email` is empty on purpose. While it is empty, every email link (footer, CV, contact card) is hidden, and the phone on the contact page copies the message and opens LinkedIn instead of the mail app. Fill in the address and all of it comes back.
+- The CV PDF (`files/Freyja-Kira-Cornelius-CV.pdf`, `person.cvPdf`) is printed from `cv.html` (A4, print layout, 2 pages). Remake it whenever the CV content or the email changes.

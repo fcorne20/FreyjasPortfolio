@@ -600,11 +600,11 @@
       const work = S.experience.filter(j => j.kind === 'work'), edu = S.experience.filter(j => j.kind === 'education' && !j.noCv);
       set(`<header class="page-head wrap no-print">${back}<div class="eyebrow" style="margin-top:28px">The business card</div><h1>CV</h1>
           <p class="chips"><a class="btn" ${P.cvPdf ? `href="${esc(P.cvPdf)}" download` : 'aria-disabled="true"'}>Download CV (PDF)${P.cvPdf ? '' : ' (soon)'}</a>
-          <a class="btn ghost" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn ghost" href="mailto:${esc(P.email)}">Email me</a>
+          <a class="btn ghost" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>${P.email ? `<a class="btn ghost" href="mailto:${esc(P.email)}">Email me</a>` : ''}
           <button class="btn ghost" onclick="print()">Print</button></p></header>
         <div class="wrap"><article class="cv flip-in"><div class="cv-grid">
           <aside><h1 style="font-size:40px">${esc(P.name)}</h1><p class="hand" style="font-size:24px;margin-top:-6px">${esc(P.titles.join(' · '))}</p>
-            <p>${esc(P.cvSummary || P.intro)}</p><p><b>Contact</b><br><a href="mailto:${esc(P.email)}">${esc(P.email)}</a><br>${P.linkedin && /\/in\//.test(P.linkedin) ? `<a href="${esc(P.linkedin)}">${esc(P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a><br>` : ''}${esc(P.location)}</p>
+            <p>${esc(P.cvSummary || P.intro)}</p><p><b>Contact</b><br>${P.email ? `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a><br>` : ''}${P.linkedin && /\/in\//.test(P.linkedin) ? `<a href="${esc(P.linkedin)}">${esc(P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a><br>` : ''}${esc(P.location)}</p>
             ${Object.entries(S.skills).map(([k, v]) => `<h2>${esc(k)}</h2><p class="chips cv-skills">${v.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</p>`).join('')}</aside>
           <div><h2>Experience</h2>${work.map(j => `<div class="item"><b>${esc(j.place)}, ${esc(j.role)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
             <h2>Education</h2>${edu.map(j => `<div class="item"><b>${esc(j.role)}, ${esc(j.place)}</b><small>${years(j)}</small><p style="margin:4px 0 0">${esc(j.cv || j.summary)}</p></div>`).join('')}
@@ -641,9 +641,9 @@
                   <div class="pm-to"><span class="pm-photo"><img src="media/about/avatar.webp" alt="" width="58" height="58"><i class="pm-hearts" aria-hidden="true"></i></span>
                     <div><small>To</small><b>${esc(P.short)}</b></div></div>
                   <fieldset class="pm-about"><legend>What's it about?</legend>
-                    ${(C.topics || []).map((t, i) => `<label><input type="radio" name="about" value="${i}"${i ? '' : ' checked'}><span>${esc(t.label)}</span></label>`).join('')}</fieldset>
+                    ${(C.topics || []).map((t, i, a) => `<label><input type="radio" name="about" value="${i}"${i === Math.max(0, a.findIndex(x => x.default)) ? ' checked' : ''}><span>${esc(t.label)}</span></label>`).join('')}</fieldset>
                   <label class="sr-only" for="pm-msg">Your message</label>
-                  <textarea id="pm-msg" placeholder="${esc(((C.topics || [])[0] || {}).placeholder || 'Write a message…')}"></textarea>
+                  <textarea id="pm-msg" placeholder="${esc(((C.topics || []).find(x => x.default) || (C.topics || [])[0] || {}).placeholder || 'Write a message…')}"></textarea>
                   <div class="pm-from"><label class="sr-only" for="pm-name">Your name</label><input id="pm-name" type="text" autocomplete="name" placeholder="Your name">
                     <label class="sr-only" for="pm-mail">Your email</label><input id="pm-mail" type="email" autocomplete="email" inputmode="email" placeholder="Your email"></div>
                   <p class="pm-note" id="pm-note" aria-live="polite"></p>
@@ -657,7 +657,7 @@
             <div class="bizcard">
               <div class="bc-name"><b>${esc(P.short)}</b><span>creative human</span></div>
               <ul class="bc-rows">
-                <li>${icon.mail}<a href="mailto:${esc(P.email)}">${esc(P.email)}</a><button type="button" class="bc-copy" data-copy="${esc(P.email)}">Copy</button></li>
+                ${P.email ? `<li>${icon.mail}<a href="mailto:${esc(P.email)}">${esc(P.email)}</a><button type="button" class="bc-copy" data-copy="${esc(P.email)}">Copy</button></li>` : ''}
                 <li>${icon.in}<a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
 
                 <li>${icon.cv}${cvLink}</li>
@@ -667,7 +667,7 @@
             </div>
           </div>
         </div>
-        <p class="contact-coda">${esc(C.coda || '')} <a href="index.html" data-room>Back to the room →</a></p></div>`);
+        <p class="contact-coda">${esc(C.coda || '')}</p></div>`);
 
       // ---- the status bar shows the visitor's own time
       const tm = $('.ps-time'), tick = () => { const d = new Date(); tm.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
@@ -695,9 +695,15 @@
         if (!msg) { note.textContent = 'Write a few words first.'; msgBox.focus(); return; }
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'That email doesn\'t look quite right.'; mailBox.focus(); return; }
         const t = topic(), subject = (t.subject || 'Hello') + (name ? ' from ' + name : '');
-        note.textContent = 'Your mail app opens with everything filled in. Just press send there.';
+        const body = msg + (name || email ? '\n\n' + name + (email ? ' (' + email + ')' : '') : '');
         love(9, true); window.gemFound && gemFound('phone');
-        location.href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg + (name || email ? '\n\n' + name + (email ? ' (' + email + ')' : '') : ''))}`; });
+        if (P.email) { note.textContent = 'Your mail app opens with everything filled in. Just press send there.';
+          location.href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; return; }
+        // no email address yet: the message is copied and LinkedIn opens, ready to paste it in a message to me
+        window.open(P.linkedin, '_blank', 'noopener');
+        const ok = () => { note.textContent = 'Your message is copied. Paste it in a message to me on LinkedIn, which just opened in a new tab.'; };
+        (navigator.clipboard ? navigator.clipboard.writeText(subject + '\n\n' + body) : Promise.reject()).then(ok, () => {
+          note.textContent = 'LinkedIn just opened in a new tab. Send me your message there.'; }); });
       const hover = on => { clearInterval(heartT); if (on) { love(2); heartT = setInterval(() => love(1), 700); } };
       send.addEventListener('pointerenter', () => hover(true)); send.addEventListener('focus', () => hover(true));
       send.addEventListener('pointerleave', () => hover(false)); send.addEventListener('blur', () => hover(false));

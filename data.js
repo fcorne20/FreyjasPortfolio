@@ -9,10 +9,10 @@ window.SITE = {
     titles: ['Interaction designer', 'Graphic designer', 'Artist'],
     quote: 'My curiosity has a habit of becoming projects.',
     taglines: ['There\'s always something brewing', 'Making things is kind of my thing', 'Ideas tend to turn into projects around me', 'Endlessly curious and never out of ideas', 'Curious by nature, creative by instinct'],   // rotate in the footer
-    email: 'hello@example.com',                                    // TODO real email
+    email: '',   // the domain email, once it exists. While empty, every email link and row is hidden and the phone on the contact page sends the message via LinkedIn
     phone: '',                                                     // optional
     linkedin: 'https://www.linkedin.com/in/freyjakbc/',
-    cvPdf: '',                                                     // e.g. 'media/Freyja-Kira-CV.pdf'
+    cvPdf: 'files/Freyja-Kira-Cornelius-CV.pdf',   // made from cv.html (print layout): remake it whenever the CV content changes                                                     // e.g. 'media/Freyja-Kira-CV.pdf'
     location: 'Aalborg, Denmark',
     intro: 'I design playful, human things: interfaces, images and objects. And I make art whenever my hands are free.',
     /* the profile at the top of the CV: more to the point than the intro */
@@ -437,8 +437,9 @@ window.SITE = {
     hello: ['Hi, I\'m Freyja.', 'What brings you here?'],
     topics: [
       { label: 'I have a project', reply: ['Fun! Tell me a little about it.'], placeholder: 'What are you working on?', subject: 'A project' },
-      { label: 'A job', reply: ['Oh, exciting!', 'What\'s the role, and where?'], placeholder: 'The role and the place', subject: 'A job', face: 'surprised' },
-      { label: 'Just saying hi', reply: ['Hi back!', 'What\'s on your mind?'], placeholder: 'Write a message…', subject: 'Hi' }],
+      { label: 'An internship', reply: ['Oh, exciting!', 'What\'s the role, and where?'], placeholder: 'The role and the place', subject: 'An internship', face: 'surprised' },
+      { label: 'A job opportunity', reply: ['Ooh, tell me more!', 'What\'s the job, and where?'], placeholder: 'The role, the team and the place', subject: 'A job opportunity', face: 'surprised' },
+      { label: 'Just saying hi', reply: ['Hi back!', 'What\'s on your mind?'], placeholder: 'Write a message…', subject: 'Hi', default: true }],
     coda: 'Prefer coffee to email? I\'m in Aalborg.'
   },
   /* the CV's "Recognition" list: [what, detail, link] */
@@ -731,7 +732,7 @@ window.SITE = {
   about: {
     hello: 'Interaction designer who can\'t stop exploring, ideating and making things.',
     /* practical facts for whoever is skimming */
-    now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–now)'], ['Open to', 'Full-time roles in interaction and UX design, and freelance projects'], ['Based in', 'Aalborg, Denmark']],
+    now: { heading: 'Right now', items: [['Studying', 'MSc in Interaction Design, Aalborg University (2026–now)'], ['Open to', 'Internships in interaction and UX design, and freelance projects'], ['Based in', 'Aalborg, Denmark']],
       links: [['See my CV', 'cv.html'], ['Get in touch', 'contact.html']] },
     portrait: { src: 'media/about/portrait.webp', cap: 'that\'s me' },
     made: {
@@ -834,8 +835,7 @@ window.SITE = {
     sections: [
       { title: 'The idea', text: [
         'The room started as an idea in my head rather than a finished visual direction.',
-        'I wanted the portfolio to feel personal and playful without making the work difficult to find. So the room became an extra way of exploring the portfolio, while the projects and information still had to stay clear and easy to reach.'],
-        board: [{ todo: 'Early notes and references for the room' }, { todo: 'A first rough sketch of the idea' }] },
+        'I wanted the portfolio to feel personal and playful without making the work difficult to find. So the room became an extra way of exploring the portfolio, while the projects and information still had to stay clear and easy to reach.'] },
       { title: 'Exploring', text: [
         'I used generative AI to move quickly from an abstract idea to visual possibilities I could actually react to.',
         'With ChatGPT, I explored different versions of the room and tested how the concept might look. Rather than choosing one generated image and calling it finished, I compared iterations, kept elements I liked, rejected others and combined ideas from different directions.',

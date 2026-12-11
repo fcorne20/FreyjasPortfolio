@@ -151,10 +151,10 @@
   function footer() {
     const f = document.createElement('footer'); f.className = 'site-footer';
     f.innerHTML = `<div class="wrap">
-      <div><div class="tag" aria-live="polite">${esc(P.taglines[0])}</div><p style="max-width:34ch;color:#fbe6c4">${esc(P.intro)}</p>
+      <div><div class="tag" aria-live="polite">${esc(P.taglines[0])}</div>
         <a class="btn ghost" style="color:#fbe6c4;border-color:#fbe6c4" href="index.html" data-room>← Back to the room</a></div>
       <div><h4>Explore</h4><ul>${S.nav.map(n => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}<li><a href="cv.html">CV</a></li></ul></div>
-      <div><h4>Say hi</h4><ul><li><a href="mailto:${esc(P.email)}">${esc(P.email)}</a></li><li><a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <div><h4>Say hi</h4><ul>${P.email ? `<li><a href="mailto:${esc(P.email)}">${esc(P.email)}</a></li>` : ''}<li><a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
         <li><a href="contact.html">Contact form</a></li></ul></div>
       <div class="small"><span>© ${new Date().getFullYear()} ${esc(P.name)}</span><a href="behind.html" style="color:#fbe6c4">How this portfolio was made →</a><span>Drawn, coded &amp; brewed with
         <svg class="footer-cup" viewBox="0 0 40 30" aria-label="coffee"><path d="M6 8h22v10a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9z" fill="#f3ead6"/><path d="M28 11h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#f3ead6" stroke-width="2.5"/>
