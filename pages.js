@@ -8,6 +8,14 @@
     ? `<a href="${c[1]}">${esc(c[0])}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(c[0])}</span>`).join('')}</nav>`;
   const head = (eyebrow, title, lead, extra = '') => `<header class="page-head wrap">${extra}<div class="eyebrow">${esc(eyebrow)}</div>
     <h1>${title}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</header>`;
+  // ?open=<picture file name, without folder or extension> opens that picture large when the page loads (the notebook links use it)
+  const stem = u => (u || '').split('/').pop().split('?')[0].replace(/\.\w+$/, '');
+  const deepOpen = (els, go) => { const want = param('open'); if (!want) return;
+    const el = els.find(e => [e, ...e.querySelectorAll('img, source')].some(x => stem(x.dataset.src || x.getAttribute('src')) === want)); if (!el) return;
+    setTimeout(() => { el.scrollIntoView({ block: 'center' }); go ? go(el) : el.click(); backInBox(); }, 350); };
+  const backInBox = () => { const c = cameFrom(), box = $('.lightbox.open'); if (!c || !box || $('.lb-back', box)) return;
+    box.insertAdjacentHTML('beforeend', `<a class="lb-back" href="${esc(c.href)}" data-back>← Back to ${esc(c.label)}</a>`);
+    new MutationObserver((m, o) => { if (!box.classList.contains('open')) { const a = $('.lb-back', box); a && a.remove(); o.disconnect(); } }).observe(box, { attributes: true, attributeFilter: ['class'] }); };
   const years = j => `${esc(j.start)}${j.end && j.end !== j.start ? '–' + esc(j.end) : ''}`;
   const tiles = (list, kind, opts = {}) => list.map((w, i) => `<button class="tile" data-i="${i}">
       <div class="frame${w.alt ? ' tw' : ''}"><img src="${w.thumb || imgOf(w, kind, w.ratio)}" alt="${esc(w.title)}" loading="lazy" decoding="async" style="aspect-ratio:${w.ratio || 1}">${w.alt ? `<img class="tw-alt" data-src="${w.alt.thumb}" alt="" decoding="async"><span class="tw-badge" title="Also in ${w.alt.label === 'Colour' ? 'colour' : 'black and white'}" aria-hidden="true"></span>` : ''}${w.video ? fakeVideo(w.title) : ''}${w.process ? '<span class="has-process">Process</span>' : ''}${opts.capIn ? capOf(w, opts) : ''}</div>
@@ -113,7 +121,7 @@
           ? `<div class="cs-board pairs" style="--cols:2">${s.board2.map((b, k) => slot('d' + n + k, b, 3 / 4)).join('')}</div>`
           : `<div class="cs-board" style="${cols(s.board2)}">${s.board2.map((b, k) => slot('d' + n + k, b, 4 / 3)).join('')}</div>`) : ''}
         ${s.textEnd ? `<div class="cs-body cs-after">${paras(s.textEnd)}</div>` : ''}
-        ${s.progress ? s.progress.map((r, j) => `<div class="cs-prog"><h4>${esc(r.title)}</h4>${r.text ? `<p>${esc(r.text)}</p>` : ''}<div class="cs-compare${r.max ? ' tight' : ''}"${r.max ? ` style="max-width:${r.max}px"` : ''}>${r.steps.map((b, k) => slot('p' + n + j + k, b, 4 / 3).replace('<figure ', `<figure style="flex:${(b.w / b.h).toFixed(3)} 1 0" `)).join('<span class="cs-arrow" aria-hidden="true">→</span>')}</div></div>`).join('') : ''}
+        ${s.progress ? `<div class="cs-prog-grid">${s.progress.map((r, j) => `<div class="cs-prog${r.area ? ' ' + r.area : ''}"><h4>${esc(r.title)}</h4>${r.text ? `<p>${esc(r.text)}</p>` : ''}<div class="cs-compare${r.tight || r.max ? ' tight' : ''}"${r.max ? ` style="max-width:${r.max}px"` : ''}>${r.steps.map((b, k) => slot('p' + n + j + k, b, 4 / 3).replace('<figure ', `<figure style="flex:${(b.w / b.h).toFixed(3)} 1 0;--r:${(b.w / b.h).toFixed(3)}" `)).join('<span class="cs-arrow" aria-hidden="true">→</span>')}</div></div>`).join('')}</div>` : ''}
         ${s.board3 ? `${s.board3Label ? `<p class="cs-mini">${esc(s.board3Label)}</p>` : ''}<div class="cs-masonry">${s.board3.map((b, k) => slot('m' + n + k, b, 4 / 3)).join('')}</div>` : ''}</section>`;
       // even rows: 4 pictures side by side, 6 as two rows of 3
       function cols(a) { const n = a.length; return n === 4 ? '--cols:4' : n === 6 ? '--cols:3' : n === 2 ? '--cols:2' : n === 5 ? '--cols:6' : n === 3 ? '--cols:3' : ''; }   // 5 = three on top, two below
@@ -162,6 +170,7 @@
       // (the clips themselves start and stop at the end of this file)
       const shots = $$('.slot.real:not(.clip) .slot-img');
       shots.forEach((b, k) => b.addEventListener('click', () => lightbox(shots.map(x => ({ src: x.dataset.src, title: x.dataset.cap, caption: '' })), k)));
+      deepOpen(shots);
       if (location.hash) { const t = document.querySelector(location.hash); t && setTimeout(() => t.scrollIntoView(), 100); }
     },
 
@@ -255,6 +264,9 @@
       const lbList = works.map(w => ({ src: w.img, title: w.title, caption: ' ' + [w.year, w.status, w.medium, w.size].filter(Boolean).join(' · '), steps: w.process }));
       const open = (wi, k) => { lightbox(lbList, wi); if (k != null) requestAnimationFrame(() => { const s = document.querySelector('.lb-steps-row button[data-k="' + k + '"]'); s && s.click(); }); };
       $$('.piece', app).forEach(b => b.addEventListener('click', () => { const it = items[+b.dataset.i]; open(works.indexOf(it.w), it.k); }));
+      { const want = param('open'); let wi = -1, k = null;   // a painting's own picture, or one of its steps (a series like Lille blob has more than one finished piece)
+        works.some((w, i) => { if (stem(w.img) === want) { wi = i; return true; } const j = w.process.findIndex(s => stem(s[0]) === want); if (j >= 0) { wi = i; k = j; return true; } });
+        if (want && wi >= 0) setTimeout(() => { open(wi, k); backInBox(); }, 350); }
       // phones: two columns, no stretching. Single-column pieces go in pairs of the same height (the two clips pair up),
       // and a wide piece only comes in when the row above is level
       const packPhone = () => { const g = $('.art-grid', app); if (!g) return; const ps = [...g.querySelectorAll('.piece, .wall-rest.is-note')];   // the note pairs up like a painting; other plain tiles are left out
@@ -299,6 +311,7 @@
           <span class="piece-cap"><b>${esc(wk.title)}</b><small>One line · ${wk.year}</small></span></button>`; }).join('')}</div></div>${artExits('digital')}</div>`);
       const lbList = S.digital.works.map(w => ({ src: w.clip.replace(/\.mp4$/, '.webp'), videoSrc: w.clip, title: w.title, caption: ` ${w.year} · ${w.medium}` }));
       $$('.line-piece', app).forEach(b => b.addEventListener('click', () => lightbox(lbList, +b.dataset.i)));
+      setTimeout(() => deepOpen($$('.poster-piece:not(.is-link), .line-piece', app)), 0);   // after the poster clicks below are wired up
       // posters: the big view shows every colourway, starting with the one on screen
       $$('.poster-piece:not(.is-link)', app).forEach(b => b.addEventListener('click', () => { const ps = S.digital.posters[b.dataset.poster], n = ps.imgs.length;
         const k = Math.max(0, [...b.querySelectorAll('img')].findIndex(i => i.classList.contains('on')));
@@ -373,6 +386,7 @@
       const item = (it, i, key) => {
         const pos = `left:${it.x}px;top:${it.y}px;width:${it.w}px;--r:${it.r || 0}deg${it.z ? `;z-index:${it.z}` : ''}`;
         if (it.t === 'note') return `<p class="nbk-note" style="${pos}">${esc(it.phone && mob.matches ? it.phone : it.text)}</p>`;
+        if (it.t === 'sticky') return `<div class="nbk-sticky" style="${pos}"><p>${esc(it.text)}</p>${it.tape ? tape(it.tape, key + i) : ''}</div>`;   // a note that the notebook is still being filled in
         if (it.t === 'title') return `<p class="nbk-note nbk-title" style="${pos}">${esc(it.text)}</p>`;
         if (it.t === 'link') return `<p class="nbk-note" style="${pos}"><a href="${it.href}">${esc(it.text)}</a></p>`;
         if (it.t === 'pic') return `<div class="nbk-it nbk-pic" data-i="${i}" style="${pos}"><div class="nbk-print"><img src="${it.src}" alt="" loading="lazy" decoding="async"></div>${(it.tapes || []).map((t, k) => tape(t, key + i + k)).join('')}</div>`;
@@ -383,8 +397,11 @@
             ${tape(it.tape, key + i)}</div>`;
         return ''; };
       const pageHTML = (s, side) => SP[s] ? '<div class="nbk-grain"></div>' + SP[s][side].map((it, i) => item(it, i, s + side)).join('') + `<span class="nbk-pno">${s * 2 + (side === 'L' ? 1 : 2)}</span>` : '';
-      let cur = 0, zTop = 25; const found = new Set();
+      const p0 = Math.max(0, Math.min(SP.length * 2 - 1, (+param('p') || 1) - 1));   // ?p= is a page number: phones open that page, wider screens its spread
+      let cur = Math.floor(p0 / 2), zTop = 25; const found = new Set();
       const count = () => { $('#nbkCount').textContent = mob.matches ? `${pcur + 1} / ${PG.length}` : `${cur + 1} / ${SP.length}`;
+        const pg = mob.matches ? pcur : cur * 2;   // keep the open page in the address: back buttons (and the browser's) return to it
+        try { history.replaceState(history.state, '', 'sketchbook.html' + (pg ? '?p=' + (pg + 1) : '')); } catch (e) {}
         $('#nbkFound').textContent = found.size ? ` · ${found.size} of ${NHID} hidden notes found` : ''; };
       // ---- move the prints; lift the taped ones ----
       const local = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / stage.k, (e.clientY - r.top) / stage.k]; };
@@ -413,7 +430,7 @@
         'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 400); };
       // phones: a notepad bound at the top. Swipe a page up (or tap it) and it flips over the spiral; swipe down to bring the last one back
       const PG = SP.flatMap((_, s) => ['L', 'R'].map(side => [s, side])), PH = H + 34;   // every page in order; 34 px for the spiral on top
-      let pcur = 0, pbusy = false;
+      let pcur = p0, pbusy = false;
       const sheet = (i, cls) => { const [s, side] = PG[i]; return `<div class="nbk-pp ${cls}" data-i="${i}"><div class="nbk-page nbk-ppf ${side}" data-s="${s}" data-side="${side}">${pageHTML(s, side)}<i class="nbk-ppshade"></i></div><div class="nbk-ppb"></div></div>`; };
       function renderPhone() {
         const box = $('#nbkPages'), k = () => box.clientWidth / W;
@@ -510,7 +527,8 @@
       const toLocal = (ev, dir) => { const [x, y] = local(ev); return dir > 0 ? [x - RX, y - TOP] : [LX + W - x, y - TOP]; };
       let peekQ = 0, peekE = null;   // the hover lift is worked out at most once a frame, however fast the mouse reports
       stage.addEventListener('pointermove', e => { if (e.buttons || mob.matches) return; peekE = e; if (!peekQ) peekQ = requestAnimationFrame(() => { peekQ = 0; peekAt(peekE); }); });
-      const peekAt = e => {   // near an edge the paper lifts a little, inviting you to grab it const h = edgeAt(e); stage.style.cursor = h ? 'grab' : '';
+      const peekAt = e => {   // near an edge the paper lifts a little, inviting you to grab it
+        const h = edgeAt(e); stage.style.cursor = h ? 'grab' : '';
         if (T && !peek) return;
         if (h && (!peek || peek.dir !== h.dir)) { if (peek) endTurn(false); startTurn(h.dir); peek = h; }
         if (!h && peek) { endTurn(false); peek = null; return; }
@@ -542,7 +560,7 @@
           <h1>SELECT YOUR GAME</h1>
           <div class="carts">${games.map((p, i) => `<a class="cart" href="project.html?id=${p.id}"><div class="p1">PLAYER ${i + 1}</div>
             <div class="label">${p.cardVideo ? `<video class="card-clip" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"><source src="${p.cardVideo.replace(/\.mp4$/, '.webm')}" type="video/webm"><source src="${p.cardVideo}" type="video/mp4"></video>` : `<img src="${imgOf(p, 'art', 4 / 3)}" alt="">`}</div><h2>${esc(p.title.toUpperCase())}</h2><p>${esc(p.summary)}</p></a>`).join('')}</div>
-          <p class="pixel blink" style="text-align:center;margin-top:44px;color:#ffd36b;font-size:13px"><button id="coin" class="pixel" style="all:unset;cursor:pointer" aria-expanded="false" aria-controls="tt-section">INSERT COIN</button></p>
+          <p class="pixel coin-row"><button id="coin" class="pixel" aria-expanded="false" aria-controls="tt-section"><span class="blink">INSERT COIN</span><span class="coin-door" aria-hidden="true"><i class="coin"></i><i class="slot"></i></span></button></p>
           <section class="tt-section" id="tt-section" aria-labelledby="tt-h" hidden><h1 id="tt-h">PLAY A ROUND</h1>
             <p class="tt-intro">The game that started <a href="project.html?id=rotatris">Rotatris</a>, but here you rotate with a key instead of a giant controller.</p>
             <div class="tt" id="tetris"></div></section></div>
@@ -550,7 +568,14 @@
       // SURPRISE: the Konami code (↑↑↓↓←→←→ B A) makes the cabinet glow in rainbow colours
       // SURPRISE: the game hides behind INSERT COIN. A coin switches the screen on; later coins take you back to it
       let on = false;
-      $('#coin').onclick = () => { const sec = $('#tt-section');
+      // hovering shows a coin over a slot; a click drops the coin in, and then the screen switches on
+      const coin = $('#coin'); let dropping = false;
+      coin.onclick = () => { if (dropping) return;
+        if (reduce) { insert(); return; }
+        dropping = true; coin.classList.remove('inserting'); void coin.offsetWidth; coin.classList.add('inserting');
+        setTimeout(() => { dropping = false; insert(); }, 560);
+        setTimeout(() => coin.classList.remove('inserting'), 1100); };
+      const insert = () => { const sec = $('#tt-section');
         if (on) { sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
         { on = true; sec.hidden = false; sec.classList.add('power-on'); $('#coin').setAttribute('aria-expanded', 'true');
           if (window.Tetris) window.Tetris.mount($('#tetris'));
@@ -573,6 +598,7 @@
             <div class="cl-box"><div class="cl-grid" style="--cols:${sec.cols || 4}">${sec.items.map((it, k) => tile(it, si, k)).join('')}</div></div></section>`).join('')}</div>`);
       const lists = C.sections.map(sec => sec.items.map(it => ({ src: it.src, videoSrc: it.clip, title: it.cap, caption: it.sub ? ' ' + it.sub : '' })));
       $$('.cl-piece', app).forEach(b => b.addEventListener('click', () => lightbox(lists[+b.dataset.s], +b.dataset.k)));
+      deepOpen($$('.cl-piece', app));
       const vids = $$('.cl-piece video', app); vids.forEach(v => v.muted = true);
       if (!reduce && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const pr = e.target.play(); pr && pr.catch(() => {}); } else e.target.pause(); }), { threshold: .4 });
         vids.forEach(v => io.observe(v)); }
@@ -764,7 +790,8 @@
           return `<article class="gem${f ? ' found' : ''}"><small>${f ? 'Found ✓' : 'Gem ' + n}</small><h3>${f ? esc(it.title) : '?'}</h3><p class="gem-hint">${esc(it.hint)}</p>
             ${f ? `<div class="gem-why">${[['Why it\'s here', it.idea], ['How it was made', it.made], ['How it looks', it.look]].filter(x => x[1]).map(([h, t]) => `<p><b>${h}</b>${esc(t)}</p>`).join('')}</div>`
               : `<button type="button" class="gem-show" aria-expanded="false">I give up, where is it?</button>
-            <div class="gem-how" hidden><p>${esc(it.how)}</p>${it.href ? `<a href="${it.href}"${it.href === 'index.html' ? ' data-room' : ''}>Go and try it →</a>` : ''}</div>`}</article>`; }).join('')}</div>`).join('')}</section>`);
+            <div class="gem-how" hidden><p>${esc(it.how)}</p>${it.href ? `<a href="${it.href}"${it.href === 'index.html' ? ' data-room' : ''}>Go and try it →</a>` : ''}</div>`}</article>`; }).join('')}</div>`).join('')}
+        ${(G.details || []).length ? `<h3 class="gems-sub">Small details</h3><p class="gem-details-intro">Not gems: you'll run into these anyway.</p><ul class="gem-details">${G.details.map(x => `<li><b>${esc(x.title)}</b> ${esc(x.text)}</li>`).join('')}</ul>` : ''}</section>`);
       const open = (b, on) => { b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; b.textContent = on ? 'Hide it again' : 'I give up, where is it?'; b.closest('.gem').classList.toggle('open', on); };
       $$('.gem-show', app).forEach(b => b.addEventListener('click', () => open(b, b.getAttribute('aria-expanded') !== 'true')));
       if (location.hash === '#spoilers') setTimeout(() => $('#spoilers').scrollIntoView(), 60);

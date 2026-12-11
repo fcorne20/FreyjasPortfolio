@@ -137,10 +137,17 @@
       <nav class="main-nav" id="main-nav" aria-label="Main">${S.nav.map(n => `<a href="${n.href}"${n.href === navActive ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}
 </nav></div>`;
     document.body.prepend(h); initLava($('.logo', h));
-    // touch screens have no hover: a tap makes her wink first, then goes to the room
-    if (!LAVA_ON) { const lg = $('.logo', h); lg.addEventListener('click', e => { if (!matchMedia('(hover: none)').matches || reduce || lg.classList.contains('wink')) return;
-      e.preventDefault(); e.stopImmediatePropagation(); lg.classList.add('wink'); try { sessionStorage.setItem('room-return', '1'); } catch (er) {}
-      setTimeout(() => { location.href = lg.getAttribute('href'); }, 550); }, true); }
+    // the logo winks when you say hi (hover). Say hi three times in a row and she sticks her tongue out: that one is the hidden gem.
+    // Touch screens have no hover: a tap makes her wink first, then goes to the room; a second quick tap gets the tongue
+    if (!LAVA_ON) { const lg = $('.logo', h); let hits = [], go;
+      const cheeky = () => { lg.classList.add('cheeky'); window.gemFound && window.gemFound('logo'); };
+      lg.addEventListener('mouseenter', () => { if (matchMedia('(hover: none)').matches) return; const n = performance.now();
+        hits = hits.filter(t => n - t < 2500); hits.push(n); if (hits.length >= 3) { hits = []; cheeky(); } });
+      lg.addEventListener('mouseleave', () => lg.classList.remove('cheeky'));
+      lg.addEventListener('click', e => { if (!matchMedia('(hover: none)').matches || lg.classList.contains('cheeky')) return;
+        e.preventDefault(); e.stopImmediatePropagation(); clearTimeout(go);
+        if (lg.classList.contains('wink')) cheeky(); else { lg.classList.add('wink'); try { sessionStorage.setItem('room-return', '1'); } catch (er) {} }
+        go = setTimeout(() => { location.href = lg.getAttribute('href'); }, lg.classList.contains('cheeky') ? 900 : 550); }, true); }
     const t = $('.menu-toggle', h), nav = $('.main-nav', h);
     t.addEventListener('click', () => { const o = nav.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
     nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); t.setAttribute('aria-expanded', false); } });
@@ -289,7 +296,7 @@
       const day = document.documentElement.classList.contains('day');
       const dark = (!!t.closest(DARK) && !(day && t.closest('.site-footer'))) || (!day && document.body.classList.contains('night') && !!t.closest('#index') && !t.closest('.plain-about'));
       if (t.closest('.hit[data-label]') && !t.closest('.scene.drawing')) return 'gone';   // in the room the object's label is the cursor
-      const click = t.closest(CLICK), gem = t.closest('.pen-hit, #lamp-hit, #rp-hit, #shelf-lamp-hit, #moon-hit, .logo-lava');   // hidden gems (and the logo, so the name isn't covered): the dot stays small
+      const click = t.closest(CLICK), gem = t.closest('.pen-hit, #lamp-hit, #rp-hit, #shelf-lamp-hit, #moon-hit, .logo-lava, #coin');   // hidden gems (and the logo, so the name isn't covered): the dot stays small, and doesn't hide the arcade's coin
       return (dark ? 'dark ' : '') + (click && !gem ? (t.closest('.hit') ? 'link room' : 'link') : '');
     }
     addEventListener('pointermove', e => {
@@ -406,9 +413,7 @@
   // the gems that are a click or a hover away
   const CLICKS = [['#moon-hit', 'moon'], ['#lamp-hit', 'lava'], ['#shelf-lamp-hit', 'shelf'], ['#rp-hit', 'record'], ['.pen-hit', 'markers'], ['#coin', 'arcade']];
   document.addEventListener('click', e => { const t = e.target.closest && e.target; if (!t) return;
-    for (const [sel, id] of CLICKS) if (t.closest(sel)) gemFound(id);
-    if (t.closest('.logo') && matchMedia('(hover: none)').matches) gemFound('logo'); }, true);
+    for (const [sel, id] of CLICKS) if (t.closest(sel)) gemFound(id); }, true);
   document.addEventListener('mouseover', e => { const t = e.target; if (!t.closest) return;
-    if (t.closest('.logo-lava, .site-header .logo')) gemFound('logo');
     if (page === 'contact' && t.closest('#pm-send')) gemFound('phone'); });
 })();

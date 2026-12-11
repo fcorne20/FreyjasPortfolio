@@ -140,7 +140,9 @@ html.returning .scene { opacity: 0; transition: none; }
 .scroll-cue { font-weight: 700; }
 .scroll-cue span { animation: bob 1.6s ease-in-out infinite; }
 .scroll-cue:hover { color: var(--red); }
-@media (max-width: 1000px) { .cues { align-items: center; margin-top: 22px; } .how { text-align: center; } }
+.how .ar-side, .how .ar-down { font-weight: inherit; } .how .ar-down { display: none; }
+/* below 1000px the room sits under the text, so the hint points down at it instead of sideways */
+@media (max-width: 1000px) { .cues { align-items: center; margin-top: 22px; } .how { text-align: center; } .how .ar-side { display: none; } .how .ar-down { display: inline; } }
 
 /* the shooting star above "Off the clock" */
 .sky-row { position: relative; }

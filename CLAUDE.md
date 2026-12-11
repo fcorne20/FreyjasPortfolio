@@ -57,7 +57,8 @@ Only web-ready exports belong in this repo. Raw sources stay outside it (see `.g
   - Clicking the moon/sun switches it and stores the choice in sessionStorage `room-day`.
   - Day assets: `Portfolio_day_transparent*.webp` and `anim/day/`.
 - **Hidden gems:**
-  - The list is `SITE.gems` (12 gems, each with an `id`).
+  - The list is `SITE.gems.groups` (9 gems, each with an `id`). Effects almost every visitor triggers without looking (plants, camera flash, shooting stars) are not gems: they sit in `SITE.gems.details` and show as "Small details" on the Behind page.
+  - The logo winks on every hover; the gem is the tongue, after three hovers within 2.5 s (or two quick taps on a phone).
   - `window.gemFound(id)` in `site.js` records a find in localStorage `gems-found` and shows the small score pill.
   - The spoilers section sits at the end of `behind.html` (`#spoilers`).
 - **Paintings wall:**
@@ -130,6 +131,6 @@ The root of the old folder is `C:\dev\FreyjaPortfolio\`. Its `v2\` subfolder was
 
 Search tip: file names are mostly camera dates (`YYYYMMDD_HHMMSS`), so a date narrows things down quickly.
 
-### Before the domain email exists
-- `person.email` is empty on purpose. While it is empty, every email link (footer, CV, contact card) is hidden, and the phone on the contact page copies the message and opens LinkedIn instead of the mail app. Fill in the address and all of it comes back.
+### Contact email
+- `person.email` is `freyjakbc@gmail.com`. It shows in the footer, on the CV and on the contact card, and the phone on the contact page opens the visitor's mail app addressed to it. If it is ever emptied, every email link hides and the phone copies the message and opens LinkedIn instead.
 - The CV PDF (`files/Freyja-Kira-Cornelius-CV.pdf`, `person.cvPdf`) is printed from `cv.html` (A4, print layout, 2 pages). Remake it whenever the CV content or the email changes.

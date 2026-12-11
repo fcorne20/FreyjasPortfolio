@@ -201,8 +201,8 @@
   /* a shooting star, like the ones in the window, crosses the gap above "Off the clock" as it scrolls into view */
   const row = $('.sky-row', plain), cv = $('.shooting', row), cx = cv.getContext('2d');
   let flying = false;
-  function shoot() { window.gemFound && window.gemFound('stars');
-    if (flying || reduce || !document.body.classList.contains('night')) return; flying = true;
+  function shoot() {
+    if (flying || reduce || !document.body.classList.contains('night')) return; flying = true; window.gemFound && window.gemFound('stars');   // only counts when a star really flies
     const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
     const W = r.width, H = r.height, x0 = W * .7, y0 = H * .1, x1 = W * .36, y1 = H * .72, dur = 1100, t0 = performance.now();
     const L = Math.hypot(x1 - x0, y1 - y0), dx = (x1 - x0) / L, dy = (y1 - y0) / L;
